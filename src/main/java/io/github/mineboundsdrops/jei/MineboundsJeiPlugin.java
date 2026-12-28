@@ -124,6 +124,8 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 			if (style.getFont().equals(Style.EMPTY.getFont())) {
 				normalFont.append(text);
 			}
+
+			return Optional.empty();
 		}, Style.EMPTY);
 		return MATCHER.find(name.getString(), normalFont.toString());
 	}
