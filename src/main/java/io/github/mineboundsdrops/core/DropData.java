@@ -21,10 +21,10 @@ import java.util.function.Consumer;
 public final class DropData {
 	public static final String FILE = "/mineboundsdrops/drops.json";
 
-	private static final Comparator<Drop> MOB_ORDER = Comparator.comparingDouble(Drop::oneIn).thenComparing(Drop::rarity)
+	private static final Comparator<Drop> MOB_ORDER = Comparator.comparingDouble(Drop::oneIn)
 			.thenComparingInt(drop -> drop.mob().level() > 0 ? drop.mob().level() : Integer.MAX_VALUE)
 			.thenComparing(drop -> drop.mob().name());
-	private static final Comparator<Drop> ITEM_ORDER = Comparator.comparingDouble(Drop::oneIn).thenComparing(Drop::rarity)
+	private static final Comparator<Drop> ITEM_ORDER = Comparator.comparingDouble(Drop::oneIn)
 			.thenComparing(drop -> drop.item().name());
 
 	private final Map<String, DropItem> items = new LinkedHashMap<>();
