@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import io.github.mineboundsdrops.core.Pet;
 import io.github.mineboundsdrops.core.Rarity;
 import io.github.mineboundsdrops.core.Recipe;
 import java.io.IOException;
@@ -63,6 +64,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			part("clicking", this::clicking);
 			part("long lists", this::longLists);
 			part("recipes", this::recipes);
+			part("pets", this::pets);
 			part("normal recipes", this::normalRecipes);
 			part("lookup key", () -> lookupKey(world));
 			part("update command", this::updateCommand);
@@ -366,6 +368,87 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		search("");
 	}
 
+	private void pets() {
+		var font = context.computeOnClient(client -> client.font);
+		String wrong = context.computeOnClient(client -> MineboundsJeiPlugin.DATA.pets().stream()
+				.filter(pet -> PetCategory.textHeight(font, pet) > PetCategory.HEIGHT
+						|| 22 + Math.max(font.width(pet.name()), font.width(pet.about())) > PetCategory.slotsX(pet)
+						|| pet.values().stream().anyMatch(value -> font.width(value) > 27))
+				.map(pet -> pet.name() + " " + PetCategory.textHeight(font, pet)).toList().toString());
+		check("every pet's page fits: " + wrong, wrong.equals("[]"));
+		check("every pet has its own page, by both buttons", on(jei -> MineboundsJeiPlugin.DATA.pets().stream().allMatch(pet ->
+				pages(jei, WikiIngredient.PET_TYPE, pet, RecipeIngredientRole.OUTPUT).equals(List.of(pet))
+						&& pages(jei, WikiIngredient.PET_TYPE, pet, RecipeIngredientRole.INPUT).equals(List.of(pet)))));
+		check("every egg opens its pet", on(jei -> MineboundsJeiPlugin.DATA.pets().stream().filter(pet -> pet.egg() != null)
+				.allMatch(pet -> pages(jei, WikiIngredient.ITEM_TYPE, pet.egg(), RecipeIngredientRole.OUTPUT).equals(List.of(pet)))));
+		check("right-click on Jasper has the seven pets", on(jei ->
+				pages(jei, WikiIngredient.MOB_TYPE, mob("Jasper"), RecipeIngredientRole.INPUT).size()) == 7);
+
+		openInventory();
+		search("armadillo");
+		Pet armadillo = MineboundsJeiPlugin.DATA.pet("armadillo");
+		check("the pet and its egg are found by name", on(jei -> filtered(jei, WikiIngredient.PET_TYPE).size() == 2
+				&& filtered(jei, WikiIngredient.ITEM_TYPE).contains(item("Armadillo Egg"))));
+		moveToListed(WikiIngredient.PET_TYPE, armadillo);
+		context.waitTicks(5);
+		context.takeScreenshot("pet-tooltip");
+		click();
+		expectPet("left-click opens the pet", armadillo);
+		context.takeScreenshot("pet");
+		moveToPetSlot(armadillo, 1);
+		context.waitTicks(5);
+		context.takeScreenshot("pet-twin-tooltip");
+		click();
+		expectPet("clicking the other look opens it", MineboundsJeiPlugin.DATA.pet("blackstone_armadillo"));
+		moveToPetSlot(MineboundsJeiPlugin.DATA.pet("blackstone_armadillo"), 0);
+		click();
+		expectPage("clicking the NPC opens the shop", mob("Jasper"));
+		closeAll();
+
+		openInventory();
+		show(WikiIngredient.PET_TYPE, armadillo);
+		context.waitTicks(3);
+		moveToPetSlot(armadillo, 0);
+		click();
+		expectPage("clicking the egg shows where to get it", item("Armadillo Egg"));
+		context.takeScreenshot("egg");
+		closeAll();
+
+		for (String slug : List.of("lava_golem", "rex", "dumbo", "ice_wisp")) {
+			openInventory();
+			show(WikiIngredient.PET_TYPE, MineboundsJeiPlugin.DATA.pet(slug));
+			context.waitTicks(3);
+			context.takeScreenshot("pet-" + slug);
+			closeAll();
+		}
+
+		scale(4);
+		openInventory();
+		show(WikiIngredient.PET_TYPE, MineboundsJeiPlugin.DATA.pet("fire_dragon"));
+		context.waitTicks(3);
+		context.takeScreenshot("pet-small-screen");
+		closeAll();
+		scale(2);
+		search("");
+	}
+
+	private static <T> List<Pet> pages(IJeiRuntime jei, IIngredientType<T> type, T ingredient, RecipeIngredientRole role) {
+		return jei.getRecipeManager().createRecipeLookup(MineboundsJeiPlugin.PETS).limitFocus(List.of(jei.getJeiHelpers()
+				.getFocusFactory().createFocus(role, type, ingredient))).get().toList();
+	}
+
+	private void moveToPetSlot(Pet pet, int slot) {
+		var layout = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
+		move(layout.getX() + PetCategory.slotsX(pet) + slot * 18 + 9, layout.getY() + 10);
+	}
+
+	private void expectPet(String what, Pet pet) {
+		context.waitTicks(3);
+		List<?> shown = on(jei -> !gui(jei).isOpen() ? List.of() : gui(jei).getVisibleRecipeLayouts().stream()
+				.map(IRecipeLayoutDrawable::getRecipe).toList());
+		check(what + ": " + pet.name(), shown.equals(List.of(pet)));
+	}
+
 	/** Hides them the way joining MineBounds does. JEI starts anew for the next world, so nothing has to be undone. */
 	private void normalRecipes() {
 		List<String> before = categories();
@@ -486,6 +569,22 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		MineboundsDropsClient.LOGGER.info("[test] {} of {} items have the pack's picture. Not: {}",
 				MineboundsJeiPlugin.DATA.items().size() - without.size(), MineboundsJeiPlugin.DATA.items().size(), without);
 
+		List<String> plain = on(jei -> MineboundsJeiPlugin.DATA.pets().stream()
+				.filter(pet -> !Icons.inPack(pet) || pet.egg() != null && !Icons.inPack(pet.egg())).map(Pet::name).toList());
+		check("every pet and egg has the pack's picture: " + plain, plain.isEmpty());
+
+		openInventory();
+		context.runOnClient(client -> gui(MineboundsJeiPlugin.runtime).showTypes(List.of(MineboundsJeiPlugin.PETS)));
+		context.waitTicks(10);
+		int perPage = on(jei -> gui(jei).getVisibleRecipeLayouts().size());
+
+		for (int shown = 0; shown < MineboundsJeiPlugin.DATA.pets().size(); shown += perPage) {
+			context.takeScreenshot("pack-pets-" + (shown / perPage + 1));
+			context.getInput().pressKey(InputConstants.KEY_PAGEDOWN);
+			context.waitTicks(5);
+		}
+
+		closeAll();
 		openInventory();
 		search("@minebounds");
 		context.waitTicks(20);

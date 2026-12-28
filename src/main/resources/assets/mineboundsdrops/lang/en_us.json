@@ -3,5 +3,6 @@
   "key.mineboundsdrops.lookup": "Show drops and recipe of hovered item",
   "mineboundsdrops.category.item": "Where to Get It",
   "mineboundsdrops.category.recipe": "MineBounds Recipes",
-  "mineboundsdrops.category.mob": "Full List of Items"
+  "mineboundsdrops.category.mob": "Full List of Items",
+  "mineboundsdrops.category.pet": "MineBounds Pets"
 }

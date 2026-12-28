@@ -351,7 +351,8 @@ def sources_of(site, entry):
     # The first sentence. A link without words stands for the item's name.
     ways += [re.sub(r"\[([^\]]*)\]\(([^)]*)\)", lambda m: m[1] or item_entry(site, m[2])["name"], entry["get"].split(". ")[0].rstrip("."))
              ] if entry.get("get") else []
-    ways += ["Can be in a " + item_entry(site, ITEM + found[0])["name"] for found in entry.get("treasure") or []]
+    treasures = [item_entry(site, ITEM + found[0])["name"] for found in entry.get("treasure") or []]
+    ways += [f"Can be in {'an' if name[0] in 'AEIOU' else 'a'} {name}" for name in treasures]
     return [line for way in ways for line in textwrap.wrap(way, 40)]
 
 
@@ -509,8 +510,51 @@ def masterwork_recipes(site, crafted, problems):
     return found
 
 
+def pets(site, npcs, problems, mismatches):
+    """Every pet from its own page's data, checked against what that page shows and against the pets page."""
+    content, found = site.page("/wiki/pets").content(), []
+    tables = [[[cell.text() for cell in row.find("td")] for row in table.find("tr") if row.find("td")] for table in content.find("table")]
+    hatching = {egg: int(hours.split()[0]) for table in tables for _, eggs, hours in (row for row in table if re.fullmatch(r"\d+ hours", row[-1]))
+                for egg in eggs.split(", ")}
+    for link in links(content, "/wiki/pets/"):
+        page = site.page(link)
+        data = page.data()
+        index = next((i for i, x in enumerate(data) if isinstance(x, dict) and {"name", "ability", "values", "lasts", "get"} <= x.keys()), None)
+        if index is None:
+            raise SystemExit(f"{page.url}: no pet data. The wiki's layout may have changed. Nothing was written.")
+        entry, shown = unpack(data, index), page.content().text()
+        rarity = next((tag.text() for tag in page.content().find("span", "wiki-rarity")), "")
+        values = [f"{value:g}" for value in entry["values"]]
+        percent = "%" if entry["unit"] == "%" else ""
+        for text in (entry["ability"], entry["lasts"], entry["get"],
+                     entry["what"] + " by Level" + "".join(f"{value}{percent}Level {level}" for level, value in enumerate(values, 1))):
+            if text not in shown:
+                mismatches.append(f"{entry['name']}: its page doesn't show {text!r}")
+        if not rarity or entry["name"] != page.title():
+            problems.append(f"{entry['name']}: can't read its rarity or name")
+        egg = ITEM + entry["egg"] if entry.get("egg") else None
+        if hatching.get(item_entry(site, egg)["name"] if egg else None) != entry.get("hatch"):
+            mismatches.append(f"{entry['name']}: its page and the pets page give different hatching times")
+        seller = [npc["slug"] for npc in npcs if f"shop ({npc['name']})" in entry["get"]]
+        if not egg and not seller and "Battle Pass" not in entry["get"]:
+            problems.append(f"{entry['name']}: an unknown way to get it: {entry['get']}")
+        found.append({"slug": link.split("/")[-1], "name": entry["name"], "url": SITE + link, "rarity": rarity, "ability": entry["ability"],
+                      "stat": entry["what"], "unit": entry["unit"], "values": values, "lasts": entry["lasts"], "get": entry["get"],
+                      **({"hatch": entry["hatch"], "egg": egg} if egg else {}), **({"seller": seller[0]} if seller else {}),
+                      "same": entry.get("same") or [], "fallback": fallback(entry["name"], PET_ICONS, "bone")})
+    stated = re.search(r"All (\d+) pets", content.text())
+    if not stated or int(stated[1]) != len(found):
+        mismatches.append(f"The pets page says {stated[1] if stated else 'nothing about how many'} pets, but links to {len(found)}")
+    known = {pet["slug"]: pet for pet in found}
+    for pet in found:
+        for twin in pet["same"]:
+            if twin not in known or any(pet[key] != known[twin][key] for key in ("ability", "values", "lasts")):
+                mismatches.append(f"{pet['name']} and {twin} should have the same ability, but differ")
+    return found
+
+
 # Vanilla items drawn when MineBounds' resource pack has no picture. First match wins.
-ITEM_ICONS = [("wooden sword", "wooden_sword"), ("stone sword", "stone_sword"), ("gilded sword", "golden_sword"),
+ITEM_ICONS = [(r"\begg$", "egg"), ("wooden sword", "wooden_sword"), ("stone sword", "stone_sword"), ("gilded sword", "golden_sword"),
               ("diamond sword", "diamond_sword"), ("netherite sword", "netherite_sword"), ("booster", "potion"),
               ("accelerator", "clock"), ("bomb", "tnt"), ("fuse cord", "string"), ("plating", "iron_ingot"), ("bow string|sinew|thread", "string"), ("arrow", "arrow"), (r"\bbow", "bow"), ("mould", "brick"),
               ("ore bag|bag|purse|goods|trinkets", "bundle"), ("coin|treasure", "gold_nugget"), ("key", "tripwire_hook"),
@@ -533,6 +577,10 @@ MOB_ICONS = [("zombie", "zombie_head"), ("skelet", "skeleton_skull"), ("spider|b
              ("creeper", "creeper_head"), ("piglin", "piglin_head"), ("bear", "bone"), ("slime|sludge", "slime_ball"),
              ("magma", "magma_cream"), ("pirate|aqua|drowned", "nautilus_shell"), ("beetle|scorpion", "spider_eye"),
              ("elemental", "blaze_powder"), ("butterfly|moth|bee", "honeycomb")]
+
+PET_ICONS = [("armadillo", "armadillo_scute"), ("hedgehog", "sweet_berries"), ("tortoise", "turtle_scute"), ("dragon", "dragon_head"),
+             ("construct", "iron_ingot"), ("wisp", "snowball"), ("golem", "magma_cream"), ("moth", "feather"), ("wizard", "blaze_rod"),
+             ("rex", "bone"), ("dumbo", "nautilus_shell")]
 
 
 def fallback(name, table, default):
@@ -620,7 +668,9 @@ def main():
     used = list(dict.fromkeys(i for r in recipes for i in [r["makes"], *(m for m, _ in r["from"])]))
     npcs = shops(site, problems)
     sold = {item for npc in npcs for item, _ in npc["drops"]}
-    entries = {link: item_entry(site, link) for link in dict.fromkeys([*used, *items, *sorted(sold)])}
+    animals = pets(site, npcs, problems, mismatches)
+    eggs = [pet["egg"] for pet in animals if "egg" in pet]
+    entries = {link: item_entry(site, link) for link in dict.fromkeys([*used, *items, *sorted(sold), *eggs])}
     results = {r["makes"] for r in recipes}
     # Pages name what an item is used for, so a recipe that is missing above shows up here.
     for link, entry in entries.items():
@@ -632,8 +682,8 @@ def main():
 
     order = list(RARITIES.values()) + ["not_listed"]
     dropped = {item for mob in mobs.values() for item in mob["drops"]}
-    items.update({link: entries[link]["name"] for link in [*used, *sold]})
-    shown = dropped | set(used) | sold
+    items.update({link: entries[link]["name"] for link in [*used, *sold, *eggs]})
+    shown = dropped | set(used) | sold | set(eggs)
     unused = sorted(items[i] for i in items if i not in shown)
     result = {
         "source": SITE + "/wiki",
@@ -649,8 +699,9 @@ def main():
         "bossesWithoutDrops": missing,
         "recipes": [dict(r, makes=slug(r["makes"]), **{"from": [{"item": slug(i), "count": n} for i, n in r["from"]]})
                     for r in recipes],
+        "pets": [dict(pet, **({"egg": slug(pet["egg"])} if "egg" in pet else {})) for pet in animals],
     }
-    for kind, listed in (("items", result["items"]), ("mobs", result["mobs"] + result["npcs"])):
+    for kind, listed in (("items", result["items"]), ("mobs", result["mobs"] + result["npcs"]), ("pets", result["pets"])):
         slugs = [x["slug"] for x in listed]
         if len(slugs) != len(set(slugs)):
             raise SystemExit(f"Two {kind} have the same slug. Nothing was written.")
@@ -658,7 +709,7 @@ def main():
     if len(results) != len(recipes):
         raise SystemExit("Two recipes make the same item. Nothing was written.")
 
-    loose = sorted(((items[i], sources_of(site, entries[i])) for i in set(used) - dropped - results - sold))
+    loose = sorted(((items[i], sources_of(site, entries[i])) for i in {*used, *eggs} - dropped - results - sold))
     stations = list(dict.fromkeys(r["station"] for r in recipes))
     normal = [m for m in mobs.values() if m["kind"] == "mob"]
     pairs = sum(len(m["drops"]) for m in mobs.values())
@@ -666,7 +717,7 @@ def main():
         f"MineBounds wiki, read {result['read']}",
         f"Mobs: {len(normal)} (expected {EXPECTED_MOBS})" + ("" if len(normal) == EXPECTED_MOBS else "  <-- DIFFERENT"),
         f"Bosses: {len(boss_info)} ({', '.join(name for name, _ in boss_info.values())})",
-        f"Unique items: {len(shown)} ({len(dropped)} dropped, {len(shown - dropped)} only made or sold)",
+        f"Unique items: {len(shown)} ({len(dropped)} dropped, {len(shown - dropped)} only made, sold or hatched)",
         f"Mob and item pairs: {pairs} ({sum(len(m['drops']) for m in normal)} from mobs, "
         f"{pairs - sum(len(m['drops']) for m in normal)} from bosses)",
         f"Rows in the drops page's table: {len(table)}; in the table but dropped by no mob or boss page: "
@@ -681,9 +732,11 @@ def main():
         f"Recipes: {len(recipes)} (" + ", ".join(f"{sum(r['station'] == s for r in recipes)} {s}" for s in stations) + ")",
         f"NPC shops: {len(npcs)} (" + ", ".join(f"{npc['name']} {len({i for i, _ in npc['drops']})}" for npc in npcs)
         + f"), {len(sold)} items",
+        f"Pets: {len(animals)} ({len(eggs)} from eggs, {sum('seller' in pet for pet in animals)} sold by an NPC, "
+        f"{sum('egg' not in pet and 'seller' not in pet for pet in animals)} from the Battle Pass)",
         f"Bombs without a recipe: {', '.join(no_bomb) or 'none'}",
         f"Food that isn't cooked from raw food: {', '.join(not_cooked) or 'none'}",
-        f"Materials that no mob drops, no NPC sells and no recipe makes: {len(loose)}",
+        f"Materials and eggs that no mob drops, no NPC sells and no recipe makes: {len(loose)}",
         *(f"  {name}: {' '.join(how) or 'THE WIKI DOES NOT SAY'}" for name, how in loose),
         f"Items left out because nothing drops them and no recipe has them: {', '.join(unused) or 'none'}",
         f"Mismatches between mob or boss pages and item pages: {len(mismatches)}",

@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
+import io.github.mineboundsdrops.core.Pet;
 import io.github.mineboundsdrops.core.Place;
 import io.github.mineboundsdrops.core.Rarity;
 import io.github.mineboundsdrops.core.Recipe;
@@ -23,6 +24,7 @@ public final class CoreCheck {
 		check("the bundled data loads without warnings: " + warnings, warnings.isEmpty());
 		bundled(data);
 		recipes(data);
+		pets(data);
 		names(data);
 		odds();
 		badData();
@@ -94,6 +96,24 @@ public final class CoreCheck {
 		check("no recipe for a drop", data.recipeFor(data.item("mystic_ash")) == null);
 	}
 
+	private static void pets(DropData data) {
+		check("pets: " + data.pets().size(), data.pets().size() >= 19);
+		Pet dragon = data.pet("fire_dragon");
+		check("Fire Dragon: " + dragon, dragon.values().size() == 20 && dragon.values().getFirst().equals("0.75")
+				&& dragon.values().getLast().equals("15") && dragon.egg().name().equals("Fire Dragon Egg")
+				&& dragon.about().equals("Ultra Rare pet · Egg hatches in 48 hours")
+				&& dragon.table().equals("Enchant Proc Boost by level (%)") && dragon.same().equals(List.of("purple_fire_dragon")));
+		check("Jasper sells seven pets", data.pets().stream().filter(pet -> pet.seller() != null
+				&& pet.seller().name().equals("Jasper")).count() == 7);
+		check("Lava Golem", data.pet("lava_golem").about().startsWith("Hyper Rare pet")
+				&& data.pet("lava_golem").table().equals("Mines Opened Above Your Rank by level"));
+
+		for (Pet pet : data.pets()) {
+			check(pet.name() + " links to pets that exist", pet.same().stream().allMatch(slug -> data.pet(slug) != null));
+			check(pet.name() + " has the whole ability in its tooltip", String.join(" ", pet.shortLines()).equals(pet.ability()));
+		}
+	}
+
 	private static Recipe recipe(DropData data, String makes) {
 		return data.recipes().stream().filter(recipe -> recipe.makes().name().equals(makes)).findFirst().orElseThrow();
 	}
@@ -155,9 +175,10 @@ public final class CoreCheck {
 				   {"item":"ok","rarity":"rare"},{"item":"gone","rarity":"rare"},{"item":"ok","rarity":"mythic"}]}],
 				 "npcs":[],"recipes":[{"makes":"ok","count":1,"station":"S","from":[{"item":"gone","count":1}]},
 				   {"makes":"ok","count":1,"station":"S","from":[]},{"makes":"ok","count":1,"station":"S","from":[{"item":"ok","count":0}]},
-				   {"makes":"ok","count":2,"station":"S","from":[{"item":"ok","count":3}]}]}
+				   {"makes":"ok","count":2,"station":"S","from":[{"item":"ok","count":3}]}],
+				 "pets":[{"slug":"p","name":"P"}]}
 				"""), warnings::add);
-		check("good entries survive bad ones: " + warnings, warnings.size() == 8 && data.recipes().size() == 1
+		check("good entries survive bad ones: " + warnings, warnings.size() == 9 && data.pets().isEmpty() && data.recipes().size() == 1
 				&& data.items().size() == 1
 				&& data.mobs().size() == 1 && data.mobsThatDrop(data.item("ok")).size() == 1
 				&& data.mob("m").places().equals(List.of(new Place("Q", 1, -2, 3))));
