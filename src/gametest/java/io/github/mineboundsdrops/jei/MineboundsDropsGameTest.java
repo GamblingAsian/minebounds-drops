@@ -48,10 +48,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		this.context = context;
-		context.runOnClient(client -> {
-			client.options.guiScale().set(2);
-			client.resizeGui();
-		});
+		scale(2);
 		context.getInput().resizeWindow(1400, 900);
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
@@ -80,6 +77,13 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			context.takeScreenshot("failed-" + name.replace(' ', '-'));
 			closeAll();
 		}
+	}
+
+	private void scale(int size) {
+		context.runOnClient(client -> {
+			client.options.guiScale().set(size);
+			client.resizeGui();
+		});
 	}
 
 	private void keyIsFree() {
@@ -191,6 +195,13 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			context.waitTicks(3);
 		}
 
+		scale(4);
+		openInventory();
+		show(WikiIngredient.ITEM_TYPE, longest);
+		context.waitTicks(3);
+		context.takeScreenshot("longest-list-small-screen");
+		closeAll();
+		scale(2);
 		check(longest.name() + " shows all " + total + " mobs over " + pages + " pages, saw " + seen, seen == total);
 		closeAll();
 
@@ -293,6 +304,15 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		search("@minebounds");
 		context.waitTicks(20);
 		context.takeScreenshot("pack-list");
+		var bounds = on(jei -> jei.getGuiRuntime().getIngredientListOverlay().getGridBounds());
+		move(bounds.left() + 9, bounds.top() + 9);
+
+		for (int page = 2; page <= 3; page++) {
+			context.getInput().scroll(-1);
+			context.waitTicks(20);
+			context.takeScreenshot("pack-list-" + page);
+		}
+
 		show(WikiIngredient.ITEM_TYPE, item("Mystic Ash"));
 		context.waitTicks(5);
 		context.takeScreenshot("pack-mystic-ash");

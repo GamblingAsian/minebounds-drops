@@ -29,7 +29,7 @@ import net.minecraft.world.item.Items;
  * page and not every page it appears on.
  */
 final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
-	private static final int WIDTH = 178;
+	private static final int WIDTH = 222;
 	private static final int HEADER = 24;
 	private static final int ROW = 20;
 	private static final int TEXT_X = 22;
