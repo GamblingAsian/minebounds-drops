@@ -55,6 +55,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			until("JEI starts with the plugin", 30_000, () -> on(jei -> true) != null);
 			part("free key", this::keyIsFree);
 			part("complete pages", this::everyPageIsComplete);
+			part("coordinates", this::coordinates);
 			part("clicking", this::clicking);
 			part("long lists", this::longLists);
 			part("lookup key", () -> lookupKey(world));
@@ -84,6 +85,17 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			client.options.guiScale().set(size);
 			client.resizeGui();
 		});
+	}
+
+	private void coordinates() {
+		var font = context.computeOnClient(client -> client.font);
+		String miner = context.computeOnClient(client -> DropCategory.coordinates(font, mob("Zombie Miner")));
+		check("Zombie Miner's coordinates: " + miner, miner.startsWith("394, 88, 335 · "));
+		String most = context.computeOnClient(client -> DropCategory.coordinates(font, MineboundsJeiPlugin.DATA.mobs().stream()
+				.max(java.util.Comparator.comparingInt(mob -> mob.places().size())).orElseThrow()));
+		check("a mob in many places: " + most, most.endsWith(" more"));
+		check("a mob without coordinates says so", context.computeOnClient(client ->
+				DropCategory.coordinates(font, mob("Lich"))).equals("Coordinates not on the wiki"));
 	}
 
 	private void keyIsFree() {
@@ -184,7 +196,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		show(WikiIngredient.ITEM_TYPE, longest);
 		context.waitTicks(3);
 		context.takeScreenshot("longest-list");
-		int visible = on(jei -> DropCategory.visibleRows());
+		int visible = on(jei -> page(jei).visibleRows());
 		List<Mob> seen = new ArrayList<>();
 
 		for (int row = 0; row < visible; row++) {
@@ -430,7 +442,8 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 
 	private void moveToRow(int row, int x) {
 		var layout = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
-		move(layout.getX() + x, layout.getY() + DropCategory.HEADER + row * DropList.ROW + 10);
+		var page = on(MineboundsDropsGameTest::page);
+		move(layout.getX() + x, layout.getY() + page.headerHeight + row * page.rowHeight + page.rowHeight / 2.0);
 	}
 
 	private void moveToSlot(int index) {
@@ -464,6 +477,10 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 				.map(recipe -> recipe instanceof DropPage<?> page ? page.subject().toString() : recipe.toString())
 				.distinct().toList().toString());
 		check(what + ": " + shown, shown.equals("[" + subject + "]"));
+	}
+
+	private static DropCategory<?, ?> page(IJeiRuntime jei) {
+		return (DropCategory<?, ?>) gui(jei).getVisibleRecipeLayouts().getFirst().getRecipeCategory();
 	}
 
 	private Mob mobInRow(int row) {

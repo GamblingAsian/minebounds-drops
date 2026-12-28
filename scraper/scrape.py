@@ -210,7 +210,45 @@ def mob_page(site, link, colors, problems):
     if not regions:
         problems.append(f"{page.title()}: no region on its page")
     return {"slug": slug(link), "name": page.title(), "level": level, "region": ", ".join(regions) or None,
-            "kind": "mob", "url": SITE + link, "drops": drops}
+            "kind": "mob", "url": SITE + link, "places": mob_places(page, problems), "drops": drops}
+
+
+AT = r"-?\d+, -?\d+, -?\d+"
+
+
+def place(name, at):
+    return {"name": name, "at": [int(n) for n in at.split(", ")]}
+
+
+def mob_places(page, problems):
+    """Camps with coordinates, from the data behind the page's map. The wiki keeps some mobs' places off the map."""
+    data = page.data()
+    entry = next((x for x in data if isinstance(x, dict) and {"name", "level", "health"} <= x.keys()), None)
+    if entry is None or data[entry["name"]] != page.title():
+        problems.append(f"{page.title()}: can't read its places")
+        return []
+    camps = [data[i] for i in data[entry["camps"]]] if "camps" in entry else []
+    return [{"name": data[camp["name"]], "at": [data[n] for n in data[camp["at"]]]} for camp in camps if "at" in camp]
+
+
+def boss_places(site, link):
+    """Coordinates stated on a boss's page: "Go to the door at ...", a table's Place column or Door row, or its Where fact."""
+    content, places = site.page(link).content(), []
+    for node in content.find("li"):
+        if m := re.match(rf"Go to (?:the )?(.+?) at ({AT})", node.text()):
+            places.append(place(m[1][0].upper() + m[1][1:], m[2]))
+    for table in content.find("table"):
+        heads = [th.text() for th in table.find("th")]
+        for row in table.find("tr"):
+            cells = [td.text() for td in row.find("td")]
+            if cells and "Place" in heads and re.fullmatch(AT, cells[heads.index("Place")]):
+                places.append(place(f"{heads[0]} {cells[0]}", cells[heads.index("Place")]))
+            elif cells and cells[0] == "Door":
+                places += [place(f"{head} Door", cell) for head, cell in zip(heads[1:], cells[1:]) if re.fullmatch(AT, cell)]
+    for node in content.find("dd"):
+        if m := re.fullmatch(rf"({AT}), (.+)", node.text()):
+            places.append(place(m[2], m[1]))
+    return places
 
 
 def item_page(site, link, colors):
@@ -380,7 +418,7 @@ def main():
         if not drops:
             missing.append(name)
         mobs[link] = {"slug": slug(link), "name": name, "level": None, "region": where, "kind": "boss",
-                      "url": SITE + link, "drops": drops}
+                      "url": SITE + link, "places": boss_places(site, link), "drops": drops}
 
     order = list(RARITIES.values()) + ["not_listed"]
     dropped = {item for mob in mobs.values() for item in mob["drops"]}
@@ -417,6 +455,8 @@ def main():
         + (", ".join(sorted(m["name"] for m in normal if not m["drops"])) or "none"),
         f"Bosses with no stated drops (missing data): {', '.join(missing) or 'none'}",
         f"Drops without a stated rarity or odds: {sum(r == 'not_listed' or not o for m in mobs.values() for r, o in m['drops'].values())}",
+        f"Mobs and bosses without coordinates on the wiki: "
+        + (", ".join(sorted(m["name"] for m in mobs.values() if not m["places"])) or "none"),
         f"Items left out because nothing drops them: {', '.join(unused) or 'none'}",
         f"Mismatches between mob or boss pages and item pages: {len(mismatches)}",
         *("  " + m for m in mismatches),

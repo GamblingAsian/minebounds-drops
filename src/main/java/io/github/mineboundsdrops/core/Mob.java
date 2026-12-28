@@ -8,9 +8,11 @@ import java.util.List;
  *
  * @param level 0 when the wiki does not state one
  * @param region empty when the wiki does not state one
+ * @param places empty when the wiki gives no coordinates
  * @param fallbackIcon id of the vanilla item drawn when there is no picture
  */
-public record Mob(String slug, String name, int level, String region, boolean boss, String fallbackIcon) {
+public record Mob(String slug, String name, int level, String region, boolean boss, List<Place> places,
+		String fallbackIcon) {
 	/** For example "Level 3 · Amethyst Forest". */
 	public String place() {
 		List<String> parts = new ArrayList<>();
