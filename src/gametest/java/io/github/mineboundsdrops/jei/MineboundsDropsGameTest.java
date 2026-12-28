@@ -63,6 +63,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			part("free key", this::keyIsFree);
 			part("complete pages", this::everyPageIsComplete);
 			part("coordinates", this::coordinates);
+			part("defense", this::defense);
 			part("clicking", this::clicking);
 			part("long lists", this::longLists);
 			part("recipes", this::recipes);
@@ -99,13 +100,27 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 
 	private void coordinates() {
 		var font = context.computeOnClient(client -> client.font);
-		String miner = context.computeOnClient(client -> DropCategory.coordinates(font, mob("Zombie Miner")));
+		String miner = context.computeOnClient(client -> DropCategory.coordinates(font, mob("Zombie Miner"), 0, 1).getFirst());
 		check("Zombie Miner's coordinates: " + miner, miner.startsWith("394, 88, 335 · "));
 		String most = context.computeOnClient(client -> DropCategory.coordinates(font, MineboundsJeiPlugin.DATA.mobs().stream()
-				.max(java.util.Comparator.comparingInt(mob -> mob.places().size())).orElseThrow()));
+				.max(java.util.Comparator.comparingInt(mob -> mob.places().size())).orElseThrow(), 0, 1).getFirst());
 		check("a mob in many places: " + most, most.endsWith(" more"));
 		check("a mob without coordinates says so", context.computeOnClient(client ->
-				DropCategory.coordinates(font, mob("Lich"))).equals("Coordinates not on the wiki"));
+				DropCategory.coordinates(font, mob("Lich"), 0, 1)).equals(List.of("Coordinates not on the wiki")));
+		check("every mob's coordinates fit beside its Defense", context.computeOnClient(client -> MineboundsJeiPlugin.DATA.mobs().stream()
+				.allMatch(mob -> DropCategory.coordinates(font, mob, 100, 2).size() <= 2)));
+	}
+
+	/** Pictures of the corner with Defense: numbers, ranges, Immune, none on the wiki, and a shop, which has none. */
+	private void defense() {
+		for (String name : List.of("Hoglin", "Viper Eel", "Giant Amethyst Beetle", "Heavy Armored Skeletal Warrior", "Gemstone Scorpion",
+				"The Infested One", "The Ascended Basilisk", "Fennec", "Hela")) {
+			openInventory();
+			show(WikiIngredient.MOB_TYPE, mob(name));
+			context.waitTicks(3);
+			context.takeScreenshot("defense-" + name.toLowerCase(java.util.Locale.ROOT).replace(' ', '-'));
+			closeAll();
+		}
 	}
 
 	private void keyIsFree() {

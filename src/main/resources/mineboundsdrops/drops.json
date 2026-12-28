@@ -4224,6 +4224,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "81",
+    "ranged": "81",
+    "magic": "81"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -4342,6 +4347,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "86",
+    "ranged": "86",
+    "magic": "86"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -4454,6 +4464,7 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/amethyst_beetle",
    "places": [],
+   "defense": null,
    "drops": [],
    "fallback": "minecraft:spider_eye"
   },
@@ -4465,6 +4476,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/amethyst_butterfly",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:honeycomb"
   },
@@ -4501,6 +4517,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "192",
+    "ranged": "140",
+    "magic": "140"
+   },
    "drops": [
     {
      "item": "arcane_ash",
@@ -4702,6 +4723,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "100",
+    "ranged": "69",
+    "magic": "82"
+   },
    "drops": [
     {
      "item": "coin_purse",
@@ -4871,6 +4897,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "61",
+    "ranged": "90",
+    "magic": "72"
+   },
    "drops": [
     {
      "item": "coin_purse",
@@ -5018,6 +5049,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/axolotl",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -5038,6 +5074,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "90",
+    "ranged": "90",
+    "magic": "90"
+   },
    "drops": [
     {
      "item": "basilisk_skin",
@@ -5124,6 +5165,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "170",
+    "ranged": "170",
+    "magic": "170"
+   },
    "drops": [
     {
      "item": "cobalt_mould",
@@ -5223,6 +5269,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "14",
+    "ranged": "14",
+    "magic": "14"
+   },
    "drops": [
     {
      "item": "honey_comb",
@@ -5295,6 +5346,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "24",
+    "ranged": "44",
+    "magic": "44"
+   },
    "drops": [
     {
      "item": "black_bear_fur",
@@ -5367,6 +5423,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/bloodwing_butterfly",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:honeycomb"
   },
@@ -5395,6 +5456,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "80",
+    "ranged": "53",
+    "magic": "64"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -5514,6 +5580,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "48",
+    "ranged": "73",
+    "magic": "58"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -5647,6 +5718,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "125",
+    "ranged": "164",
+    "magic": "140"
+   },
    "drops": [
     {
      "item": "diamond_tipped_arrow",
@@ -5887,6 +5963,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "4",
+    "ranged": "4",
+    "magic": "4"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -5939,6 +6020,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/cinderwing_butterfly",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:honeycomb"
   },
@@ -6031,6 +6117,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -6109,6 +6200,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "109",
+    "ranged": "109",
+    "magic": "109"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -6226,6 +6322,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "75",
+    "ranged": "75",
+    "magic": "110"
+   },
    "drops": [
     {
      "item": "rugged_ore_bag",
@@ -6498,6 +6599,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "90",
+    "ranged": "108",
+    "magic": "133"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -6606,6 +6712,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "80",
+    "ranged": "118",
+    "magic": "96"
+   },
    "drops": [
     {
      "item": "feral_claw",
@@ -6736,6 +6847,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "27",
+    "ranged": "27",
+    "magic": "27"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -6807,6 +6923,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "172",
+    "ranged": "155",
+    "magic": "155"
+   },
    "drops": [
     {
      "item": "acid_gland",
@@ -6876,6 +6997,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "98",
+    "ranged": "139",
+    "magic": "115"
+   },
    "drops": [
     {
      "item": "coiled_fur",
@@ -7008,6 +7134,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/dolphin",
    "places": [],
+   "defense": {
+    "melee": "38",
+    "ranged": "38",
+    "magic": "38"
+   },
    "drops": [
     {
      "item": "white_pearl",
@@ -7042,6 +7173,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "118",
+    "ranged": "118",
+    "magic": "118"
+   },
    "drops": [
     {
      "item": "chum",
@@ -7159,6 +7295,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "40",
+    "ranged": "40",
+    "magic": "40"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -7256,6 +7397,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "8",
+    "ranged": "8",
+    "magic": "8"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -7308,6 +7454,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/dune_moth",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:honeycomb"
   },
@@ -7328,6 +7479,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "Immune",
+    "ranged": "144",
+    "magic": "Immune"
+   },
    "drops": [
     {
      "item": "ancient_treasure",
@@ -7404,6 +7560,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "136",
+    "ranged": "Immune",
+    "magic": "Immune"
+   },
    "drops": [
     {
      "item": "ancient_treasure",
@@ -7483,6 +7644,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "63",
+    "ranged": "63",
+    "magic": "63"
+   },
    "drops": [
     {
      "item": "gilded_auctioneers_orb",
@@ -7665,6 +7831,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "48",
+    "ranged": "75",
+    "magic": "48"
+   },
    "drops": [
     {
      "item": "faint_crystalline_flakes",
@@ -7712,6 +7883,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/evil_ent",
    "places": [],
+   "defense": {
+    "melee": "92",
+    "ranged": "128",
+    "magic": "92"
+   },
    "drops": [
     {
      "item": "pristine_ore_bag",
@@ -7804,6 +7980,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "107",
+    "ranged": "107",
+    "magic": "Immune"
+   },
    "drops": [
     {
      "item": "enchanted_ash",
@@ -8061,6 +8242,7 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/fennec",
    "places": [],
+   "defense": null,
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -8089,6 +8271,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "125",
+    "ranged": "125",
+    "magic": "125"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -8252,6 +8439,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "92",
+    "ranged": "92",
+    "magic": "92"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -8362,6 +8554,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "102",
+    "ranged": "102",
+    "magic": "102"
+   },
    "drops": [
     {
      "item": "broken_wishbone",
@@ -8464,6 +8661,7 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/forest_critter",
    "places": [],
+   "defense": null,
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -8475,6 +8673,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/forgelord",
    "places": [],
+   "defense": {
+    "melee": "134",
+    "ranged": "185",
+    "magic": "134"
+   },
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -8486,6 +8689,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/forgewalker",
    "places": [],
+   "defense": {
+    "melee": "134",
+    "ranged": "185",
+    "magic": "134"
+   },
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -8522,6 +8730,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "77 to 144",
+    "ranged": "Immune",
+    "magic": "77 to 144"
+   },
    "drops": [
     {
      "item": "bejewelled_husk",
@@ -8596,6 +8809,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "144",
+    "ranged": "172",
+    "magic": "124"
+   },
    "drops": [
     {
      "item": "pristine_ore_bag",
@@ -8725,6 +8943,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "108",
+    "ranged": "152",
+    "magic": "126"
+   },
    "drops": [
     {
      "item": "gilded_auctioneers_orb",
@@ -8871,6 +9094,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "52",
+    "ranged": "Immune",
+    "magic": "62"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -8955,6 +9183,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "Immune",
+    "ranged": "Immune",
+    "magic": "105"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -9031,6 +9264,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "71",
+    "ranged": "71",
+    "magic": "71"
+   },
    "drops": [
     {
      "item": "faint_crystalline_flakes",
@@ -9148,6 +9386,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "116",
+    "ranged": "161",
+    "magic": "116"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -9260,6 +9503,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "31",
+    "ranged": "31",
+    "magic": "31"
+   },
    "drops": [
     {
      "item": "faint_crystalline_flakes",
@@ -9332,6 +9580,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "113",
+    "ranged": "113",
+    "magic": "113"
+   },
    "drops": [
     {
      "item": "broken_wishbone",
@@ -9453,6 +9706,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "Immune",
+    "ranged": "129",
+    "magic": "111"
+   },
    "drops": [
     {
      "item": "animated_ether",
@@ -9497,6 +9755,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "45",
+    "ranged": "71",
+    "magic": "71"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -9578,6 +9841,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "148",
+    "ranged": "112",
+    "magic": "125"
+   },
    "drops": [
     {
      "item": "coin_purse",
@@ -9747,6 +10015,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "103",
+    "ranged": "137",
+    "magic": "115"
+   },
    "drops": [
     {
      "item": "coin_purse",
@@ -9943,6 +10216,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "50",
+    "ranged": "64",
+    "magic": "50"
+   },
    "drops": [
     {
      "item": "cracked_ivory_flakes",
@@ -10030,6 +10308,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "53",
+    "ranged": "53",
+    "magic": "53"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -10214,6 +10497,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "159",
+    "ranged": "114",
+    "magic": "132"
+   },
    "drops": [
     {
      "item": "arcane_ash",
@@ -10466,6 +10754,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "111 to 155",
+    "ranged": "111 to 155",
+    "magic": "111 to 155"
+   },
    "drops": [
     {
      "item": "gem_bag",
@@ -10518,6 +10811,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_creeper",
    "places": [],
+   "defense": {
+    "melee": "77",
+    "ranged": "77",
+    "magic": "77"
+   },
    "drops": [
     {
      "item": "delve_treasure",
@@ -10540,6 +10838,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_evoker",
    "places": [],
+   "defense": {
+    "melee": "98",
+    "ranged": "98",
+    "magic": "115"
+   },
    "drops": [
     {
      "item": "delve_treasure",
@@ -10562,6 +10865,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_skeleton",
    "places": [],
+   "defense": {
+    "melee": "88",
+    "ranged": "88",
+    "magic": "88"
+   },
    "drops": [
     {
      "item": "delve_treasure",
@@ -10584,6 +10892,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_slime",
    "places": [],
+   "defense": {
+    "melee": "70",
+    "ranged": "101",
+    "magic": "101"
+   },
    "drops": [
     {
      "item": "delve_treasure",
@@ -10606,6 +10919,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_warden",
    "places": [],
+   "defense": {
+    "melee": "130",
+    "ranged": "113",
+    "magic": "113"
+   },
    "drops": [
     {
      "item": "delve_treasure",
@@ -10628,6 +10946,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_zombie",
    "places": [],
+   "defense": {
+    "melee": "67",
+    "ranged": "67",
+    "magic": "67"
+   },
    "drops": [
     {
      "item": "delve_treasure",
@@ -10675,6 +10998,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "19",
+    "ranged": "19",
+    "magic": "19"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -10764,6 +11092,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "39",
+    "ranged": "39",
+    "magic": "39"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -10883,6 +11216,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "28",
+    "ranged": "28",
+    "magic": "28"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -10977,6 +11315,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "150",
+    "ranged": "150",
+    "magic": "150"
+   },
    "drops": [
     {
      "item": "magma_pocket",
@@ -11116,6 +11459,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "123",
+    "ranged": "123",
+    "magic": "123"
+   },
    "drops": [
     {
      "item": "feral_blood",
@@ -11238,6 +11586,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/lava_fly",
    "places": [],
+   "defense": {
+    "melee": "90",
+    "ranged": "90",
+    "magic": "90"
+   },
    "drops": [
     {
      "item": "magnetic_dust",
@@ -11317,6 +11670,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "84",
+    "ranged": "119",
+    "magic": "119"
+   },
    "drops": [
     {
      "item": "cinder_jelly",
@@ -11389,6 +11747,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "93",
+    "ranged": "93",
+    "magic": "93"
+   },
    "drops": [
     {
      "item": "chum",
@@ -11441,6 +11804,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/lich",
    "places": [],
+   "defense": {
+    "melee": "77",
+    "ranged": "77",
+    "magic": "92"
+   },
    "drops": [
     {
      "item": "pristine_ore_bag",
@@ -11548,6 +11916,7 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/lily_paddle",
    "places": [],
+   "defense": null,
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -11576,6 +11945,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "119",
+    "ranged": "119",
+    "magic": "119"
+   },
    "drops": [
     {
      "item": "pristine_ore_bag",
@@ -11652,6 +12026,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "56",
+    "ranged": "68",
+    "magic": "68"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -11726,6 +12105,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "167",
+    "ranged": "167",
+    "magic": "167"
+   },
    "drops": [
     {
      "item": "feral_blood",
@@ -11841,6 +12225,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "60",
+    "ranged": "60",
+    "magic": "60"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -11962,6 +12351,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "115",
+    "ranged": "81",
+    "magic": "95"
+   },
    "drops": [
     {
      "item": "ancient_coins",
@@ -12133,6 +12527,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "75",
+    "ranged": "108",
+    "magic": "89"
+   },
    "drops": [
     {
      "item": "ancient_coins",
@@ -12290,6 +12689,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/murk_wolf",
    "places": [],
+   "defense": {
+    "melee": "57",
+    "ranged": "69",
+    "magic": "57"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -12387,6 +12791,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/myre_butterfly",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:honeycomb"
   },
@@ -12423,6 +12832,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "104",
+    "ranged": "142",
+    "magic": "117"
+   },
    "drops": [
     {
      "item": "mystic_jelly",
@@ -12465,6 +12879,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/ochre_butterfly",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:honeycomb"
   },
@@ -12501,6 +12920,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "8",
+    "ranged": "8",
+    "magic": "8"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -12594,6 +13018,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "25",
+    "ranged": "25",
+    "magic": "25"
+   },
    "drops": [
     {
      "item": "arrow",
@@ -12732,6 +13161,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "25",
+    "ranged": "25",
+    "magic": "25"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -12836,6 +13270,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "140",
+    "ranged": "140",
+    "magic": "140"
+   },
    "drops": [
     {
      "item": "diamond_tipped_arrow",
@@ -13093,6 +13532,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "21",
+    "ranged": "21",
+    "magic": "21"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -13164,6 +13608,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "142",
+    "ranged": "Immune",
+    "magic": "163"
+   },
    "drops": [
     {
      "item": "animated_ether",
@@ -13213,6 +13662,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "66",
+    "ranged": "78",
+    "magic": "66"
+   },
    "drops": [
     {
      "item": "coarse_hair",
@@ -13375,6 +13829,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/reaver",
    "places": [],
+   "defense": {
+    "melee": "133",
+    "ranged": "Immune",
+    "magic": "Immune"
+   },
    "drops": [
     {
      "item": "pristine_ore_bag",
@@ -13515,6 +13974,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -13569,6 +14033,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "120",
+    "ranged": "163",
+    "magic": "163"
+   },
    "drops": [
     {
      "item": "fine_ivory_flakes",
@@ -13691,6 +14160,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "132",
+    "ranged": "Immune",
+    "magic": "Immune"
+   },
    "drops": [
     {
      "item": "flawless_ivory_flakes",
@@ -13808,6 +14282,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "13",
+    "ranged": "13",
+    "magic": "13"
+   },
    "drops": [
     {
      "item": "cracked_ivory_flakes",
@@ -13892,6 +14371,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "37",
+    "ranged": "37",
+    "magic": "37"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -14042,6 +14526,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "61",
+    "ranged": "39",
+    "magic": "47"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -14151,6 +14640,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "126",
+    "ranged": "126",
+    "magic": "126"
+   },
    "drops": [
     {
      "item": "arcane_ash",
@@ -14322,6 +14816,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "103",
+    "ranged": "103",
+    "magic": "121"
+   },
    "drops": [
     {
      "item": "enchanted_ash",
@@ -14654,6 +15153,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "89",
+    "ranged": "59",
+    "magic": "59"
+   },
    "drops": [
     {
      "item": "ancient_coins",
@@ -14895,6 +15399,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "34",
+    "ranged": "56",
+    "magic": "43"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -15007,6 +15516,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "56",
+    "ranged": "83",
+    "magic": "83"
+   },
    "drops": [
     {
      "item": "swamp_jelly",
@@ -15077,6 +15591,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "16",
+    "ranged": "34",
+    "magic": "34"
+   },
    "drops": [
     {
      "item": "unrefined_mud",
@@ -15119,6 +15638,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "133",
+    "ranged": "152",
+    "magic": "133"
+   },
    "drops": [
     {
      "item": "flawless_ivory_flakes",
@@ -15251,6 +15775,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/tadpole",
    "places": [],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -15287,6 +15816,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "89",
+    "ranged": "89",
+    "magic": "89"
+   },
    "drops": [
     {
      "item": "broken_wishbone",
@@ -15414,6 +15948,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "123",
+    "ranged": "162",
+    "magic": "123"
+   },
    "drops": [
     {
      "item": "fine_ivory_flakes",
@@ -15586,6 +16125,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "0",
+    "ranged": "0",
+    "magic": "0"
+   },
    "drops": [
     {
      "item": "cracked_gale_flakes",
@@ -15640,6 +16184,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "80",
+    "ranged": "67",
+    "magic": "67"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -15829,6 +16378,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "52",
+    "ranged": "52",
+    "magic": "52"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",
@@ -16050,6 +16604,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "121",
+    "ranged": "121",
+    "magic": "121"
+   },
    "drops": [
     {
      "item": "coiled_fur",
@@ -16186,6 +16745,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "149",
+    "ranged": "129",
+    "magic": "Immune"
+   },
    "drops": [
     {
      "item": "animated_ether",
@@ -16243,6 +16807,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "34",
+    "ranged": "57",
+    "magic": "34"
+   },
    "drops": [
     {
      "item": "mystic_ash",
@@ -16295,6 +16864,11 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/viper_eel",
    "places": [],
+   "defense": {
+    "melee": "400",
+    "ranged": "400",
+    "magic": "400"
+   },
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -16306,6 +16880,7 @@
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/volcanic_salamander",
    "places": [],
+   "defense": null,
    "drops": [],
    "fallback": "minecraft:name_tag"
   },
@@ -16350,6 +16925,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "76",
+    "ranged": "76",
+    "magic": "76"
+   },
    "drops": [
     {
      "item": "broken_wishbone",
@@ -16457,6 +17037,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "60",
+    "ranged": "60",
+    "magic": "60"
+   },
    "drops": [
     {
      "item": "faint_crystalline_flakes",
@@ -16571,6 +17156,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "74",
+    "ranged": "74",
+    "magic": "74"
+   },
    "drops": [
     {
      "item": "enchanted_ash",
@@ -16811,6 +17401,11 @@
      ]
     }
    ],
+   "defense": {
+    "melee": "16",
+    "ranged": "16",
+    "magic": "16"
+   },
    "drops": [
     {
      "item": "auctioneers_orb",

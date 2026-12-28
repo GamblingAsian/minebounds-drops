@@ -17,7 +17,7 @@ An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop eac
 - Click an item, or press **R** on it, to see every mob that drops it, best odds first. Scroll the list with the mouse wheel or the bar.
 - Each mob shows its region and its coordinates. Point at it to see every place by name. If the wiki doesn't give coordinates, it says so.
 - If an NPC sells the item, the NPC is at the top of that list, with the price, region and coordinates. Click the NPC to see everything in the shop. You can search for NPCs by name too.
-- Click a mob to see its full drop list, also best odds first. Click an item there to go back to that item's mobs.
+- Click a mob to see its full drop list, also best odds first. Click an item there to go back to that item's mobs. The top right corner shows the mob's Defense against melee, ranged and magic attacks: a lower number is easier to hit, and Immune means that this style does nothing. A boss whose strength varies has a range.
 - Click an item that can be made to see its recipe, with the place or NPC that makes it. For an item that is also dropped, the recipe is on the second tab.
 - Point at an item to see the tooltip that it has in your inventory on MineBounds, with the same text, colors and frame. Before you join, you see the same words as plain text.
 - Right-click a material, or press **U** on it, to see everything it makes. A material that is neither dropped, sold nor made, such as raw meat, says where the wiki says to get it.
