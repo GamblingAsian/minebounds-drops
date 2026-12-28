@@ -72,6 +72,11 @@ final class Icons {
 		return model(item) != null;
 	}
 
+	/** Whether the resource pack in use is the one that MineBounds sends to everyone who joins. */
+	static boolean isMineBoundsPack() {
+		return 2 * MineboundsJeiPlugin.DATA.items().stream().filter(Icons::inPack).count() > MineboundsJeiPlugin.DATA.items().size();
+	}
+
 	static boolean inPack(Pet pet) {
 		return model(pet) != null;
 	}

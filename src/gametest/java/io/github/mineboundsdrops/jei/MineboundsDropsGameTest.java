@@ -16,11 +16,13 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.IRecipeLayoutDrawable;
 import mezz.jei.api.ingredients.IIngredientType;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.types.IRecipeType;
@@ -455,7 +457,18 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		check("normal recipes stay outside MineBounds: " + before, before.contains("minecraft:crafting")
 				&& before.contains("minecraft:smelting"));
 		check("a stick has normal recipes", pagesFor(Items.STICK) > 0);
-		context.runOnClient(client -> MineboundsJeiPlugin.hideMinecraftRecipes(MineboundsJeiPlugin.runtime));
+		search("");
+		check("normal items are listed outside MineBounds", !MineboundsJeiPlugin.minecraftHidden && normalItems() > 1000);
+		context.runOnClient(client -> MineboundsJeiPlugin.hideMinecraft(MineboundsJeiPlugin.runtime));
+		context.waitTicks(20);
+		check("no normal items are listed: " + normalItems(), normalItems() == 0);
+		check("only this mod's entries are left", listed().stream().allMatch(entry -> entry instanceof DropItem
+				|| entry instanceof Mob || entry instanceof Pet) && listed().size() == MineboundsJeiPlugin.DATA.items().size()
+				+ MineboundsJeiPlugin.DATA.mobs().size() + MineboundsJeiPlugin.DATA.pets().size());
+		openInventory();
+		context.waitTicks(5);
+		context.takeScreenshot("normal-items-hidden");
+		closeAll();
 		List<String> after = categories();
 		check("only normal recipes are hidden: " + after, after.equals(before.stream()
 				.filter(id -> !id.startsWith("minecraft:")).toList()) && after.contains("mineboundsdrops:recipes"));
@@ -467,6 +480,19 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		show(WikiIngredient.ITEM_TYPE, item("Alchemist's Sword"));
 		expectRecipes("MineBounds recipes still open", "Alchemist's Sword");
 		closeAll();
+	}
+
+	private int normalItems() {
+		return on(jei -> filtered(jei, VanillaTypes.ITEM_STACK).size());
+	}
+
+	/** Everything in JEI's list, of every kind. */
+	private List<Object> listed() {
+		return on(jei -> {
+			List<Object> all = new ArrayList<>();
+			jei.getIngredientManager().getRegisteredIngredientTypes().forEach(type -> all.addAll(filtered(jei, type)));
+			return all;
+		});
 	}
 
 	private List<String> categories() {
@@ -554,6 +580,15 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			throw new UncheckedIOException(e);
 		}
 
+		// As if JEI had started on a server with an unknown address, before the pack arrived.
+		context.runOnClient(client -> {
+			var jei = MineboundsJeiPlugin.runtime;
+			jei.getJeiHelpers().getIngredientVisibility().unhideIngredients(VanillaTypes.ITEM_STACK,
+					MineboundsJeiPlugin.minecraftIngredients(jei, VanillaTypes.ITEM_STACK), Set.of(UidContext.Ingredient));
+			MineboundsJeiPlugin.minecraftHidden = false;
+		});
+		context.waitTicks(20);
+		check("normal items are back for the test", normalItems() > 1000 && !on(jei -> Icons.isMineBoundsPack()));
 		var reloaded = context.computeOnClient(client -> {
 			var packs = client.getResourcePackRepository();
 			packs.reload();
@@ -565,6 +600,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		until("the MineBounds pack loads", 120_000, reloaded::isDone);
 		// The loading screen fades out over the game.
 		context.waitTicks(60);
+		check("the pack hides normal items by itself: " + normalItems(), MineboundsJeiPlugin.minecraftHidden && normalItems() == 0);
 		List<DropItem> without = on(jei -> MineboundsJeiPlugin.DATA.items().stream().filter(item -> !Icons.inPack(item)).toList());
 		check("Mystic Ash has the pack's picture", !without.contains(item("Mystic Ash")));
 		MineboundsDropsClient.LOGGER.info("[test] {} of {} items have the pack's picture. Not: {}",
