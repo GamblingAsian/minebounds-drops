@@ -44,7 +44,7 @@ final class Icons {
 				.listResources("items", id -> id.getPath().endsWith(JSON) && !NOT_ITEMS.contains(id.getNamespace())).keySet()) {
 			String path = file.getPath().substring(FOLDER.length(), file.getPath().length() - JSON.length());
 
-			// See-through versions of items, drawn where one is missing.
+			// See-through versions of items.
 			if (path.contains("ghost/")) {
 				continue;
 			}
