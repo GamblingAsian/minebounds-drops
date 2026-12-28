@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Three lines of text, then the materials in a row, an arrow and the result. */
+/** Three lines of text, then the materials in a row with their amounts below them, an arrow and the result. */
 final class RecipeCategory implements IRecipeCategory<Recipe> {
 	/** Fits the longest potion name. */
 	static final int WIDTH = 240;
@@ -53,7 +53,7 @@ final class RecipeCategory implements IRecipeCategory<Recipe> {
 
 	@Override
 	public int getHeight() {
-		return SLOTS_Y + SLOT + 2;
+		return SLOTS_Y + SLOT + 11;
 	}
 
 	@Override
@@ -71,6 +71,10 @@ final class RecipeCategory implements IRecipeCategory<Recipe> {
 		return 1 + recipe.materials().size() * SLOT + ARROW_GAP;
 	}
 
+	private static int resultX(Recipe recipe) {
+		return arrowX(recipe) + ARROW_WIDTH + ARROW_GAP + 1;
+	}
+
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, Recipe recipe, IFocusGroup focuses) {
 		for (int i = 0; i < recipe.materials().size(); i++) {
@@ -79,20 +83,19 @@ final class RecipeCategory implements IRecipeCategory<Recipe> {
 					.setStandardSlotBackground(), material.count());
 		}
 
-		amount(builder.addOutputSlot(arrowX(recipe) + ARROW_WIDTH + ARROW_GAP + 1, SLOTS_Y)
+		amount(builder.addOutputSlot(resultX(recipe), SLOTS_Y)
 				.add(WikiIngredient.ITEM_TYPE, recipe.makes()).setStandardSlotBackground(), recipe.count());
 	}
 
 	private static void amount(IRecipeSlotBuilder slot, int count) {
 		if (count > 1) {
-			slot.setOverlay(new Amount(count), 0, 0)
-					.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.literal("Amount: " + count)));
+			slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.literal("Amount: " + count)));
 		}
 	}
 
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, Recipe recipe, IFocusGroup focuses) {
-		builder.addRecipeArrow().setPosition(arrowX(recipe), SLOTS_Y);
+		builder.addRecipeArrowWidget().setPosition(arrowX(recipe), SLOTS_Y);
 	}
 
 	@Override
@@ -101,25 +104,17 @@ final class RecipeCategory implements IRecipeCategory<Recipe> {
 		graphics.text(font, recipe.makes().name(), 1, 2, DARK, false);
 		graphics.text(font, recipe.about(), 1, 12, GRAY, false);
 		graphics.text(font, recipe.where(), 1, 22, GRAY, false);
+
+		for (int i = 0; i < recipe.materials().size(); i++) {
+			drawAmount(graphics, font, recipe.materials().get(i).count(), 2 + i * SLOT);
+		}
+
+		drawAmount(graphics, font, recipe.count(), resultX(recipe));
 	}
 
-	/** A number in the corner of a slot, like the one on a stack of items. */
-	private record Amount(int count) implements IDrawable {
-		@Override
-		public int getWidth() {
-			return 16;
-		}
-
-		@Override
-		public int getHeight() {
-			return 16;
-		}
-
-		@Override
-		public void draw(GuiGraphicsExtractor graphics, int x, int y) {
-			Font font = Minecraft.getInstance().font;
-			String text = Integer.toString(count);
-			graphics.text(font, text, x + 17 - font.width(text), y + 9, 0xFFFFFFFF, true);
-		}
+	/** Under the slot, because white numbers on top of pale icons can't be read. */
+	private static void drawAmount(GuiGraphicsExtractor graphics, Font font, int count, int slotX) {
+		String text = Integer.toString(count);
+		graphics.text(font, text, slotX + 8 - (font.width(text) - 1) / 2, SLOTS_Y + SLOT + 1, DARK, false);
 	}
 }
