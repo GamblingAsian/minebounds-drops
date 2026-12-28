@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mineboundsdrops",
+  "version": "${version}",
+  "name": "MineBounds Drops",
+  "description": "A JEI add-on that shows which MineBounds mobs drop each item. Unofficial; the data comes from the MineBounds wiki.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.mineboundsdrops.MineboundsDropsClient"],
+    "jei_mod_plugin": ["io.github.mineboundsdrops.jei.MineboundsJeiPlugin"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*",
+    "jei": ">=32.0.0"
+  }
+}

@@ -1,0 +1,75 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+	// JEI and the config library it needs.
+	maven {
+		name = 'BlameJared'
+		url = 'https://maven.blamejared.com/'
+		content {
+			includeGroup 'mezz.jei'
+			includeGroupByRegex 'net\\.mezzdev.*'
+		}
+	}
+}
+
+// Tests that start the real game client: gradle runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'mineboundsdrops-gametest'
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Compiled against JEI's public API only. The full mod is used to run the game and is not bundled.
+	compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
+	compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+	localRuntime "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
+	gametestCompileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+	// The repository that /mbdrops update reads releases from, set by GitHub Actions.
+	def repo = System.getenv("GITHUB_REPOSITORY") ?: "GamblingAsian/minebounds-drops"
+	inputs.property "repo", repo
+	filesMatching("mineboundsdrops-build.properties") {
+		expand "repo": repo
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Checks of the data file, sorting, name matching and versions, without starting the game. Part of "build".
+tasks.register('coreCheck', JavaExec) {
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'io.github.mineboundsdrops.CoreCheck'
+}
+tasks.named('check') {
+	dependsOn 'coreCheck'
+}
+
+// The checks run through coreCheck; there are no JUnit tests to discover.
+tasks.named("test") {
+	enabled = false
+}
