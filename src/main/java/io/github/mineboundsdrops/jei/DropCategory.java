@@ -4,6 +4,7 @@ import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.Place;
+import io.github.mineboundsdrops.core.Rarity;
 import java.util.List;
 import java.util.function.Function;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -70,20 +71,30 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		this.rowHeight = rowHeight;
 	}
 
-	/** "Mob Drops": every mob that drops one item. */
+	/** "Where to Get It": every mob that drops one item, and before them every NPC that sells it. */
 	static DropCategory<DropItem, Mob> ofItem(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.ITEM_PAGES, "mineboundsdrops.category.item",
-				gui.createDrawableItemStack(new ItemStack(Items.ZOMBIE_HEAD)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
-				page -> "Dropped by " + page.rows().size() + (page.rows().size() == 1 ? " mob" : " mobs"),
+				gui.createDrawableItemStack(new ItemStack(Items.COMPASS)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
+				DropCategory::sources,
 				drop -> drop.mob().level() > 0 ? "Lv " + drop.mob().level() : "",
-				drop -> drop.mob().region().isEmpty() && drop.mob().boss() ? "Boss" : drop.mob().region(), 24, 30);
+				drop -> drop.mob().region().isEmpty() && drop.mob().kind() == Mob.Kind.BOSS ? "Boss" : drop.mob().region(), 24, 30);
 	}
 
-	/** Everything that one mob drops. */
+	/** Everything that one mob drops or one NPC sells. */
 	static DropCategory<Mob, DropItem> ofMob(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.MOB_PAGES, "mineboundsdrops.category.mob",
 				gui.createDrawableItemStack(new ItemStack(Items.CHEST)), WikiIngredient.MOB, WikiIngredient.ITEM, Drop::item,
-				page -> page.subject().place(), drop -> "", drop -> "", 34, 20);
+				page -> page.subject().place(), drop -> "", drop -> split(drop)[1], 34, 20);
+	}
+
+	/** Such as "Sold by Hela · Dropped by 8 mobs". */
+	private static String sources(DropPage<DropItem> page) {
+		List<String> sellers = page.rows().stream().filter(drop -> drop.rarity() == Rarity.SOLD)
+				.map(drop -> drop.mob().name()).distinct().toList();
+		long mobs = page.rows().stream().filter(drop -> drop.rarity() != Rarity.SOLD).count();
+		String sold = sellers.isEmpty() ? "" : "Sold by " + String.join(" and ", sellers);
+		String dropped = mobs == 0 ? "" : "Dropped by " + mobs + (mobs == 1 ? " mob" : " mobs");
+		return sold.isEmpty() && dropped.isEmpty() ? "No mob drops it" : sold + (sold.isEmpty() || dropped.isEmpty() ? "" : " · ") + dropped;
 	}
 
 	@Override
@@ -130,8 +141,11 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	public void setRecipe(IRecipeLayoutBuilder builder, DropPage<S> page, IFocusGroup focuses) {
 		IIngredientType<S> subjectType = subject.getIngredientType();
 		builder.addOutputSlot(2, 2).add(subjectType, page.subject()).setStandardSlotBackground();
-		// Lets U and right-click open the same page as R and left-click.
-		builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(subjectType, page.subject());
+
+		// Lets U and right-click open the same page as R and left-click, unless they have recipes to show.
+		if (!(page.subject() instanceof DropItem item && MineboundsJeiPlugin.DATA.isMaterial(item))) {
+			builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(subjectType, page.subject());
+		}
 
 		for (Drop drop : page.rows()) {
 			int above = DropList.iconOffset(rowHeight);
@@ -140,8 +154,9 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 					.add(linked.getIngredientType(), link.apply(drop))
 					// The whole row can be clicked, not only the icon.
 					.setHoverPadding(above - 1, above, 1, WIDTH - DropList.BAR - 20)
-					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal("Drop rarity: "
-							+ drop.rarity().label() + (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
+					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal(
+							drop.rarity() == Rarity.SOLD ? "Price: " + drop.odds() : "Drop rarity: " + drop.rarity().label()
+									+ (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
 		}
 	}
 
@@ -165,18 +180,32 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		}
 
 		if (page.rows().isEmpty()) {
-			left(graphics, font, "The wiki lists no drops", headerHeight + 6, GRAY, 0);
+			List<String> lines = page.subject() instanceof DropItem item && !item.sources().isEmpty() ? item.sources()
+					: List.of("The wiki lists no drops");
+
+			for (int i = 0; i < lines.size(); i++) {
+				left(graphics, font, lines.get(i), headerHeight + 6 + i * 10, GRAY, 0);
+			}
 		}
+	}
+
+	/** The odds or price, and what stands in brackets after it: "400 MineBucks (30 minutes)" is a price and a time. */
+	private static String[] split(Drop drop) {
+		int bracket = drop.odds().indexOf(" (");
+		return bracket < 0 ? new String[] {drop.odds(), ""}
+				: new String[] {drop.odds().substring(0, bracket), drop.odds().substring(bracket + 2, drop.odds().length() - 1)};
 	}
 
 	/** First line: name, level and odds. Second line: region and rarity. Third line, for mobs: coordinates. */
 	private void drawRow(GuiGraphicsExtractor graphics, Drop drop, int y) {
 		Font font = Minecraft.getInstance().font;
 		String levelText = level.apply(drop);
+		// A shop's rows have an empty second line, so long item names keep more room.
+		String odds = link.apply(drop) instanceof DropItem ? split(drop)[0] : drop.odds();
 		int levelWidth = levelText.isEmpty() ? 0 : font.width(levelText) + 4;
-		int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, levelWidth + font.width(drop.odds()));
+		int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, levelWidth + font.width(odds));
 		graphics.text(font, levelText, nameEnd + 4, y + 2, GRAY, false);
-		right(graphics, font, drop.odds(), y + 2, DARK);
+		right(graphics, font, odds, y + 2, DARK);
 
 		String rarity = drop.rarity().label();
 		left(graphics, font, region.apply(drop), y + 11, GRAY, font.width(rarity));

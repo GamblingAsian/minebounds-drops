@@ -7,6 +7,8 @@ import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
 import io.github.mineboundsdrops.core.Place;
 import io.github.mineboundsdrops.core.Rarity;
+import io.github.mineboundsdrops.core.Recipe;
+import io.github.mineboundsdrops.core.ServerAddress;
 import io.github.mineboundsdrops.core.Versions;
 import java.io.StringReader;
 import java.util.ArrayList;
@@ -20,16 +22,26 @@ public final class CoreCheck {
 		DropData data = DropData.loadBundled(warnings::add);
 		check("the bundled data loads without warnings: " + warnings, warnings.isEmpty());
 		bundled(data);
+		recipes(data);
 		names(data);
 		odds();
 		badData();
+
+		for (String address : List.of("play.minebounds.com", "minebounds.com", "PLAY.MineBounds.com:25565", " play.minebounds.com. ")) {
+			check(address + " is MineBounds", ServerAddress.isMineBounds(address));
+		}
+
+		for (String address : List.of("", "localhost:25565", "notminebounds.com", "minebounds.com.example.org")) {
+			check("'" + address + "' is not MineBounds", !ServerAddress.isMineBounds(address));
+		}
+
 		check("versions", Versions.isNewer("1.10.0", "1.9.2") && !Versions.isNewer("1.0.0", "1.0.0")
 				&& !Versions.isNewer("junk", "1.0.0"));
 	}
 
 	private static void bundled(DropData data) {
 		// 117 mobs on the wiki when this was written, plus bosses.
-		check("mobs: " + data.mobs().size(), data.mobs().size() >= 117);
+		check("mobs: " + data.mobs().size(), data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.MOB).count() >= 117);
 
 		DropItem ash = data.items().stream().filter(item -> item.name().equals("Mystic Ash")).findFirst().orElseThrow();
 		check("Mystic Ash Common", mobs(data, ash, Rarity.COMMON).equals(
@@ -46,7 +58,7 @@ public final class CoreCheck {
 
 		for (DropItem item : data.items()) {
 			List<Drop> drops = data.mobsThatDrop(item);
-			check("someone drops " + item.name(), !drops.isEmpty());
+			check("there is a way to get " + item.name(), !drops.isEmpty() || data.recipeFor(item) != null || !item.sources().isEmpty());
 			check(item.name() + " has odds for every mob", drops.stream().allMatch(drop -> Double.isFinite(drop.oneIn())));
 
 			for (int i = 1; i < drops.size(); i++) {
@@ -56,6 +68,38 @@ public final class CoreCheck {
 						&& (b.mob().level() == 0 || a.mob().level() > 0 && a.mob().level() <= b.mob().level()));
 			}
 		}
+	}
+
+	private static void recipes(DropData data) {
+		// The crafting page says 178. The rest are mine bombs, cooked food, Masterwork platings, traps and utility items.
+		check("recipes: " + data.recipes().size(), data.recipes().stream()
+				.filter(recipe -> recipe.station().equals("Runed Crafting Table")).count() >= 178 && data.recipes().size() >= 246);
+
+		Recipe sword = recipe(data, "Alchemist's Sword");
+		check("Alchemist's Sword: " + sword, needs(sword).equals("2 Advanced Forging Steel, 1 Witch's Compound")
+				&& sword.about().equals("Melee Weapon · Level 80 to use") && sword.where().equals("Runed Crafting Table"));
+		Recipe bomb = recipe(data, "Shard Bomb");
+		check("Shard Bomb: " + bomb, needs(bomb).equals("1 Fuse Cord, 2 Saltpeter, 2 Charcoal")
+				&& bomb.where().equals("Boomer, Wardenfall · 30 minutes"));
+		check("a cooked food", needs(recipe(data, "Salmon")).equals("1 Raw Salmon"));
+		check("a Masterwork plating", needs(recipe(data, "Masterwork Copper Plating")).equals("1 Copper Plating"));
+		check("a trap", needs(recipe(data, "Bug Net")).equals("2 Coarse Hair, 1 Trampled Branch"));
+		check("bought, not made", data.recipeFor(data.item("basic_thread")) == null);
+		Drop thread = data.mobsThatDrop(data.item("basic_thread")).getFirst();
+		check("Basic Thread is sold: " + thread, thread.mob().name().equals("Hela") && thread.rarity() == Rarity.SOLD
+				&& thread.odds().equals("1,000 Gems") && thread.mob().region().equals("Tailor · Wardenfall")
+				&& thread.mob().places().getFirst().coordinates().equals("-46, 117, 287"));
+		check("every shop has a place", data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.NPC)
+				.filter(npc -> !npc.places().isEmpty() && !data.dropsOf(npc).isEmpty()).count() == 8);
+		check("no recipe for a drop", data.recipeFor(data.item("mystic_ash")) == null);
+	}
+
+	private static Recipe recipe(DropData data, String makes) {
+		return data.recipes().stream().filter(recipe -> recipe.makes().name().equals(makes)).findFirst().orElseThrow();
+	}
+
+	private static String needs(Recipe recipe) {
+		return recipe.materials().stream().map(need -> need.count() + " " + need.item().name()).collect(Collectors.joining(", "));
 	}
 
 	private static List<String> mobs(DropData data, DropItem item, Rarity rarity) {
@@ -90,11 +134,11 @@ public final class CoreCheck {
 			check("does not match '" + name + "'", matcher.find(name) == null);
 		}
 
-		NameMatcher twins = new NameMatcher(List.of(new DropItem("a", "Twin", ""), new DropItem("b", "§cTwin", ""),
-				new DropItem("c", "Other", "")));
+		NameMatcher twins = new NameMatcher(List.of(new DropItem("a", "Twin", "", List.of()), new DropItem("b", "§cTwin", "", List.of()),
+				new DropItem("c", "Other", "", List.of())));
 		check("two items with one name match nothing", twins.find("Twin") == null);
-		check("names that disagree match nothing", new NameMatcher(List.of(new DropItem("a", "One", ""),
-				new DropItem("b", "Two", ""))).find("One", "Two") == null);
+		check("names that disagree match nothing", new NameMatcher(List.of(new DropItem("a", "One", "", List.of()),
+				new DropItem("b", "Two", "", List.of()))).find("One", "Two") == null);
 	}
 
 	private static void badData() {
@@ -108,9 +152,13 @@ public final class CoreCheck {
 		DropData data = DropData.load(new StringReader("""
 				{"items":[{"slug":"ok","name":"Ok"},{"slug":"Bad Slug","name":"x"},7],
 				 "mobs":[{"slug":"m","name":"M","level":null,"region":null,"places":[{"name":"P","at":[1,2]},{"name":"Q","at":[1,-2,3]}],"drops":[
-				   {"item":"ok","rarity":"rare"},{"item":"gone","rarity":"rare"},{"item":"ok","rarity":"mythic"}]}]}
+				   {"item":"ok","rarity":"rare"},{"item":"gone","rarity":"rare"},{"item":"ok","rarity":"mythic"}]}],
+				 "npcs":[],"recipes":[{"makes":"ok","count":1,"station":"S","from":[{"item":"gone","count":1}]},
+				   {"makes":"ok","count":1,"station":"S","from":[]},{"makes":"ok","count":1,"station":"S","from":[{"item":"ok","count":0}]},
+				   {"makes":"ok","count":2,"station":"S","from":[{"item":"ok","count":3}]}]}
 				"""), warnings::add);
-		check("good entries survive bad ones: " + warnings, warnings.size() == 5 && data.items().size() == 1
+		check("good entries survive bad ones: " + warnings, warnings.size() == 8 && data.recipes().size() == 1
+				&& data.items().size() == 1
 				&& data.mobs().size() == 1 && data.mobsThatDrop(data.item("ok")).size() == 1
 				&& data.mob("m").places().equals(List.of(new Place("Q", 1, -2, 3))));
 	}

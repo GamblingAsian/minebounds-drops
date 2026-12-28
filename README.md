@@ -1,6 +1,6 @@
 # MineBounds Drops
 
-An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop each item on MineBounds (play.minebounds.com). It is a fan project, not made by MineBounds. Minecraft 26.4.1, Fabric, client-side only: it sends nothing to the server.
+An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop each item on MineBounds (play.minebounds.com), and how items are made. It is a fan project, not made by MineBounds. Minecraft 26.4.1, Fabric, client-side only: it sends nothing to the server.
 
 ## Install
 
@@ -16,8 +16,12 @@ An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop eac
 - Type an item or mob name in JEI's search box. `@minebounds` lists everything from this mod.
 - Click an item, or press **R** on it, to see every mob that drops it, best odds first. Scroll the list with the mouse wheel or the bar.
 - Each mob shows its region and its coordinates. Point at it to see every place by name. If the wiki doesn't give coordinates, it says so.
+- If an NPC sells the item, the NPC is at the top of that list, with the price, region and coordinates. Click the NPC to see everything in the shop. You can search for NPCs by name too.
 - Click a mob to see its full drop list, also best odds first. Click an item there to go back to that item's mobs.
-- Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't a known drop, nothing happens.
+- Click an item that can be made to see its recipe, with the place or NPC that makes it. For an item that is also dropped, the recipe is on the second tab.
+- Right-click a material, or press **U** on it, to see everything it makes. A material that is neither dropped, sold nor made, such as raw meat, says where the wiki says to get it.
+- Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't in the mod's data, nothing happens.
+- While you are on MineBounds, JEI hides normal Minecraft recipes, because crafting grids, furnaces and the like make nothing there. They are back in other worlds and servers.
 - The mod updates itself. When the game starts it checks this repository's releases, downloads a newer one, tells you in chat, and swaps it in when you close Minecraft. `/mbdrops update` checks right away. An update that needs another version of Minecraft, Fabric or JEI is not installed. Version 1.0.0 can't do this yet, so replace that one by hand.
 
 Item pictures come from the resource pack that MineBounds sends you when you join. Before you join, and for mobs, you see vanilla items instead.
@@ -26,9 +30,13 @@ Item pictures come from the resource pack that MineBounds sends you when you joi
 
 The odds are the ones that the wiki gives, such as "1 in 16". For a range such as "1 in 40 to 100", the list is sorted by the better end.
 
+The recipes are all those in the wiki's table for the Runed Crafting Table, Boomer's mine bombs, cooked food, Bjorn's Masterwork platings, and the traps and utility items that NPCs make from materials and gems. MineBounds' recipes have no shape, so the materials are shown in a row.
+
+The shops are the lists on the wiki's NPC pages, plus Hubert's boosters. Building blocks from Sawyer and looks from the Black Market aren't items on the wiki, so they are left out.
+
 Everything comes from the [MineBounds wiki](https://minebounds.com/wiki), saved in `src/main/resources/mineboundsdrops/drops.json`. The mod never reads the wiki while you play. `scraper/report.txt` has the counts, what the wiki doesn't state, and where its pages disagree. When they do, the mob's page is used.
 
-To refresh it, run this with Python 3.10 or newer, then raise `version` in `gradle.properties`. It takes about 15 minutes, because it waits between pages:
+To refresh it, run this with Python 3.10 or newer, then raise `version` in `gradle.properties`. It takes about 20 minutes, because it waits between pages:
 
 ```
 python3 scraper/scrape.py --fresh
