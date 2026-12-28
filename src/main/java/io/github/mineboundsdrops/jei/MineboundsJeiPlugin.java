@@ -10,8 +10,12 @@ import io.github.mineboundsdrops.core.Recipe;
 import io.github.mineboundsdrops.core.ServerAddress;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.ingredients.IIngredientHelper;
+import mezz.jei.api.ingredients.IIngredientType;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
@@ -43,6 +47,8 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 
 	/** Null while the player is not in a world. */
 	static @Nullable IJeiRuntime runtime;
+	/** Whether the current runtime has its Minecraft items and recipes hidden. */
+	static boolean minecraftHidden;
 
 	@SuppressWarnings("unchecked")
 	private static <T> IRecipeType<DropPage<T>> pages(String path) {
@@ -88,16 +94,46 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
 		runtime = jeiRuntime;
+		// JEI starts anew for every world and server, so hiding never carries over to another one.
+		minecraftHidden = false;
+		hideMinecraftOnMineBounds();
+	}
+
+	/** The pack also tells, for players who join through another address. It can arrive after JEI has started. */
+	private static void hideMinecraftOnMineBounds() {
 		ServerData server = Minecraft.getInstance().getCurrentServer();
 
-		// JEI starts anew for every world and server, so this never carries over to another one.
-		if (server != null && ServerAddress.isMineBounds(server.ip)) {
-			hideMinecraftRecipes(jeiRuntime);
+		if (runtime != null && !minecraftHidden
+				&& (server != null && ServerAddress.isMineBounds(server.ip) || Icons.isMineBoundsPack())) {
+			hideMinecraft(runtime);
 		}
 	}
 
+	static void hideMinecraft(IJeiRuntime jei) {
+		minecraftHidden = true;
+		hideMinecraftRecipes(jei);
+		jei.getIngredientManager().getRegisteredIngredientTypes().forEach(type -> hideMinecraftIngredients(jei, type));
+	}
+
+	/** Takes items, fluids and the like out of JEI's list. MineBounds has its own items, which this mod adds. */
+	private static <T> void hideMinecraftIngredients(IJeiRuntime jei, IIngredientType<T> type) {
+		List<T> normal = minecraftIngredients(jei, type);
+
+		if (!normal.isEmpty()) {
+			jei.getJeiHelpers().getIngredientVisibility().hideIngredients(type, normal, Set.of(UidContext.Ingredient));
+			MineboundsDropsClient.LOGGER.info("Hid {} normal Minecraft entries of the kind {}", normal.size(), type.getUid());
+		}
+	}
+
+	static <T> List<T> minecraftIngredients(IJeiRuntime jei, IIngredientType<T> type) {
+		IIngredientHelper<T> helper = jei.getIngredientManager().getIngredientHelper(type);
+		return jei.getIngredientManager().getAllIngredients(type).stream()
+				.filter(ingredient -> helper.getIdentifier(ingredient).getNamespace().equals(Identifier.DEFAULT_NAMESPACE))
+				.toList();
+	}
+
 	/** Crafting grids, furnaces, brewing stands and the like make nothing on MineBounds. */
-	static void hideMinecraftRecipes(IJeiRuntime jei) {
+	private static void hideMinecraftRecipes(IJeiRuntime jei) {
 		IRecipeManager recipes = jei.getRecipeManager();
 		var types = recipes.createRecipeCategoryLookup().get()
 				.map(IRecipeCategory::getRecipeType)
@@ -110,6 +146,7 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	@Override
 	public void onRuntimeRefreshed() {
 		Icons.reload();
+		hideMinecraftOnMineBounds();
 	}
 
 	@Override

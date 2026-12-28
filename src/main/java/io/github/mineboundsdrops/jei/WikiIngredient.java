@@ -113,9 +113,10 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 		return name.apply(ingredient);
 	}
 
+	/** With the kind, because JEI's list keeps one entry for each id, and Chicken is both an item and a mob. */
 	@Override
 	public Object getUid(T ingredient, UidContext context) {
-		return slug.apply(ingredient);
+		return kind + "/" + slug.apply(ingredient);
 	}
 
 	@Override
