@@ -37,6 +37,7 @@ public final class DropData {
 	/** By the slug of what they make. The wiki has one recipe for each item at most. */
 	private final Map<String, Recipe> recipes = new LinkedHashMap<>();
 	private final Set<String> materials = new HashSet<>();
+	private final Map<String, Pet> pets = new LinkedHashMap<>();
 
 	private DropData() { }
 
@@ -63,6 +64,7 @@ public final class DropData {
 			each(root, "mobs", warn, entry -> data.addMob(entry, warn));
 			each(root, "npcs", warn, entry -> data.addMob(entry, warn));
 			each(root, "recipes", warn, entry -> data.addRecipe(entry, warn));
+			each(root, "pets", warn, entry -> data.addPet(entry, warn));
 		} catch (RuntimeException e) {
 			warn.accept("Could not read the drop data: " + e);
 		}
@@ -88,13 +90,7 @@ public final class DropData {
 	}
 
 	private void addItem(JsonObject json, Consumer<String> warn) {
-		List<String> sources = new ArrayList<>();
-
-		if (json.has("sources")) {
-			json.getAsJsonArray("sources").forEach(source -> sources.add(source.getAsString()));
-		}
-
-		DropItem item = new DropItem(slug(json, "slug"), text(json, "name"), optional(json, "fallback"), List.copyOf(sources));
+		DropItem item = new DropItem(slug(json, "slug"), text(json, "name"), optional(json, "fallback"), strings(json, "sources"));
 
 		if (items.putIfAbsent(item.slug(), item) != null) {
 			warn.accept("Skipped a second item with the slug " + item.slug());
@@ -150,6 +146,41 @@ public final class DropData {
 		}
 
 		needs.forEach(need -> materials.add(need.item().slug()));
+	}
+
+	private void addPet(JsonObject json, Consumer<String> warn) {
+		List<String> values = strings(json, "values");
+
+		if (values.isEmpty()) {
+			throw new IllegalArgumentException("no values");
+		}
+
+		JsonElement hatch = json.get("hatch");
+		Mob seller = json.has("seller") ? mobs.get(text(json, "seller")) : null;
+
+		if (json.has("seller") && seller == null) {
+			throw new IllegalArgumentException("unknown seller " + json.get("seller"));
+		}
+
+		Pet pet = new Pet(slug(json, "slug"), text(json, "name"), text(json, "rarity"), text(json, "ability"),
+				text(json, "stat"), text(json, "unit"), values, text(json, "lasts"), text(json, "get"),
+				hatch == null ? 0 : hatch.getAsInt(), json.has("egg") ? known(json, "egg") : null, seller,
+				strings(json, "same"), optional(json, "fallback"));
+
+		if (pets.putIfAbsent(pet.slug(), pet) != null) {
+			warn.accept("Skipped a second pet with the slug " + pet.slug());
+		}
+	}
+
+	/** Empty if there is no such list. */
+	private static List<String> strings(JsonObject json, String key) {
+		List<String> strings = new ArrayList<>();
+
+		if (json.has(key)) {
+			json.getAsJsonArray(key).forEach(element -> strings.add(element.getAsString()));
+		}
+
+		return List.copyOf(strings);
 	}
 
 	private DropItem known(JsonObject json, String key) {
@@ -240,6 +271,15 @@ public final class DropData {
 
 	public Collection<Recipe> recipes() {
 		return Collections.unmodifiableCollection(recipes.values());
+	}
+
+	public Collection<Pet> pets() {
+		return Collections.unmodifiableCollection(pets.values());
+	}
+
+	/** Null if there is no such pet. */
+	public Pet pet(String slug) {
+		return pets.get(slug);
 	}
 
 	/** Null if the wiki has no recipe for this item. */

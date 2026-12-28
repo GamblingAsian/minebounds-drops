@@ -5,6 +5,7 @@ import com.mojang.serialization.DataResult;
 import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import io.github.mineboundsdrops.core.Pet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -29,11 +30,14 @@ import org.jspecify.annotations.Nullable;
 final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRenderer<T> {
 	static final IIngredientType<DropItem> ITEM_TYPE = type("item", DropItem.class);
 	static final IIngredientType<Mob> MOB_TYPE = type("mob", Mob.class);
+	static final IIngredientType<Pet> PET_TYPE = type("pet", Pet.class);
 
 	static final WikiIngredient<DropItem> ITEM = new WikiIngredient<>(ITEM_TYPE, "item", DropItem::slug, DropItem::name,
 			WikiIngredient::origin, Icons::draw);
 	static final WikiIngredient<Mob> MOB = new WikiIngredient<>(MOB_TYPE, "mob", Mob::slug, Mob::name,
 			WikiIngredient::whereabouts, Icons::draw);
+	static final WikiIngredient<Pet> PET = new WikiIngredient<>(PET_TYPE, "pet", Pet::slug, Pet::name,
+			WikiIngredient::ability, Icons::draw);
 
 	@FunctionalInterface
 	private interface Painter<T> {
@@ -82,6 +86,12 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 		List<String> lines = new ArrayList<>();
 		lines.add(mob.place());
 		mob.places().forEach(place -> lines.add(place.name() + ": " + place.coordinates()));
+		return lines;
+	}
+
+	private static List<String> ability(Pet pet) {
+		List<String> lines = new ArrayList<>(List.of("MineBounds pet"));
+		lines.addAll(pet.shortLines());
 		return lines;
 	}
 

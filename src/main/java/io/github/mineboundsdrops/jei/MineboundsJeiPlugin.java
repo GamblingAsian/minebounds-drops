@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
+import io.github.mineboundsdrops.core.Pet;
 import io.github.mineboundsdrops.core.Recipe;
 import io.github.mineboundsdrops.core.ServerAddress;
 import java.util.List;
@@ -28,13 +29,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Adds the wiki's items and mobs to JEI, with drops, NPC shops and recipes. */
+/** Adds the wiki's items, mobs and pets to JEI, with drops, NPC shops and recipes. */
 @JeiPlugin
 public final class MineboundsJeiPlugin implements IModPlugin {
 	static final IRecipeType<DropPage<DropItem>> ITEM_PAGES = pages("item_drops");
 	static final IRecipeType<DropPage<Mob>> MOB_PAGES = pages("mob_drops");
 
 	static final IRecipeType<Recipe> RECIPES = IRecipeType.create(MineboundsDropsClient.id("recipes"), Recipe.class);
+	static final IRecipeType<Pet> PETS = IRecipeType.create(MineboundsDropsClient.id("pets"), Pet.class);
 
 	static final DropData DATA = DropData.loadBundled(MineboundsDropsClient.LOGGER::warn);
 	private static final NameMatcher MATCHER = new NameMatcher(DATA.items());
@@ -59,12 +61,14 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 				WikiIngredient.ITEM.codec(DATA::item));
 		registration.register(WikiIngredient.MOB_TYPE, List.copyOf(DATA.mobs()), WikiIngredient.MOB, WikiIngredient.MOB,
 				WikiIngredient.MOB.codec(DATA::mob));
+		registration.register(WikiIngredient.PET_TYPE, List.copyOf(DATA.pets()), WikiIngredient.PET, WikiIngredient.PET,
+				WikiIngredient.PET.codec(DATA::pet));
 	}
 
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		var gui = registration.getJeiHelpers().getGuiHelper();
-		registration.addRecipeCategories(DropCategory.ofItem(gui), new RecipeCategory(gui), DropCategory.ofMob(gui));
+		registration.addRecipeCategories(DropCategory.ofItem(gui), new RecipeCategory(gui), DropCategory.ofMob(gui), new PetCategory(gui));
 	}
 
 	@Override
@@ -76,8 +80,9 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 		registration.addRecipes(RECIPES, List.copyOf(DATA.recipes()));
 		registration.addRecipes(MOB_PAGES, DATA.mobs().stream()
 				.map(mob -> new DropPage<>(mob, DATA.dropsOf(mob))).toList());
-		MineboundsDropsClient.LOGGER.info("Added {} items, {} mobs and NPCs, and {} recipes to JEI", DATA.items().size(), DATA.mobs().size(),
-				DATA.recipes().size());
+		registration.addRecipes(PETS, List.copyOf(DATA.pets()));
+		MineboundsDropsClient.LOGGER.info("Added {} items, {} mobs and NPCs, {} recipes and {} pets to JEI", DATA.items().size(), DATA.mobs().size(),
+				DATA.recipes().size(), DATA.pets().size());
 	}
 
 	@Override
