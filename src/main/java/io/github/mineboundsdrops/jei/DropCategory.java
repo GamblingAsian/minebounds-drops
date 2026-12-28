@@ -43,7 +43,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	private final WikiIngredient<R> linked;
 	private final Function<Drop, R> link;
 	private final Function<DropPage<S>, String> summary;
-	/** The right end of a row's first line and the left end of its second. */
+	/** What follows the name on a row's first line, and the left end of its second. */
 	private final Function<Drop, String> level;
 	private final Function<Drop, String> region;
 
@@ -148,8 +148,8 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 			}
 
 			String rarity = drop.rarity().label();
-			left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, font.width(level.apply(drop)));
-			right(graphics, font, level.apply(drop), y + 2, GRAY);
+			int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, font.width(level.apply(drop)));
+			graphics.text(font, level.apply(drop), nameEnd + 4, y + 2, GRAY, false);
 
 			if (region.apply(drop).isEmpty()) {
 				left(graphics, font, rarity, y + 11, drop.rarity().color(), 0);
@@ -160,8 +160,12 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		}
 	}
 
-	/** Shortens text that would run into {@code reserved} pixels on the right. The tooltip has the full name. */
-	private static void left(GuiGraphicsExtractor graphics, Font font, String text, int y, int color, int reserved) {
+	/**
+	 * Shortens text that would run into {@code reserved} pixels on the right. The tooltip has the full name.
+	 *
+	 * @return where the text ends
+	 */
+	private static int left(GuiGraphicsExtractor graphics, Font font, String text, int y, int color, int reserved) {
 		int room = WIDTH - TEXT_X - 2 - (reserved > 0 ? reserved + 4 : 0);
 
 		if (font.width(text) > room) {
@@ -169,6 +173,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		}
 
 		graphics.text(font, text, TEXT_X, y, color, false);
+		return TEXT_X + font.width(text);
 	}
 
 	private static void right(GuiGraphicsExtractor graphics, Font font, String text, int y, int color) {
