@@ -1,1 +1,36 @@
-# minebounds-drops
+# MineBounds Drops
+
+An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop each item on MineBounds (play.minebounds.com). It is a fan project, not made by MineBounds. Minecraft 26.4.1, Fabric, client-side only: it sends nothing to the server.
+
+## Install
+
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer for Minecraft 26.4.1.
+2. Put these in your `mods` folder:
+   - [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4.1
+   - [JEI](https://modrinth.com/mod/jei) for Fabric 26.4.1, version 32.5.0 or newer, and the MezzConfig mod that its page lists as required
+   - `minebounds-drops-<version>.jar` from this repository's [Releases](../../releases/latest)
+3. Start the game and open your inventory.
+
+## Use
+
+- Type an item or mob name in JEI's search box. `@minebounds` lists everything from this mod.
+- Click an item, or press **R** on it, to see every mob that drops it: most common first, then lowest level.
+- Click a mob to see its full drop list. Click an item there to go back to that item's mobs.
+- Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't a known drop, nothing happens.
+- `/mbdrops update` checks this repository for a newer release and gives you the link. It doesn't download anything.
+
+Item pictures come from the resource pack that MineBounds sends you when you join. Before you join, and for mobs, you see vanilla items instead.
+
+## Data
+
+Everything comes from the [MineBounds wiki](https://minebounds.com/wiki), saved in `src/main/resources/mineboundsdrops/drops.json`. The mod never reads the wiki while you play. `scraper/report.txt` has the counts, what the wiki doesn't state, and where its pages disagree. When they do, the mob's page is used.
+
+To refresh it, run this with Python 3.10 or newer, then raise `version` in `gradle.properties`. It takes about 15 minutes, because it waits between pages:
+
+```
+python3 scraper/scrape.py --fresh
+```
+
+## Build
+
+`gradle build` (Java 25, Gradle 9.9.4) makes the jar in `build/libs` and checks the data. `gradle runClientGameTest` tests the mod in the real game. GitHub Actions runs both on every push, and publishes a release from the main branch when `version` is new.

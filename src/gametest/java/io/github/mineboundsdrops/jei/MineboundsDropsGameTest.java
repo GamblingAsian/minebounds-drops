@@ -5,6 +5,12 @@ import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -19,6 +25,7 @@ import mezz.jei.api.runtime.IRecipesGui;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -54,6 +61,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			longLists();
 			lookupKey(world);
 			updateCommand();
+			packIcons();
 		}
 	}
 
@@ -224,6 +232,55 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.getInput().pressKey(InputConstants.KEY_Y);
 		context.waitTicks(3);
 		check("an empty slot does nothing", !on(jei -> gui(jei).isOpen()));
+		closeAll();
+	}
+
+	/** Only when MINEBOUNDS_PACK names a copy of the server's resource pack. The pack isn't ours, so it's not in the repository. */
+	private void packIcons() {
+		String pack = System.getenv("MINEBOUNDS_PACK");
+
+		if (pack == null) {
+			return;
+		}
+
+		check("without the pack, every item has a vanilla icon", on(jei ->
+				MineboundsJeiPlugin.DATA.items().stream().noneMatch(Icons::inPack)));
+
+		try {
+			Path folder = FabricLoader.getInstance().getGameDir().resolve("resourcepacks");
+			Files.createDirectories(folder);
+			Files.copy(Path.of(pack), folder.resolve("minebounds.zip"), StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+
+		var reloaded = context.computeOnClient(client -> {
+			var packs = client.getResourcePackRepository();
+			packs.reload();
+			List<String> selected = new ArrayList<>(packs.getSelectedIds());
+			selected.add("file/minebounds.zip");
+			packs.setSelected(selected);
+			return client.reloadResourcePacks();
+		});
+		until("the MineBounds pack loads", 120_000, reloaded::isDone);
+		context.waitTicks(20);
+		List<DropItem> without = on(jei -> MineboundsJeiPlugin.DATA.items().stream().filter(item -> !Icons.inPack(item)).toList());
+		check("Mystic Ash has the pack's picture", !without.contains(item("Mystic Ash")));
+		MineboundsDropsClient.LOGGER.info("[test] {} of {} items have the pack's picture. Not: {}",
+				MineboundsJeiPlugin.DATA.items().size() - without.size(), MineboundsJeiPlugin.DATA.items().size(), without);
+
+		openInventory();
+		search("@minebounds");
+		context.waitTicks(20);
+		context.takeScreenshot("pack-list");
+		show(WikiIngredient.ITEM_TYPE, item("Mystic Ash"));
+		context.waitTicks(5);
+		context.takeScreenshot("pack-mystic-ash");
+		closeAll();
+		openInventory();
+		show(WikiIngredient.MOB_TYPE, mob("Zombie Miner"));
+		context.waitTicks(5);
+		context.takeScreenshot("pack-zombie-miner");
 		closeAll();
 	}
 
