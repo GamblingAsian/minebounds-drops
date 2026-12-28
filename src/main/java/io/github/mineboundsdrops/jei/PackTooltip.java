@@ -1,12 +1,15 @@
 package io.github.mineboundsdrops.jei;
 
 import com.mojang.datafixers.util.Either;
+import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.ItemTooltip;
 import io.github.mineboundsdrops.core.ItemTooltip.Bar;
 import io.github.mineboundsdrops.core.ItemTooltip.Row;
 import io.github.mineboundsdrops.core.ItemTooltip.Rule;
 import io.github.mineboundsdrops.core.ItemTooltip.TextFont;
+import io.github.mineboundsdrops.core.PackGlyphs;
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -46,6 +49,9 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 	private static final Style ULTRA_RARE = Style.EMPTY.withFont(font("nexo", "gifs/ur_pill_raised"));
 	private static final Style HYPER_RARE = Style.EMPTY.withFont(font("nexo", "gifs/hr_pill_raised"));
 
+	/** The characters below are those that {@link PackGlyphs} translates to the pack in use. */
+	private static PackGlyphs glyphs = new PackGlyphs();
+
 	private static final char TYPE_ICON = '\ua50f';
 	private static final char RARITY = '\ua528';
 	private static final char PILL = '\ue000';
@@ -77,12 +83,24 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 		return new FontDescription.Resource(Identifier.fromNamespaceAndPath(pack, name));
 	}
 
-	/** Whether the resource pack in use has what this draws with. */
-	static boolean inPack() {
+	/** Finds the icons in the resource pack in use. Returns whether it has everything that this draws with. */
+	static boolean load() {
 		var resources = Minecraft.getInstance().getResourceManager();
-		return resources.getResource(Identifier.fromNamespaceAndPath("minebounds", "font/item_name_raised.json")).isPresent()
+		glyphs = new PackGlyphs();
+
+		for (String font : List.of(PackGlyphs.DEFAULT, PackGlyphs.ICONS)) {
+			for (var file : resources.getResourceStack(Identifier.parse(font).withPath(name -> "font/" + name + ".json"))) {
+				try (Reader reader = file.openAsReader()) {
+					glyphs.read(font, reader);
+				} catch (Exception e) {
+					MineboundsDropsClient.LOGGER.warn("Could not read the font {} of {}", font, file.sourcePackId(), e);
+				}
+			}
+		}
+
+		return glyphs.complete()
+				&& resources.getResource(Identifier.fromNamespaceAndPath("minebounds", "font/item_name_raised.json")).isPresent()
 				&& resources.getResource(Identifier.fromNamespaceAndPath("minebounds", "font/digits.json")).isPresent()
-				&& resources.getResource(Identifier.fromNamespaceAndPath("nexo", "font/glyphs.json")).isPresent()
 				&& resources.getResource(Identifier.fromNamespaceAndPath("minebounds", "textures/gui/sprites/tooltip/common_frame.png")).isPresent();
 	}
 
@@ -134,7 +152,7 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 		rarity(graphics, font, x + HEADING, top + 2 * LINE);
 
 		if (tooltip.shape() != null) {
-			tooltip.shape().tiles().forEach(tile -> graphics.text(font, Component.literal(tile.glyph()), x + tile.x(), y + tile.y(),
+			tooltip.shape().tiles().forEach(tile -> graphics.text(font, Component.literal(glyphs.translate(tile.glyph())), x + tile.x(), y + tile.y(),
 					color(tooltip.shape().color()), false));
 		}
 
@@ -193,13 +211,13 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 				case DIGITS -> DIGITS;
 				case ICON -> run.serverFont() ? ICONS : Style.EMPTY;
 			};
-			graphics.text(font, Component.literal(run.text()).withStyle(style), x + run.x(), y + (row.lower() ? 2 : 0),
+			graphics.text(font, Component.literal(run.font() == TextFont.ICON ? glyphs.translate(run.text()) : run.text()).withStyle(style), x + run.x(), y + (row.lower() ? 2 : 0),
 					color(run.color()), run.font() != TextFont.ICON);
 		});
 	}
 
 	private static void glyph(GuiGraphicsExtractor graphics, Font font, char glyph, Style style, int color, int x, int y) {
-		graphics.text(font, Component.literal(String.valueOf(glyph)).withStyle(style), x, y, color(color), false);
+		graphics.text(font, Component.literal(glyphs.translate(String.valueOf(glyph))).withStyle(style), x, y, color(color), false);
 	}
 
 	private static int drawn(int size, int rows, int accent) {

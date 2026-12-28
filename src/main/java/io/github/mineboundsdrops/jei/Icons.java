@@ -47,7 +47,7 @@ final class Icons {
 	static void reload() {
 		MODELS.clear();
 		ICONS.clear();
-		tooltips = PackTooltip.inPack();
+		tooltips = PackTooltip.load();
 
 		for (Identifier file : Minecraft.getInstance().getResourceManager()
 				.listResources("items", id -> id.getPath().endsWith(JSON) && !NOT_ITEMS.contains(id.getNamespace())).keySet()) {
