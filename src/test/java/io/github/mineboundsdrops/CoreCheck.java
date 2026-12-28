@@ -7,6 +7,7 @@ import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.ItemTooltip;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
+import io.github.mineboundsdrops.core.PackGlyphs;
 import io.github.mineboundsdrops.core.Pet;
 import io.github.mineboundsdrops.core.Place;
 import io.github.mineboundsdrops.core.Rarity;
@@ -28,6 +29,7 @@ public final class CoreCheck {
 		recipes(data);
 		pets(data);
 		tooltips(data);
+		packGlyphs();
 		names(data);
 		odds();
 		badData();
@@ -100,6 +102,16 @@ public final class CoreCheck {
 		warnings.clear();
 		check("bad tooltips are skipped", ItemTooltip.load(new StringReader("{\"a\": {\"rarity\": 9}, \"b\": 3}"), warnings::add).isEmpty()
 				&& ItemTooltip.load(new StringReader("nonsense"), warnings::add).isEmpty() && warnings.size() == 3);
+	}
+
+	/** The server's pack of 2026-12-28 moved most icons to the next character. */
+	private static void packGlyphs() {
+		PackGlyphs glyphs = new PackGlyphs();
+		glyphs.read(PackGlyphs.ICONS, new StringReader("{\"providers\":[{\"type\":\"reference\",\"id\":\"nexo:shift\"},"
+				+ "{\"type\":\"bitmap\",\"file\":\"minebounds:mobs/mode_melee.png\",\"ascent\":8,\"height\":16,\"chars\":[\"\ua737\"]},"
+				+ "{\"type\":\"bitmap\",\"file\":\"minebounds:mobs/mode_melee.png\",\"ascent\":7,\"chars\":[\"\ua73a\"]}]}"));
+		check("a moved icon is found at the right height", glyphs.translate("\ua739 x").equals("\ua73a x"));
+		check("a pack without all icons isn't used", !glyphs.complete());
 	}
 
 	private static void recipes(DropData data) {
