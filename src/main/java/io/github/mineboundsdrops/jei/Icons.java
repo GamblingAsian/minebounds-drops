@@ -39,12 +39,15 @@ final class Icons {
 	private static final Map<String, Identifier> MODELS = new HashMap<>();
 	private static final Map<String, ItemStack> ICONS = new HashMap<>();
 
+	private static boolean tooltips;
+
 	private Icons() { }
 
 	/** Called when JEI starts and after resource packs change. */
 	static void reload() {
 		MODELS.clear();
 		ICONS.clear();
+		tooltips = PackTooltip.inPack();
 
 		for (Identifier file : Minecraft.getInstance().getResourceManager()
 				.listResources("items", id -> id.getPath().endsWith(JSON) && !NOT_ITEMS.contains(id.getNamespace())).keySet()) {
@@ -75,6 +78,11 @@ final class Icons {
 	/** Whether the resource pack in use is the one that MineBounds sends to everyone who joins. */
 	static boolean isMineBoundsPack() {
 		return 2 * MineboundsJeiPlugin.DATA.items().stream().filter(Icons::inPack).count() > MineboundsJeiPlugin.DATA.items().size();
+	}
+
+	/** Whether the resource pack has what the server's tooltips are drawn with. */
+	static boolean hasTooltips() {
+		return tooltips;
 	}
 
 	static boolean inPack(Pet pet) {

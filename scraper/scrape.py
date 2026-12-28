@@ -119,18 +119,26 @@ class Site:
         self.wait = max(WAIT_SECONDS, float(self.robots.crawl_delay(AGENT) or 0))
 
     def get(self, path):
-        saved = CACHE / (hashlib.sha256(path.encode()).hexdigest()[:24] + ".html")
+        return self.download(path, ".html").decode("utf-8")
+
+    def picture(self, path):
+        if not self.robots.can_fetch(AGENT, SITE + path):
+            raise SystemExit(f"{SITE + path}: robots.txt doesn't allow this picture. Nothing was written.")
+        return self.download(path, pathlib.PurePosixPath(path).suffix)
+
+    def download(self, path, kind):
+        saved = CACHE / (hashlib.sha256(path.encode()).hexdigest()[:24] + kind)
         if not self.fresh and saved.exists() and time.time() - saved.stat().st_mtime < CACHE_SECONDS:
-            return saved.read_text(encoding="utf-8")
+            return saved.read_bytes()
         for attempt in range(4):
             time.sleep(max(0.0, self.last + getattr(self, "wait", WAIT_SECONDS) - time.time()))
             self.last = time.time()
             try:
                 request = urllib.request.Request(SITE + path, headers={"User-Agent": AGENT})
                 with urllib.request.urlopen(request, timeout=30) as response:
-                    text = response.read().decode("utf-8")
-                saved.write_text(text, encoding="utf-8")
-                return text
+                    content = response.read()
+                saved.write_bytes(content)
+                return content
             except urllib.error.HTTPError as e:
                 if e.code not in (429, 500, 502, 503, 504) or attempt == 3:
                     raise SystemExit(f"{SITE + path}: the wiki answered {e.code}. Nothing was written.")

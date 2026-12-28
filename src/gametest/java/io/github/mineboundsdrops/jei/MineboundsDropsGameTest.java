@@ -627,6 +627,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		}
 
 		closeAll();
+		packTooltips();
 		openInventory();
 		search("@minebounds");
 		context.waitTicks(20);
@@ -658,6 +659,36 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		show(WikiIngredient.MOB_TYPE, mob("Zombie Miner"));
 		context.waitTicks(5);
 		context.takeScreenshot("pack-zombie-miner");
+		closeAll();
+	}
+
+	/** Pointing at an item in the list shows the tooltip that it has in the inventory on the server. */
+	private void packTooltips() {
+		check("the pack has the tooltips' fonts", on(jei -> Icons.hasTooltips()));
+		List<String> without = on(jei -> MineboundsJeiPlugin.DATA.items().stream().filter(item -> !MineboundsJeiPlugin.TOOLTIPS.containsKey(item.slug()))
+				.map(DropItem::name).toList());
+		check("every item has a tooltip: " + without, without.isEmpty());
+		openInventory();
+
+		// Every rarity, a special ability, bars, a utility's shape, a long name and one that only a pet's egg has.
+		for (String name : List.of("Faint Crystalline Flakes", "Alchemist's Sword", "Magpie Charm", "Bloodstone", "Rex Egg",
+				"Armorer's Spellslinger", "Bow of the Ancients", "Concentrated Potion of Melee Frenzy", "Lucky Bomb", "Raw Salmon")) {
+			DropItem item = item(name);
+			search(name);
+			context.waitTicks(20);
+			moveToListed(WikiIngredient.ITEM_TYPE, item);
+			context.waitTicks(5);
+			context.takeScreenshot("tooltip-" + item.slug().replace('_', '-'));
+		}
+
+		closeAll();
+		openInventory();
+		show(WikiIngredient.ITEM_TYPE, item("Alchemist's Sword"));
+		context.waitTicks(5);
+		var layout = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
+		move(layout.getX() + 10, layout.getY() + 42);
+		context.waitTicks(5);
+		context.takeScreenshot("tooltip-in-recipe");
 		closeAll();
 	}
 
