@@ -12,9 +12,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /** The bundled wiki data. An entry that cannot be used is skipped with a warning; loading never throws. */
@@ -31,6 +33,10 @@ public final class DropData {
 	private final Map<String, Mob> mobs = new LinkedHashMap<>();
 	private final Map<String, List<Drop>> byItem = new LinkedHashMap<>();
 	private final Map<String, List<Drop>> byMob = new LinkedHashMap<>();
+
+	/** By the slug of what they make. The wiki has one recipe for each item at most. */
+	private final Map<String, Recipe> recipes = new LinkedHashMap<>();
+	private final Set<String> materials = new HashSet<>();
 
 	private DropData() { }
 
@@ -55,6 +61,7 @@ public final class DropData {
 			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
 			each(root, "items", warn, entry -> data.addItem(entry, warn));
 			each(root, "mobs", warn, entry -> data.addMob(entry, warn));
+			each(root, "recipes", warn, entry -> data.addRecipe(entry, warn));
 		} catch (RuntimeException e) {
 			warn.accept("Could not read the drop data: " + e);
 		}
@@ -80,7 +87,13 @@ public final class DropData {
 	}
 
 	private void addItem(JsonObject json, Consumer<String> warn) {
-		DropItem item = new DropItem(slug(json, "slug"), text(json, "name"), optional(json, "fallback"));
+		List<String> sources = new ArrayList<>();
+
+		if (json.has("sources")) {
+			json.getAsJsonArray("sources").forEach(source -> sources.add(source.getAsString()));
+		}
+
+		DropItem item = new DropItem(slug(json, "slug"), text(json, "name"), optional(json, "fallback"), List.copyOf(sources));
 
 		if (items.putIfAbsent(item.slug(), item) != null) {
 			warn.accept("Skipped a second item with the slug " + item.slug());
@@ -111,6 +124,51 @@ public final class DropData {
 			byItem.computeIfAbsent(item.slug(), slug -> new ArrayList<>()).add(drop);
 			byMob.computeIfAbsent(mob.slug(), slug -> new ArrayList<>()).add(drop);
 		});
+	}
+
+	/** A recipe with a material missing would mislead, so it is skipped as a whole. */
+	private void addRecipe(JsonObject json, Consumer<String> warn) {
+		List<Recipe.Material> needs = new ArrayList<>();
+
+		for (JsonElement element : json.getAsJsonArray("from")) {
+			JsonObject need = element.getAsJsonObject();
+			needs.add(new Recipe.Material(known(need, "item"), count(need)));
+		}
+
+		if (needs.isEmpty()) {
+			throw new IllegalArgumentException("no materials");
+		}
+
+		JsonElement level = json.get("level");
+		Recipe recipe = new Recipe(known(json, "makes"), count(json), text(json, "station"), optional(json, "kind"),
+				level == null || level.isJsonNull() ? 0 : level.getAsInt(), optional(json, "note"), List.copyOf(needs));
+
+		if (recipes.putIfAbsent(recipe.makes().slug(), recipe) != null) {
+			warn.accept("Skipped a second recipe for " + recipe.makes().name());
+			return;
+		}
+
+		needs.forEach(need -> materials.add(need.item().slug()));
+	}
+
+	private DropItem known(JsonObject json, String key) {
+		DropItem item = items.get(text(json, key));
+
+		if (item == null) {
+			throw new IllegalArgumentException("unknown item " + json.get(key));
+		}
+
+		return item;
+	}
+
+	private static int count(JsonObject json) {
+		int count = json.get("count").getAsInt();
+
+		if (count < 1) {
+			throw new IllegalArgumentException("bad count " + count);
+		}
+
+		return count;
 	}
 
 	private static List<Place> places(JsonObject json, Consumer<String> warn) {
@@ -168,6 +226,20 @@ public final class DropData {
 	/** Null if there is no such mob. */
 	public Mob mob(String slug) {
 		return mobs.get(slug);
+	}
+
+	public Collection<Recipe> recipes() {
+		return Collections.unmodifiableCollection(recipes.values());
+	}
+
+	/** Null if the wiki has no recipe for this item. */
+	public Recipe recipeFor(DropItem item) {
+		return recipes.get(item.slug());
+	}
+
+	/** Whether a recipe needs this item. */
+	public boolean isMaterial(DropItem item) {
+		return materials.contains(item.slug());
 	}
 
 	/** Best odds first, then lowest level. */

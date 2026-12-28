@@ -27,10 +27,49 @@
    "fallback": "minecraft:iron_ingot"
   },
   {
+   "slug": "advanced_fletching_steel",
+   "name": "Advanced Fletching Steel",
+   "url": "https://minebounds.com/wiki/items/advanced_fletching_steel",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "advanced_forging_steel",
+   "name": "Advanced Forging Steel",
+   "url": "https://minebounds.com/wiki/items/advanced_forging_steel",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "advanced_mending_steel",
+   "name": "Advanced Mending Steel",
+   "url": "https://minebounds.com/wiki/items/advanced_mending_steel",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "advanced_thread",
+   "name": "Advanced Thread",
+   "url": "https://minebounds.com/wiki/items/advanced_thread",
+   "fallback": "minecraft:string",
+   "sources": [
+    "Sold by Hela: 1 for 10,000 Gems"
+   ]
+  },
+  {
    "slug": "adventurer_bow",
    "name": "Adventurer Bow",
    "url": "https://minebounds.com/wiki/items/adventurer_bow",
    "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "albino_rat_meat",
+   "name": "Albino Rat Meat",
+   "url": "https://minebounds.com/wiki/items/albino_rat_meat",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "alchemists_sword",
+   "name": "Alchemist's Sword",
+   "url": "https://minebounds.com/wiki/items/alchemists_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "ancient_bow_fragment",
@@ -111,6 +150,15 @@
    "fallback": "minecraft:string"
   },
   {
+   "slug": "artisan_thread",
+   "name": "Artisan Thread",
+   "url": "https://minebounds.com/wiki/items/artisan_thread",
+   "fallback": "minecraft:string",
+   "sources": [
+    "Sold by Hela: 1 for 100,000 Gems"
+   ]
+  },
+  {
    "slug": "artisan_zombie_club",
    "name": "Artisan Zombie Club",
    "url": "https://minebounds.com/wiki/items/artisan_zombie_club",
@@ -133,6 +181,21 @@
    "name": "Baby Bee",
    "url": "https://minebounds.com/wiki/items/baby_bee",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "basalt_basher",
+   "name": "Basalt Basher",
+   "url": "https://minebounds.com/wiki/items/basalt_basher",
+   "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "basic_thread",
+   "name": "Basic Thread",
+   "url": "https://minebounds.com/wiki/items/basic_thread",
+   "fallback": "minecraft:string",
+   "sources": [
+    "Sold by Hela: 1 for 1,000 Gems"
+   ]
   },
   {
    "slug": "basilisk_skin",
@@ -165,6 +228,12 @@
    "fallback": "minecraft:slime_ball"
   },
   {
+   "slug": "black_bear_flank",
+   "name": "Black Bear Flank",
+   "url": "https://minebounds.com/wiki/items/black_bear_flank",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "black_bear_fur",
    "name": "Black Fur",
    "url": "https://minebounds.com/wiki/items/black_bear_fur",
@@ -183,6 +252,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "bloodmoon_antler",
+   "name": "Bloodmoon Antler",
+   "url": "https://minebounds.com/wiki/items/bloodmoon_antler",
+   "fallback": "minecraft:stick"
+  },
+  {
    "slug": "bloodroot",
    "name": "Bloodroot",
    "url": "https://minebounds.com/wiki/items/bloodroot",
@@ -192,13 +267,121 @@
    "slug": "bloodstone",
    "name": "Bloodstone",
    "url": "https://minebounds.com/wiki/items/bloodstone",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stone"
+  },
+  {
+   "slug": "bogged_hatchet",
+   "name": "Bogged Hatchet",
+   "url": "https://minebounds.com/wiki/items/bogged_hatchet",
+   "fallback": "minecraft:iron_axe"
+  },
+  {
+   "slug": "bogwood_bow",
+   "name": "Bogwood Bow",
+   "url": "https://minebounds.com/wiki/items/bogwood_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "bogwoven_blade",
+   "name": "Bogwoven Blade",
+   "url": "https://minebounds.com/wiki/items/bogwoven_blade",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "bomb_anti_crumble_bomb",
+   "name": "Anti-Crumble Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_anti_crumble_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_delvers_bomb",
+   "name": "Delver's Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_delvers_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_enchanted_bomb",
+   "name": "Enchanted Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_enchanted_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_experience_bomb",
+   "name": "Experience Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_experience_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_lucky_bomb",
+   "name": "Lucky Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_lucky_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_reflection_bomb",
+   "name": "Reflection Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_reflection_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_shard_bomb",
+   "name": "Shard Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_shard_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_slayers_bomb",
+   "name": "Slayer's Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_slayers_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_transmutation_bomb",
+   "name": "Transmutation Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_transmutation_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bomb_treasure_bomb",
+   "name": "Treasure Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_treasure_bomb",
+   "fallback": "minecraft:tnt"
   },
   {
    "slug": "bone_ash",
    "name": "Bone Ash",
    "url": "https://minebounds.com/wiki/items/bone_ash",
    "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "boneclaw_crossbow",
+   "name": "Boneclaw Crossbow",
+   "url": "https://minebounds.com/wiki/items/boneclaw_crossbow",
+   "fallback": "minecraft:bone"
+  },
+  {
+   "slug": "bonetooth_blade",
+   "name": "Bonetooth Blade",
+   "url": "https://minebounds.com/wiki/items/bonetooth_blade",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "bottled_bee",
+   "name": "Bottled Bee",
+   "url": "https://minebounds.com/wiki/items/bottled_bee",
+   "fallback": "minecraft:glass_bottle"
+  },
+  {
+   "slug": "bound_offering",
+   "name": "Bound Offering",
+   "url": "https://minebounds.com/wiki/items/bound_offering",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "bow_of_the_ancients",
+   "name": "Bow of the Ancients",
+   "url": "https://minebounds.com/wiki/items/bow_of_the_ancients",
+   "fallback": "minecraft:bow"
   },
   {
    "slug": "breeze_rod",
@@ -210,7 +393,13 @@
    "slug": "brimstone",
    "name": "Brimstone",
    "url": "https://minebounds.com/wiki/items/brimstone",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stone"
+  },
+  {
+   "slug": "brittlebone_longsword",
+   "name": "Brittlebone Longsword",
+   "url": "https://minebounds.com/wiki/items/brittlebone_longsword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "broken_wishbone",
@@ -223,6 +412,12 @@
    "name": "Broodmother Mandible",
    "url": "https://minebounds.com/wiki/items/broodmother_mandible",
    "fallback": "minecraft:bone"
+  },
+  {
+   "slug": "bug_net",
+   "name": "Bug Net",
+   "url": "https://minebounds.com/wiki/items/bug_net",
+   "fallback": "minecraft:iron_trapdoor"
   },
   {
    "slug": "builders_kit",
@@ -285,10 +480,22 @@
    "fallback": "minecraft:charcoal"
   },
   {
+   "slug": "charred_ballista",
+   "name": "Charred Ballista",
+   "url": "https://minebounds.com/wiki/items/charred_ballista",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "charred_bone",
    "name": "Charred Bone",
    "url": "https://minebounds.com/wiki/items/charred_bone",
    "fallback": "minecraft:bone"
+  },
+  {
+   "slug": "charred_sword",
+   "name": "Charred Sword",
+   "url": "https://minebounds.com/wiki/items/charred_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "charred_wand",
@@ -303,10 +510,22 @@
    "fallback": "minecraft:bone"
   },
   {
+   "slug": "chicken",
+   "name": "Chicken",
+   "url": "https://minebounds.com/wiki/items/chicken",
+   "fallback": "minecraft:chicken"
+  },
+  {
    "slug": "chum",
    "name": "Chum",
    "url": "https://minebounds.com/wiki/items/chum",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "cinder_brew",
+   "name": "Cinder Brew",
+   "url": "https://minebounds.com/wiki/items/cinder_brew",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "cinder_jelly",
@@ -321,6 +540,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "cleansing_potion",
+   "name": "Cleansing Potion",
+   "url": "https://minebounds.com/wiki/items/cleansing_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
    "slug": "coarse_hair",
    "name": "Coarse Hair",
    "url": "https://minebounds.com/wiki/items/coarse_hair",
@@ -331,6 +556,12 @@
    "name": "Cobalt Mould",
    "url": "https://minebounds.com/wiki/items/cobalt_mould",
    "fallback": "minecraft:brick"
+  },
+  {
+   "slug": "cod",
+   "name": "Cod",
+   "url": "https://minebounds.com/wiki/items/cod",
+   "fallback": "minecraft:cod"
   },
   {
    "slug": "coiled_fur",
@@ -345,10 +576,124 @@
    "fallback": "minecraft:bundle"
   },
   {
+   "slug": "compound_bow",
+   "name": "Compound Bow",
+   "url": "https://minebounds.com/wiki/items/compound_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "concentrated_archery_potion",
+   "name": "Concentrated Archery Potion",
+   "url": "https://minebounds.com/wiki/items/concentrated_archery_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
    "slug": "concentrated_brewing_reagent",
    "name": "Concentrated Brewing Reagent",
    "url": "https://minebounds.com/wiki/items/concentrated_brewing_reagent",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "concentrated_defense_potion",
+   "name": "Concentrated Potion of Defense",
+   "url": "https://minebounds.com/wiki/items/concentrated_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_guardian_potion",
+   "name": "Concentrated Guardian Potion",
+   "url": "https://minebounds.com/wiki/items/concentrated_guardian_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_magic_defense_potion",
+   "name": "Concentrated Potion of Magic Defense",
+   "url": "https://minebounds.com/wiki/items/concentrated_magic_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_magic_frenzy_potion",
+   "name": "Concentrated Potion of Magic Frenzy",
+   "url": "https://minebounds.com/wiki/items/concentrated_magic_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_magic_pierce_rating_potion",
+   "name": "Concentrated Potion of Magic Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/concentrated_magic_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_magic_strength_potion",
+   "name": "Concentrated Potion of Magic Strength",
+   "url": "https://minebounds.com/wiki/items/concentrated_magic_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_melee_defense_potion",
+   "name": "Concentrated Potion of Melee Defense",
+   "url": "https://minebounds.com/wiki/items/concentrated_melee_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_melee_frenzy_potion",
+   "name": "Concentrated Potion of Melee Frenzy",
+   "url": "https://minebounds.com/wiki/items/concentrated_melee_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_melee_pierce_rating_potion",
+   "name": "Concentrated Potion of Melee Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/concentrated_melee_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_melee_strength_potion",
+   "name": "Concentrated Potion of Melee Strength",
+   "url": "https://minebounds.com/wiki/items/concentrated_melee_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_ranged_defense_potion",
+   "name": "Concentrated Potion of Ranged Defense",
+   "url": "https://minebounds.com/wiki/items/concentrated_ranged_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_ranged_frenzy_potion",
+   "name": "Concentrated Potion of Ranged Frenzy",
+   "url": "https://minebounds.com/wiki/items/concentrated_ranged_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_ranged_pierce_rating_potion",
+   "name": "Concentrated Potion of Ranged Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/concentrated_ranged_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_ranged_strength_potion",
+   "name": "Concentrated Potion of Ranged Strength",
+   "url": "https://minebounds.com/wiki/items/concentrated_ranged_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_sorcerer_potion",
+   "name": "Concentrated Sorcerer Potion",
+   "url": "https://minebounds.com/wiki/items/concentrated_sorcerer_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_venom_potion",
+   "name": "Concentrated Potion of Venom",
+   "url": "https://minebounds.com/wiki/items/concentrated_venom_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "concentrated_warrior_potion",
+   "name": "Concentrated Warrior Potion",
+   "url": "https://minebounds.com/wiki/items/concentrated_warrior_potion",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "condensed_basalt",
@@ -405,10 +750,130 @@
    "fallback": "minecraft:cod"
   },
   {
+   "slug": "crocodile_steak",
+   "name": "Crocodile Steak",
+   "url": "https://minebounds.com/wiki/items/crocodile_steak",
+   "fallback": "minecraft:cod"
+  },
+  {
+   "slug": "crude_archery_potion",
+   "name": "Crude Archery Potion",
+   "url": "https://minebounds.com/wiki/items/crude_archery_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
    "slug": "crude_brewing_reagent",
    "name": "Crude Brewing Reagent",
    "url": "https://minebounds.com/wiki/items/crude_brewing_reagent",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "crude_defense_potion",
+   "name": "Crude Potion of Defense",
+   "url": "https://minebounds.com/wiki/items/crude_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_guardian_potion",
+   "name": "Crude Guardian Potion",
+   "url": "https://minebounds.com/wiki/items/crude_guardian_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_magic_defense_potion",
+   "name": "Crude Potion of Magic Defense",
+   "url": "https://minebounds.com/wiki/items/crude_magic_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_magic_frenzy_potion",
+   "name": "Crude Potion of Magic Frenzy",
+   "url": "https://minebounds.com/wiki/items/crude_magic_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_magic_pierce_rating_potion",
+   "name": "Crude Potion of Magic Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/crude_magic_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_magic_strength_potion",
+   "name": "Crude Potion of Magic Strength",
+   "url": "https://minebounds.com/wiki/items/crude_magic_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_melee_defense_potion",
+   "name": "Crude Potion of Melee Defense",
+   "url": "https://minebounds.com/wiki/items/crude_melee_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_melee_frenzy_potion",
+   "name": "Crude Potion of Melee Frenzy",
+   "url": "https://minebounds.com/wiki/items/crude_melee_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_melee_pierce_rating_potion",
+   "name": "Crude Potion of Melee Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/crude_melee_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_melee_strength_potion",
+   "name": "Crude Potion of Melee Strength",
+   "url": "https://minebounds.com/wiki/items/crude_melee_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_ranged_defense_potion",
+   "name": "Crude Potion of Ranged Defense",
+   "url": "https://minebounds.com/wiki/items/crude_ranged_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_ranged_frenzy_potion",
+   "name": "Crude Potion of Ranged Frenzy",
+   "url": "https://minebounds.com/wiki/items/crude_ranged_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_ranged_pierce_rating_potion",
+   "name": "Crude Potion of Ranged Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/crude_ranged_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_ranged_strength_potion",
+   "name": "Crude Potion of Ranged Strength",
+   "url": "https://minebounds.com/wiki/items/crude_ranged_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_sorcerer_potion",
+   "name": "Crude Sorcerer Potion",
+   "url": "https://minebounds.com/wiki/items/crude_sorcerer_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_venom_potion",
+   "name": "Crude Potion of Venom",
+   "url": "https://minebounds.com/wiki/items/crude_venom_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crude_warrior_potion",
+   "name": "Crude Warrior Potion",
+   "url": "https://minebounds.com/wiki/items/crude_warrior_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "crumbled_blade",
+   "name": "Crumbled Blade",
+   "url": "https://minebounds.com/wiki/items/crumbled_blade",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "crushed_bones",
@@ -420,6 +885,12 @@
    "slug": "crystal_antler",
    "name": "Crystal Antler",
    "url": "https://minebounds.com/wiki/items/crystal_antler",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "crystal_branch",
+   "name": "Crystal Branch",
+   "url": "https://minebounds.com/wiki/items/crystal_branch",
    "fallback": "minecraft:amethyst_shard"
   },
   {
@@ -435,10 +906,22 @@
    "fallback": "minecraft:brick"
   },
   {
+   "slug": "curled_branch",
+   "name": "Curled Branch",
+   "url": "https://minebounds.com/wiki/items/curled_branch",
+   "fallback": "minecraft:stick"
+  },
+  {
    "slug": "cursed_brooch",
    "name": "Cursed Brooch",
    "url": "https://minebounds.com/wiki/items/cursed_brooch",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "cursed_flask",
+   "name": "Cursed Flask",
+   "url": "https://minebounds.com/wiki/items/cursed_flask",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "dead_mans_dagger",
@@ -450,13 +933,25 @@
    "slug": "deadwood_branch",
    "name": "Deadwood Branch",
    "url": "https://minebounds.com/wiki/items/deadwood_branch",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stick"
+  },
+  {
+   "slug": "deadwood_crossbow",
+   "name": "Deadwood Crossbow",
+   "url": "https://minebounds.com/wiki/items/deadwood_crossbow",
+   "fallback": "minecraft:crossbow"
+  },
+  {
+   "slug": "deathsworn_longsword",
+   "name": "Deathsworn Longsword",
+   "url": "https://minebounds.com/wiki/items/deathsworn_longsword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "deck_hands_cannon",
    "name": "Deck Hand's Cannon",
    "url": "https://minebounds.com/wiki/items/deck_hands_cannon",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "delve_treasure",
@@ -489,16 +984,34 @@
    "fallback": "minecraft:arrow"
   },
   {
+   "slug": "dire_bear_flank",
+   "name": "Dire Bear Flank",
+   "url": "https://minebounds.com/wiki/items/dire_bear_flank",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "dire_hide",
    "name": "Dire Hide",
    "url": "https://minebounds.com/wiki/items/dire_hide",
    "fallback": "minecraft:rabbit_hide"
   },
   {
+   "slug": "dragon_shrimp",
+   "name": "Dragon Shrimp",
+   "url": "https://minebounds.com/wiki/items/dragon_shrimp",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "driftwood",
    "name": "Driftwood",
    "url": "https://minebounds.com/wiki/items/driftwood",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "duck_meat",
+   "name": "Duck Meat",
+   "url": "https://minebounds.com/wiki/items/duck_meat",
+   "fallback": "minecraft:cooked_beef"
   },
   {
    "slug": "echo_sceptre",
@@ -519,10 +1032,46 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "elementalists_bow",
+   "name": "Elementalist's Bow",
+   "url": "https://minebounds.com/wiki/items/elementalists_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "elk_striploin",
+   "name": "Elk Striploin",
+   "url": "https://minebounds.com/wiki/items/elk_striploin",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "elk_tenderloin",
+   "name": "Elk Tenderloin",
+   "url": "https://minebounds.com/wiki/items/elk_tenderloin",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "emberstone_blade",
+   "name": "Emberstone Blade",
+   "url": "https://minebounds.com/wiki/items/emberstone_blade",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "emberwind_bow",
+   "name": "Emberwind Bow",
+   "url": "https://minebounds.com/wiki/items/emberwind_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "embroidered_fabric",
    "name": "Embroidered Fabric",
    "url": "https://minebounds.com/wiki/items/embroidered_fabric",
    "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "emergency_potion",
+   "name": "Emergency Potion",
+   "url": "https://minebounds.com/wiki/items/emergency_potion",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "enchanted_ash",
@@ -531,10 +1080,16 @@
    "fallback": "minecraft:gunpowder"
   },
   {
+   "slug": "enchanted_bow",
+   "name": "Enchanted Bow",
+   "url": "https://minebounds.com/wiki/items/enchanted_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "enchanted_stone",
    "name": "Enchanted Stone",
    "url": "https://minebounds.com/wiki/items/enchanted_stone",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stone"
   },
   {
    "slug": "encrusted_husk",
@@ -559,6 +1114,12 @@
    "name": "Everlasting Flame",
    "url": "https://minebounds.com/wiki/items/everlasting_flame",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "explosive_flask",
+   "name": "Explosive Flask",
+   "url": "https://minebounds.com/wiki/items/explosive_flask",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "eye_of_corruption",
@@ -609,10 +1170,16 @@
    "fallback": "minecraft:gunpowder"
   },
   {
+   "slug": "fangs_of_evocation",
+   "name": "Fangs of Evocation",
+   "url": "https://minebounds.com/wiki/items/fangs_of_evocation",
+   "fallback": "minecraft:bone"
+  },
+  {
    "slug": "feral_antler",
    "name": "Feral Antler",
    "url": "https://minebounds.com/wiki/items/feral_antler",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stick"
   },
   {
    "slug": "feral_blood",
@@ -657,10 +1224,28 @@
    "fallback": "minecraft:bone"
   },
   {
+   "slug": "firecrest_cutlet",
+   "name": "Firecrest Cutlet",
+   "url": "https://minebounds.com/wiki/items/firecrest_cutlet",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "firestarter_bow",
+   "name": "Firestarter Bow",
+   "url": "https://minebounds.com/wiki/items/firestarter_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "fish_oil",
    "name": "Fish Oil",
    "url": "https://minebounds.com/wiki/items/fish_oil",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "flamewraith_staff",
+   "name": "Flamewraith Staff",
+   "url": "https://minebounds.com/wiki/items/flamewraith_staff",
+   "fallback": "minecraft:blaze_rod"
   },
   {
    "slug": "flawless_gale_flakes",
@@ -705,10 +1290,37 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "fossilized_crossbow",
+   "name": "Fossilized Crossbow",
+   "url": "https://minebounds.com/wiki/items/fossilized_crossbow",
+   "fallback": "minecraft:crossbow"
+  },
+  {
+   "slug": "fuse_cord",
+   "name": "Fuse Cord",
+   "url": "https://minebounds.com/wiki/items/fuse_cord",
+   "fallback": "minecraft:string",
+   "sources": [
+    "Sold by Boomer: 1 for 500 Gems"
+   ]
+  },
+  {
    "slug": "gem_bag",
    "name": "Bag of Gems",
    "url": "https://minebounds.com/wiki/items/gem_bag",
    "fallback": "minecraft:bundle"
+  },
+  {
+   "slug": "ghost_mirror",
+   "name": "Ghost Mirror",
+   "url": "https://minebounds.com/wiki/items/ghost_mirror",
+   "fallback": "minecraft:glass_pane"
+  },
+  {
+   "slug": "ghostfire_cannon",
+   "name": "Ghostfire Cannon",
+   "url": "https://minebounds.com/wiki/items/ghostfire_cannon",
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "ghostly_gunpowder",
@@ -720,7 +1332,7 @@
    "slug": "giant_tree_branch",
    "name": "Giant Tree Branch",
    "url": "https://minebounds.com/wiki/items/giant_tree_branch",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stick"
   },
   {
    "slug": "gilded_auctioneers_orb",
@@ -735,6 +1347,12 @@
    "fallback": "minecraft:glass_bottle"
   },
   {
+   "slug": "gloomtail_cutlet",
+   "name": "Gloomtail Cutlet",
+   "url": "https://minebounds.com/wiki/items/gloomtail_cutlet",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "glow_gland",
    "name": "Glow Gland",
    "url": "https://minebounds.com/wiki/items/glow_gland",
@@ -745,6 +1363,12 @@
    "name": "Glowing Ectoplasm",
    "url": "https://minebounds.com/wiki/items/glowing_ectoplasm",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "gluttonous_draught",
+   "name": "Gluttonous Draught",
+   "url": "https://minebounds.com/wiki/items/gluttonous_draught",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "gnarled_tendon",
@@ -759,10 +1383,26 @@
    "fallback": "minecraft:iron_nugget"
   },
   {
+   "slug": "grandmaster_thread",
+   "name": "Grandmaster Thread",
+   "url": "https://minebounds.com/wiki/items/grandmaster_thread",
+   "fallback": "minecraft:string",
+   "sources": [
+    "A legendary reward of the Relic Hunt",
+    "Can be in a Millennium Trove"
+   ]
+  },
+  {
    "slug": "greater_pet_tonic",
    "name": "Greater Pet Tonic",
    "url": "https://minebounds.com/wiki/items/greater_pet_tonic",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "grizzly_bear_flank",
+   "name": "Grizzly Bear Flank",
+   "url": "https://minebounds.com/wiki/items/grizzly_bear_flank",
+   "fallback": "minecraft:cooked_beef"
   },
   {
    "slug": "grizzly_bear_fur",
@@ -771,10 +1411,22 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "hanging_net",
+   "name": "Hanging Net Trap",
+   "url": "https://minebounds.com/wiki/items/hanging_net",
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
    "slug": "heart_vessel",
    "name": "Heart Vessel",
    "url": "https://minebounds.com/wiki/items/heart_vessel",
    "fallback": "minecraft:nether_wart"
+  },
+  {
+   "slug": "heavy_bow",
+   "name": "Heavy Bow",
+   "url": "https://minebounds.com/wiki/items/heavy_bow",
+   "fallback": "minecraft:bow"
   },
   {
    "slug": "heavy_counterweight",
@@ -789,10 +1441,22 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "hoglin_chop",
+   "name": "Hoglin Chop",
+   "url": "https://minebounds.com/wiki/items/hoglin_chop",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "hollow_bone",
    "name": "Hollow Bone",
    "url": "https://minebounds.com/wiki/items/hollow_bone",
    "fallback": "minecraft:bone"
+  },
+  {
+   "slug": "honey_brew",
+   "name": "Honey Brew",
+   "url": "https://minebounds.com/wiki/items/honey_brew",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "honey_comb",
@@ -828,7 +1492,7 @@
    "slug": "illager_ballista",
    "name": "Illager Ballista",
    "url": "https://minebounds.com/wiki/items/illager_ballista",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "imbued_shard",
@@ -855,6 +1519,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "iron_bow",
+   "name": "Iron Bow",
+   "url": "https://minebounds.com/wiki/items/iron_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "iron_scraps",
    "name": "Iron Scraps",
    "url": "https://minebounds.com/wiki/items/iron_scraps",
@@ -870,7 +1540,7 @@
    "slug": "jewelled_crossbow",
    "name": "Jewelled Crossbow",
    "url": "https://minebounds.com/wiki/items/jewelled_crossbow",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "jewelled_dagger",
@@ -883,6 +1553,12 @@
    "name": "Jeweller's Mining Contract",
    "url": "https://minebounds.com/wiki/items/jewellers_mining_contract",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "leech_ray_fillet",
+   "name": "Leech Ray Fillet",
+   "url": "https://minebounds.com/wiki/items/leech_ray_fillet",
+   "fallback": "minecraft:cooked_beef"
   },
   {
    "slug": "lesser_pet_tonic",
@@ -915,10 +1591,28 @@
    "fallback": "minecraft:nether_wart"
   },
   {
+   "slug": "lynx_claws",
+   "name": "Lynx Claws",
+   "url": "https://minebounds.com/wiki/items/lynx_claws",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "lynx_loin",
+   "name": "Lynx Loin",
+   "url": "https://minebounds.com/wiki/items/lynx_loin",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "lynx_pelt",
    "name": "Lynx Pelt",
    "url": "https://minebounds.com/wiki/items/lynx_pelt",
    "fallback": "minecraft:rabbit_hide"
+  },
+  {
+   "slug": "magma_claws",
+   "name": "Magma Claws",
+   "url": "https://minebounds.com/wiki/items/magma_claws",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "magma_heart",
@@ -949,6 +1643,12 @@
    "name": "Magnetic Dust",
    "url": "https://minebounds.com/wiki/items/magnetic_dust",
    "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "magpie_charm",
+   "name": "Magpie Charm",
+   "url": "https://minebounds.com/wiki/items/magpie_charm",
+   "fallback": "minecraft:ender_pearl"
   },
   {
    "slug": "map_chisel",
@@ -999,16 +1699,40 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "mossbill_cutlet",
+   "name": "Mossbill Cutlet",
+   "url": "https://minebounds.com/wiki/items/mossbill_cutlet",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "muddy_fang",
    "name": "Muddy Fang",
    "url": "https://minebounds.com/wiki/items/muddy_fang",
    "fallback": "minecraft:bone"
   },
   {
+   "slug": "myre_bow",
+   "name": "Myre Bow",
+   "url": "https://minebounds.com/wiki/items/myre_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "myre_twig",
+   "name": "Myre Twig",
+   "url": "https://minebounds.com/wiki/items/myre_twig",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
    "slug": "mysterious_berries",
    "name": "Mysterious Berries",
    "url": "https://minebounds.com/wiki/items/mysterious_berries",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "mysterious_pie",
+   "name": "Mysterious Pie",
+   "url": "https://minebounds.com/wiki/items/mysterious_pie",
+   "fallback": "minecraft:pumpkin_pie"
   },
   {
    "slug": "mystery_voucher",
@@ -1023,6 +1747,12 @@
    "fallback": "minecraft:gunpowder"
   },
   {
+   "slug": "mystic_brew",
+   "name": "Mystic Brew",
+   "url": "https://minebounds.com/wiki/items/mystic_brew",
+   "fallback": "minecraft:potion"
+  },
+  {
    "slug": "mystic_jelly",
    "name": "Mystic Jelly",
    "url": "https://minebounds.com/wiki/items/mystic_jelly",
@@ -1032,7 +1762,7 @@
    "slug": "mystic_mushroom",
    "name": "Mystic Mushroom",
    "url": "https://minebounds.com/wiki/items/mystic_mushroom",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:brown_mushroom"
   },
   {
    "slug": "mystic_throwing_axe",
@@ -1053,6 +1783,12 @@
    "fallback": "minecraft:arrow"
   },
   {
+   "slug": "nightmare_ballista",
+   "name": "Nightmare Ballista",
+   "url": "https://minebounds.com/wiki/items/nightmare_ballista",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "nightmare_wisp",
    "name": "Nightmare Wisp",
    "url": "https://minebounds.com/wiki/items/nightmare_wisp",
@@ -1065,16 +1801,64 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "obsidian_crossbow",
+   "name": "Obsidian Crossbow",
+   "url": "https://minebounds.com/wiki/items/obsidian_crossbow",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "obsidian_scraps",
    "name": "Obsidian Scraps",
    "url": "https://minebounds.com/wiki/items/obsidian_scraps",
    "fallback": "minecraft:iron_nugget"
   },
   {
+   "slug": "obsidian_sword",
+   "name": "Obsidian Sword",
+   "url": "https://minebounds.com/wiki/items/obsidian_sword",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "orb_of_ascension",
    "name": "Orb of Ascension",
    "url": "https://minebounds.com/wiki/items/orb_of_ascension",
    "fallback": "minecraft:ender_pearl"
+  },
+  {
+   "slug": "overloaded_archery_potion",
+   "name": "Overloaded Archery Potion",
+   "url": "https://minebounds.com/wiki/items/overloaded_archery_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "overloaded_magic_strength_potion",
+   "name": "Overloaded Potion of Magic Strength",
+   "url": "https://minebounds.com/wiki/items/overloaded_magic_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "overloaded_melee_strength_potion",
+   "name": "Overloaded Potion of Melee Strength",
+   "url": "https://minebounds.com/wiki/items/overloaded_melee_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "overloaded_ranged_strength_potion",
+   "name": "Overloaded Potion of Ranged Strength",
+   "url": "https://minebounds.com/wiki/items/overloaded_ranged_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "overloaded_sorcerer_potion",
+   "name": "Overloaded Sorcerer Potion",
+   "url": "https://minebounds.com/wiki/items/overloaded_sorcerer_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "overloaded_warrior_potion",
+   "name": "Overloaded Warrior Potion",
+   "url": "https://minebounds.com/wiki/items/overloaded_warrior_potion",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "owl_feather",
@@ -1087,6 +1871,24 @@
    "name": "Page of Evocation",
    "url": "https://minebounds.com/wiki/items/page_of_evocation",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "pet_feeder",
+   "name": "Pet Feeder",
+   "url": "https://minebounds.com/wiki/items/pet_feeder",
+   "fallback": "minecraft:chest"
+  },
+  {
+   "slug": "phantom_bow",
+   "name": "Phantom Bow",
+   "url": "https://minebounds.com/wiki/items/phantom_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "pheasant_meat",
+   "name": "Pheasant Meat",
+   "url": "https://minebounds.com/wiki/items/pheasant_meat",
+   "fallback": "minecraft:cooked_beef"
   },
   {
    "slug": "phosphor",
@@ -1104,13 +1906,13 @@
    "slug": "pillager_crossbow",
    "name": "Pillager Crossbow",
    "url": "https://minebounds.com/wiki/items/pillager_crossbow",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "pillager_hatchet",
    "name": "Pillager Hatchet",
    "url": "https://minebounds.com/wiki/items/pillager_hatchet",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:iron_axe"
   },
   {
    "slug": "pillager_rations",
@@ -1123,6 +1925,12 @@
    "name": "Pirate Sash",
    "url": "https://minebounds.com/wiki/items/pirate_sash",
    "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "pit_fall",
+   "name": "Pit Fall",
+   "url": "https://minebounds.com/wiki/items/pit_fall",
+   "fallback": "minecraft:iron_trapdoor"
   },
   {
    "slug": "pocket_flame",
@@ -1191,6 +1999,12 @@
    "fallback": "minecraft:bundle"
   },
   {
+   "slug": "pufferfish",
+   "name": "Pufferfish",
+   "url": "https://minebounds.com/wiki/items/pufferfish",
+   "fallback": "minecraft:pufferfish"
+  },
+  {
    "slug": "pure_crystalline_flakes",
    "name": "Pure Crystalline Flakes",
    "url": "https://minebounds.com/wiki/items/pure_crystalline_flakes",
@@ -1257,10 +2071,22 @@
    "fallback": "minecraft:rabbit_hide"
   },
   {
+   "slug": "radiant_saber",
+   "name": "Radiant Saber",
+   "url": "https://minebounds.com/wiki/items/radiant_saber",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "raider_fabric",
    "name": "Raider Fabric",
    "url": "https://minebounds.com/wiki/items/raider_fabric",
    "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "raider_sword",
+   "name": "Raider Sword",
+   "url": "https://minebounds.com/wiki/items/raider_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "raiders_metal",
@@ -1287,10 +2113,280 @@
    "fallback": "minecraft:goat_horn"
   },
   {
+   "slug": "ravager_rib",
+   "name": "Ravager Rib",
+   "url": "https://minebounds.com/wiki/items/ravager_rib",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "ravenous_draught",
+   "name": "Ravenous Draught",
+   "url": "https://minebounds.com/wiki/items/ravenous_draught",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "raw_albino_rat_meat",
+   "name": "Raw Albino Rat Meat",
+   "url": "https://minebounds.com/wiki/items/raw_albino_rat_meat",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Albino Rat"
+   ]
+  },
+  {
+   "slug": "raw_black_bear_flank",
+   "name": "Raw Black Bear Flank",
+   "url": "https://minebounds.com/wiki/items/raw_black_bear_flank",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Black Bear"
+   ]
+  },
+  {
+   "slug": "raw_chicken",
+   "name": "Raw Chicken",
+   "url": "https://minebounds.com/wiki/items/raw_chicken",
+   "fallback": "minecraft:chicken",
+   "sources": [
+    "Caught with a trap: Chicken"
+   ]
+  },
+  {
+   "slug": "raw_cod",
+   "name": "Raw Cod",
+   "url": "https://minebounds.com/wiki/items/raw_cod",
+   "fallback": "minecraft:cod",
+   "sources": [
+    "Caught with a trap: Cod"
+   ]
+  },
+  {
+   "slug": "raw_crocodile_steak",
+   "name": "Raw Crocodile Steak",
+   "url": "https://minebounds.com/wiki/items/raw_crocodile_steak",
+   "fallback": "minecraft:cod",
+   "sources": [
+    "Caught with a trap: Crocodile"
+   ]
+  },
+  {
+   "slug": "raw_dire_bear_flank",
+   "name": "Raw Dire Bear Flank",
+   "url": "https://minebounds.com/wiki/items/raw_dire_bear_flank",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Dire Bear"
+   ]
+  },
+  {
+   "slug": "raw_dragon_shrimp",
+   "name": "Raw Dragon Shrimp",
+   "url": "https://minebounds.com/wiki/items/raw_dragon_shrimp",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Dragon Shrimp"
+   ]
+  },
+  {
+   "slug": "raw_duck_meat",
+   "name": "Raw Duck Meat",
+   "url": "https://minebounds.com/wiki/items/raw_duck_meat",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Duck"
+   ]
+  },
+  {
+   "slug": "raw_elk_striploin",
+   "name": "Raw Elk Striploin",
+   "url": "https://minebounds.com/wiki/items/raw_elk_striploin",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Feral Elk"
+   ]
+  },
+  {
+   "slug": "raw_elk_tenderloin",
+   "name": "Raw Elk Tenderloin",
+   "url": "https://minebounds.com/wiki/items/raw_elk_tenderloin",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Crystal Elk"
+   ]
+  },
+  {
+   "slug": "raw_firecrest_cutlet",
+   "name": "Raw Firecrest Cutlet",
+   "url": "https://minebounds.com/wiki/items/raw_firecrest_cutlet",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Firecrest"
+   ]
+  },
+  {
+   "slug": "raw_gloomtail_cutlet",
+   "name": "Raw Gloomtail Cutlet",
+   "url": "https://minebounds.com/wiki/items/raw_gloomtail_cutlet",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Gloomtail"
+   ]
+  },
+  {
+   "slug": "raw_grizzly_bear_flank",
+   "name": "Raw Grizzly Bear Flank",
+   "url": "https://minebounds.com/wiki/items/raw_grizzly_bear_flank",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Grizzly Bear"
+   ]
+  },
+  {
+   "slug": "raw_hoglin_chop",
+   "name": "Raw Hoglin Chop",
+   "url": "https://minebounds.com/wiki/items/raw_hoglin_chop",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Hoglin"
+   ]
+  },
+  {
+   "slug": "raw_leech_ray_fillet",
+   "name": "Raw Leech Ray Fillet",
+   "url": "https://minebounds.com/wiki/items/raw_leech_ray_fillet",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Leech Ray"
+   ]
+  },
+  {
+   "slug": "raw_lynx_loin",
+   "name": "Raw Lynx Loin",
+   "url": "https://minebounds.com/wiki/items/raw_lynx_loin",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Lynx"
+   ]
+  },
+  {
+   "slug": "raw_mossbill_cutlet",
+   "name": "Raw Mossbill Cutlet",
+   "url": "https://minebounds.com/wiki/items/raw_mossbill_cutlet",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Mossbill"
+   ]
+  },
+  {
    "slug": "raw_nectar",
    "name": "Raw Nectar",
    "url": "https://minebounds.com/wiki/items/raw_nectar",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "raw_pheasant_meat",
+   "name": "Raw Pheasant Meat",
+   "url": "https://minebounds.com/wiki/items/raw_pheasant_meat",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Pheasant"
+   ]
+  },
+  {
+   "slug": "raw_pufferfish",
+   "name": "Raw Pufferfish",
+   "url": "https://minebounds.com/wiki/items/raw_pufferfish",
+   "fallback": "minecraft:pufferfish",
+   "sources": [
+    "Caught with a trap: Pufferfish"
+   ]
+  },
+  {
+   "slug": "raw_ravager_rib",
+   "name": "Raw Ravager Rib",
+   "url": "https://minebounds.com/wiki/items/raw_ravager_rib",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Ravager"
+   ]
+  },
+  {
+   "slug": "raw_salmon",
+   "name": "Raw Salmon",
+   "url": "https://minebounds.com/wiki/items/raw_salmon",
+   "fallback": "minecraft:salmon",
+   "sources": [
+    "Caught with a trap: Salmon"
+   ]
+  },
+  {
+   "slug": "raw_sand_brisket",
+   "name": "Raw Sand Brisket",
+   "url": "https://minebounds.com/wiki/items/raw_sand_brisket",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Sand Shark"
+   ]
+  },
+  {
+   "slug": "raw_sewer_rat_meat",
+   "name": "Raw Sewer Rat Meat",
+   "url": "https://minebounds.com/wiki/items/raw_sewer_rat_meat",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Sewer Rat"
+   ]
+  },
+  {
+   "slug": "raw_thornbeak_cutlet",
+   "name": "Raw Thornbeak Cutlet",
+   "url": "https://minebounds.com/wiki/items/raw_thornbeak_cutlet",
+   "fallback": "minecraft:goat_horn",
+   "sources": [
+    "Caught with a trap: Thornbeak"
+   ]
+  },
+  {
+   "slug": "raw_thrasher_flank",
+   "name": "Raw Thrasher Flank",
+   "url": "https://minebounds.com/wiki/items/raw_thrasher_flank",
+   "fallback": "minecraft:gunpowder",
+   "sources": [
+    "Caught with a trap: Thrasher"
+   ]
+  },
+  {
+   "slug": "raw_tropical_fish",
+   "name": "Raw Tropical Fish",
+   "url": "https://minebounds.com/wiki/items/raw_tropical_fish",
+   "fallback": "minecraft:tropical_fish",
+   "sources": [
+    "Caught with a trap: Tropical Fish"
+   ]
+  },
+  {
+   "slug": "raw_vampire_rat_meat",
+   "name": "Raw Vampire Rat Meat",
+   "url": "https://minebounds.com/wiki/items/raw_vampire_rat_meat",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Vampire Rat"
+   ]
+  },
+  {
+   "slug": "raw_vulture_thigh",
+   "name": "Raw Vulture Thigh",
+   "url": "https://minebounds.com/wiki/items/raw_vulture_thigh",
+   "fallback": "minecraft:cooked_beef",
+   "sources": [
+    "Caught with a trap: Vulture"
+   ]
+  },
+  {
+   "slug": "refined_archery_potion",
+   "name": "Refined Archery Potion",
+   "url": "https://minebounds.com/wiki/items/refined_archery_potion",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "refined_brewing_reagent",
@@ -1299,16 +2395,496 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "refined_defense_potion",
+   "name": "Refined Potion of Defense",
+   "url": "https://minebounds.com/wiki/items/refined_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_guardian_potion",
+   "name": "Refined Guardian Potion",
+   "url": "https://minebounds.com/wiki/items/refined_guardian_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_magic_defense_potion",
+   "name": "Refined Potion of Magic Defense",
+   "url": "https://minebounds.com/wiki/items/refined_magic_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_magic_frenzy_potion",
+   "name": "Refined Potion of Magic Frenzy",
+   "url": "https://minebounds.com/wiki/items/refined_magic_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_magic_pierce_rating_potion",
+   "name": "Refined Potion of Magic Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/refined_magic_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_magic_strength_potion",
+   "name": "Refined Potion of Magic Strength",
+   "url": "https://minebounds.com/wiki/items/refined_magic_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_melee_defense_potion",
+   "name": "Refined Potion of Melee Defense",
+   "url": "https://minebounds.com/wiki/items/refined_melee_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_melee_frenzy_potion",
+   "name": "Refined Potion of Melee Frenzy",
+   "url": "https://minebounds.com/wiki/items/refined_melee_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_melee_pierce_rating_potion",
+   "name": "Refined Potion of Melee Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/refined_melee_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_melee_strength_potion",
+   "name": "Refined Potion of Melee Strength",
+   "url": "https://minebounds.com/wiki/items/refined_melee_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_ranged_defense_potion",
+   "name": "Refined Potion of Ranged Defense",
+   "url": "https://minebounds.com/wiki/items/refined_ranged_defense_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_ranged_frenzy_potion",
+   "name": "Refined Potion of Ranged Frenzy",
+   "url": "https://minebounds.com/wiki/items/refined_ranged_frenzy_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_ranged_pierce_rating_potion",
+   "name": "Refined Potion of Ranged Pierce Rating",
+   "url": "https://minebounds.com/wiki/items/refined_ranged_pierce_rating_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_ranged_strength_potion",
+   "name": "Refined Potion of Ranged Strength",
+   "url": "https://minebounds.com/wiki/items/refined_ranged_strength_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_sorcerer_potion",
+   "name": "Refined Sorcerer Potion",
+   "url": "https://minebounds.com/wiki/items/refined_sorcerer_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_venom_potion",
+   "name": "Refined Potion of Venom",
+   "url": "https://minebounds.com/wiki/items/refined_venom_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "refined_warrior_potion",
+   "name": "Refined Warrior Potion",
+   "url": "https://minebounds.com/wiki/items/refined_warrior_potion",
+   "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "regrowth_stone",
+   "name": "Regrowth Stone",
+   "url": "https://minebounds.com/wiki/items/regrowth_stone",
+   "fallback": "minecraft:stone"
+  },
+  {
    "slug": "reinforced_zombie_club",
    "name": "Reinforced Zombie Club",
    "url": "https://minebounds.com/wiki/items/reinforced_zombie_club",
    "fallback": "minecraft:mace"
   },
   {
+   "slug": "reinforcement_ancient_weave",
+   "name": "Ancient Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_ancient_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_animated_weave",
+   "name": "Animated Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_animated_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_barksewn_weave",
+   "name": "Barksewn Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_barksewn_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_bejewelled_weave",
+   "name": "Bejewelled Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_bejewelled_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_black_fur_weave",
+   "name": "Black Fur Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_black_fur_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_brimstone_weave",
+   "name": "Brimstone Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_brimstone_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_captains_weave",
+   "name": "Captain's Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_captains_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_chainmail_plating",
+   "name": "Chainmail Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_chainmail_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_charred_weave",
+   "name": "Charred Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_charred_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_copper_plating",
+   "name": "Copper Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_copper_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_cursed_weave",
+   "name": "Cursed Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_cursed_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_elementalists_weave",
+   "name": "Elementalists Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_elementalists_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_gemcrust_weave",
+   "name": "Gemcrust Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemcrust_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_gemplate_amethyst",
+   "name": "Amethyst Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemplate_amethyst",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_gemplate_diamond",
+   "name": "Diamond Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemplate_diamond",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_gemplate_emerald",
+   "name": "Emerald Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemplate_emerald",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_gemplate_ruby",
+   "name": "Ruby Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemplate_ruby",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_gemplate_sapphire",
+   "name": "Sapphire Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemplate_sapphire",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_gemplate_topaz",
+   "name": "Topaz Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_gemplate_topaz",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_golden_plating",
+   "name": "Golden Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_golden_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_grizzly_fur_weave",
+   "name": "Grizzly Fur Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_grizzly_fur_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_huskwalker_weave",
+   "name": "Huskwalker Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_huskwalker_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_imbued_weave",
+   "name": "Imbued Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_imbued_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_invocation_weave",
+   "name": "Invocation Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_invocation_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_iron_plating",
+   "name": "Iron Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_iron_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_leather_dire",
+   "name": "Dire Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_leather_dire",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_leather_hide",
+   "name": "Leather Hide",
+   "url": "https://minebounds.com/wiki/items/reinforcement_leather_hide",
+   "fallback": "minecraft:rabbit_hide"
+  },
+  {
+   "slug": "reinforcement_leather_radiant",
+   "name": "Radiant Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_leather_radiant",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_leather_reinforced",
+   "name": "Reinforced Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_leather_reinforced",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_leather_scaled",
+   "name": "Scaled Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_leather_scaled",
+   "fallback": "minecraft:rabbit_hide"
+  },
+  {
+   "slug": "reinforcement_leather_studded",
+   "name": "Studded Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_leather_studded",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_lynxhide_weave",
+   "name": "Lynxhide Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_lynxhide_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_magmatic_weave",
+   "name": "Magmatic Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_magmatic_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_masterwork_chainmail_plating",
+   "name": "Masterwork Chainmail Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_chainmail_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_masterwork_copper_plating",
+   "name": "Masterwork Copper Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_copper_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_masterwork_gemplate_amethyst",
+   "name": "Masterwork Amethyst Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_gemplate_amethyst",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_masterwork_gemplate_diamond",
+   "name": "Masterwork Diamond Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_gemplate_diamond",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_masterwork_gemplate_emerald",
+   "name": "Masterwork Emerald Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_gemplate_emerald",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_masterwork_gemplate_ruby",
+   "name": "Masterwork Ruby Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_gemplate_ruby",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_masterwork_gemplate_sapphire",
+   "name": "Masterwork Sapphire Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_gemplate_sapphire",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_masterwork_gemplate_topaz",
+   "name": "Masterwork Topaz Gemplate",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_gemplate_topaz",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "reinforcement_masterwork_golden_plating",
+   "name": "Masterwork Golden Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_golden_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_masterwork_iron_plating",
+   "name": "Masterwork Iron Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_iron_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_masterwork_leather_dire",
+   "name": "Masterwork Dire Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_leather_dire",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_masterwork_leather_hide",
+   "name": "Masterwork Leather Hide",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_leather_hide",
+   "fallback": "minecraft:rabbit_hide"
+  },
+  {
+   "slug": "reinforcement_masterwork_leather_radiant",
+   "name": "Masterwork Radiant Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_leather_radiant",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_masterwork_leather_reinforced",
+   "name": "Masterwork Reinforced Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_leather_reinforced",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_masterwork_leather_scaled",
+   "name": "Masterwork Scaled Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_leather_scaled",
+   "fallback": "minecraft:rabbit_hide"
+  },
+  {
+   "slug": "reinforcement_masterwork_leather_studded",
+   "name": "Masterwork Studded Leather",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_leather_studded",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_masterwork_netherite_plating",
+   "name": "Masterwork Netherite Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_netherite_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_masterwork_obsidian_plating",
+   "name": "Masterwork Obsidian Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_obsidian_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_necrotooth_weave",
+   "name": "Necrotooth Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_necrotooth_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_netherite_plating",
+   "name": "Netherite Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_netherite_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_nightmaric_weave",
+   "name": "Nightmaric Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_nightmaric_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_obsidian_plating",
+   "name": "Obsidian Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_obsidian_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_raider_weave",
+   "name": "Raider Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_raider_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_sailors_weave",
+   "name": "Sailors Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_sailors_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_slimestone_weave",
+   "name": "Slimestone Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_slimestone_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_spectral_weave",
+   "name": "Spectral Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_spectral_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_spellcaster_weave",
+   "name": "Spellcaster Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_spellcaster_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_titanskin_weave",
+   "name": "Titanskin Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_titanskin_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "reinforcement_warband_weave",
+   "name": "Warband Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_warband_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
    "slug": "reset_stone",
    "name": "Reset Stone",
    "url": "https://minebounds.com/wiki/items/reset_stone",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stone"
   },
   {
    "slug": "resin_mould",
@@ -1332,13 +2908,25 @@
    "slug": "saddle_leather",
    "name": "Saddle Leather",
    "url": "https://minebounds.com/wiki/items/saddle_leather",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "salmon",
+   "name": "Salmon",
+   "url": "https://minebounds.com/wiki/items/salmon",
+   "fallback": "minecraft:salmon"
   },
   {
    "slug": "saltpeter",
    "name": "Saltpeter",
    "url": "https://minebounds.com/wiki/items/saltpeter",
    "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "sand_brisket",
+   "name": "Sand Brisket",
+   "url": "https://minebounds.com/wiki/items/sand_brisket",
+   "fallback": "minecraft:cooked_beef"
   },
   {
    "slug": "sand_scales",
@@ -1371,6 +2959,12 @@
    "fallback": "minecraft:gold_nugget"
   },
   {
+   "slug": "sea_lantern_trap",
+   "name": "Sea Lantern Trap",
+   "url": "https://minebounds.com/wiki/items/sea_lantern_trap",
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
    "slug": "searing_gel",
    "name": "Searing Gel",
    "url": "https://minebounds.com/wiki/items/searing_gel",
@@ -1389,6 +2983,12 @@
    "fallback": "minecraft:tripwire_hook"
   },
   {
+   "slug": "sewer_rat_meat",
+   "name": "Sewer Rat Meat",
+   "url": "https://minebounds.com/wiki/items/sewer_rat_meat",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "shed_scale",
    "name": "Shed Scale",
    "url": "https://minebounds.com/wiki/items/shed_scale",
@@ -1398,7 +2998,7 @@
    "slug": "shell_plate",
    "name": "Shell Plate",
    "url": "https://minebounds.com/wiki/items/shell_plate",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:iron_trapdoor"
   },
   {
    "slug": "sigil_of_fortune",
@@ -1425,10 +3025,28 @@
    "fallback": "minecraft:iron_ingot"
   },
   {
+   "slug": "simple_fletching_steel",
+   "name": "Simple Fletching Steel",
+   "url": "https://minebounds.com/wiki/items/simple_fletching_steel",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "simple_forging_steel",
+   "name": "Simple Forging Steel",
+   "url": "https://minebounds.com/wiki/items/simple_forging_steel",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
    "slug": "simple_leather",
    "name": "Simple Leather",
    "url": "https://minebounds.com/wiki/items/simple_leather",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:leather"
+  },
+  {
+   "slug": "simple_mending_steel",
+   "name": "Simple Mending Steel",
+   "url": "https://minebounds.com/wiki/items/simple_mending_steel",
+   "fallback": "minecraft:iron_ingot"
   },
   {
    "slug": "simple_zombie_club",
@@ -1453,6 +3071,12 @@
    "name": "Sludge Staff",
    "url": "https://minebounds.com/wiki/items/sludge_staff",
    "fallback": "minecraft:blaze_rod"
+  },
+  {
+   "slug": "snap_trap",
+   "name": "Snap Trap",
+   "url": "https://minebounds.com/wiki/items/snap_trap",
+   "fallback": "minecraft:iron_trapdoor"
   },
   {
    "slug": "sorcerers_wand",
@@ -1485,6 +3109,60 @@
    "fallback": "minecraft:iron_sword"
   },
   {
+   "slug": "spike_plate",
+   "name": "Spike Plate",
+   "url": "https://minebounds.com/wiki/items/spike_plate",
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
+   "slug": "spirit_shroom",
+   "name": "Spirit Shroom",
+   "url": "https://minebounds.com/wiki/items/spirit_shroom",
+   "fallback": "minecraft:brown_mushroom"
+  },
+  {
+   "slug": "splashdown_staff",
+   "name": "Splashdown Staff",
+   "url": "https://minebounds.com/wiki/items/splashdown_staff",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
+   "slug": "stabilized_core_1",
+   "name": "Stabilized Core Lv. I",
+   "url": "https://minebounds.com/wiki/items/stabilized_core_1",
+   "fallback": "minecraft:heart_of_the_sea",
+   "sources": [
+    "Sold by Ol'dur: 5 for 500 MineBucks",
+    "Percy in Wardenfall makes it from an",
+    "Unstable Core Lv. I, but most of them",
+    "crack"
+   ]
+  },
+  {
+   "slug": "stabilized_core_2",
+   "name": "Stabilized Core Lv. II",
+   "url": "https://minebounds.com/wiki/items/stabilized_core_2",
+   "fallback": "minecraft:heart_of_the_sea",
+   "sources": [
+    "Sold by Ol'dur: 5 for 500 MineBucks",
+    "Percy in Wardenfall makes it from an",
+    "Unstable Core Lv. II, but most of them",
+    "crack"
+   ]
+  },
+  {
+   "slug": "stabilized_core_3",
+   "name": "Stabilized Core Lv. III",
+   "url": "https://minebounds.com/wiki/items/stabilized_core_3",
+   "fallback": "minecraft:heart_of_the_sea",
+   "sources": [
+    "Sold by Ol'dur: 5 for 750 MineBucks",
+    "Percy in Wardenfall makes it from an",
+    "Unstable Core Lv. III, but most of them",
+    "crack"
+   ]
+  },
+  {
    "slug": "star_flower",
    "name": "Star Flower",
    "url": "https://minebounds.com/wiki/items/star_flower",
@@ -1515,6 +3193,18 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "strongbox",
+   "name": "Strongbox",
+   "url": "https://minebounds.com/wiki/items/strongbox",
+   "fallback": "minecraft:chest"
+  },
+  {
+   "slug": "subterran_sandsword",
+   "name": "Subterran Sandsword",
+   "url": "https://minebounds.com/wiki/items/subterran_sandsword",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "sunken_coins",
    "name": "Sunken Coins",
    "url": "https://minebounds.com/wiki/items/sunken_coins",
@@ -1525,6 +3215,12 @@
    "name": "Sunken Weapon Fragment",
    "url": "https://minebounds.com/wiki/items/sunken_weapon_fragment",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "swamp_brew",
+   "name": "Swamp Brew",
+   "url": "https://minebounds.com/wiki/items/swamp_brew",
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "swamp_jelly",
@@ -1539,10 +3235,28 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "swampwalker_bow",
+   "name": "Swampwalker Bow",
+   "url": "https://minebounds.com/wiki/items/swampwalker_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "sweet_berries",
    "name": "Sweet Berries",
    "url": "https://minebounds.com/wiki/items/sweet_berries",
    "fallback": "minecraft:sweet_berries"
+  },
+  {
+   "slug": "swift_shot_bow",
+   "name": "Swift Shot Bow",
+   "url": "https://minebounds.com/wiki/items/swift_shot_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "sword_of_the_ancients",
+   "name": "Sword of the Ancients",
+   "url": "https://minebounds.com/wiki/items/sword_of_the_ancients",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "tail_feather",
@@ -1563,6 +3277,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "talon_sickle",
+   "name": "Talon Sickle",
+   "url": "https://minebounds.com/wiki/items/talon_sickle",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "tattered_ore_bag",
    "name": "Tattered Ore Bag",
    "url": "https://minebounds.com/wiki/items/tattered_ore_bag",
@@ -1581,6 +3301,18 @@
    "fallback": "minecraft:bone"
   },
   {
+   "slug": "thornbeak_cutlet",
+   "name": "Thornbeak Cutlet",
+   "url": "https://minebounds.com/wiki/items/thornbeak_cutlet",
+   "fallback": "minecraft:goat_horn"
+  },
+  {
+   "slug": "thrasher_flank",
+   "name": "Thrasher Flank",
+   "url": "https://minebounds.com/wiki/items/thrasher_flank",
+   "fallback": "minecraft:gunpowder"
+  },
+  {
    "slug": "thrasher_husk",
    "name": "Thrasher Husk",
    "url": "https://minebounds.com/wiki/items/thrasher_husk",
@@ -1591,6 +3323,12 @@
    "name": "Tidal Pearl",
    "url": "https://minebounds.com/wiki/items/tidal_pearl",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "tidal_surge_staff",
+   "name": "Tidal Surge Staff",
+   "url": "https://minebounds.com/wiki/items/tidal_surge_staff",
+   "fallback": "minecraft:blaze_rod"
   },
   {
    "slug": "time_capsule",
@@ -1620,13 +3358,19 @@
    "slug": "trampled_branch",
    "name": "Trampled Branch",
    "url": "https://minebounds.com/wiki/items/trampled_branch",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:stick"
   },
   {
    "slug": "trap_brace",
    "name": "Trap Brace",
    "url": "https://minebounds.com/wiki/items/trap_brace",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
+   "slug": "tropical_fish",
+   "name": "Tropical Fish",
+   "url": "https://minebounds.com/wiki/items/tropical_fish",
+   "fallback": "minecraft:tropical_fish"
   },
   {
    "slug": "twin_fang",
@@ -1713,6 +3457,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "vampire_rat_meat",
+   "name": "Vampire Rat Meat",
+   "url": "https://minebounds.com/wiki/items/vampire_rat_meat",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
    "slug": "venom_reservoir",
    "name": "Venom Reservoir",
    "url": "https://minebounds.com/wiki/items/venom_reservoir",
@@ -1737,10 +3487,34 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "vile_tipped_dagger",
+   "name": "Vile Tipped Dagger",
+   "url": "https://minebounds.com/wiki/items/vile_tipped_dagger",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "void_sceptre",
+   "name": "Void Sceptre",
+   "url": "https://minebounds.com/wiki/items/void_sceptre",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
+   "slug": "volatility",
+   "name": "Volatility",
+   "url": "https://minebounds.com/wiki/items/volatility",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "volcanic_bile",
    "name": "Volcanic Bile",
    "url": "https://minebounds.com/wiki/items/volcanic_bile",
    "fallback": "minecraft:slime_ball"
+  },
+  {
+   "slug": "volcanic_blade",
+   "name": "Volcanic Blade",
+   "url": "https://minebounds.com/wiki/items/volcanic_blade",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "vulture_feather",
@@ -1749,10 +3523,28 @@
    "fallback": "minecraft:feather"
   },
   {
+   "slug": "vulture_thigh",
+   "name": "Vulture Thigh",
+   "url": "https://minebounds.com/wiki/items/vulture_thigh",
+   "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "wall_spike_plate",
+   "name": "Wall Spike Plate",
+   "url": "https://minebounds.com/wiki/items/wall_spike_plate",
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
    "slug": "warlords_charm",
    "name": "Warlord's Charm",
    "url": "https://minebounds.com/wiki/items/warlords_charm",
    "fallback": "minecraft:ender_pearl"
+  },
+  {
+   "slug": "waterlogged_bow",
+   "name": "Waterlogged Bow",
+   "url": "https://minebounds.com/wiki/items/waterlogged_bow",
+   "fallback": "minecraft:bow"
   },
   {
    "slug": "waves_rod",
@@ -1773,10 +3565,28 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "wicker_bow",
+   "name": "Wicker Bow",
+   "url": "https://minebounds.com/wiki/items/wicker_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "windrunner_staff",
+   "name": "Windrunner Staff",
+   "url": "https://minebounds.com/wiki/items/windrunner_staff",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
    "slug": "windseed",
    "name": "Windseed",
    "url": "https://minebounds.com/wiki/items/windseed",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "windseeker_bow",
+   "name": "Windseeker Bow",
+   "url": "https://minebounds.com/wiki/items/windseeker_bow",
+   "fallback": "minecraft:bow"
   },
   {
    "slug": "wing_tendon",
@@ -14481,5 +16291,4935 @@
    "fallback": "minecraft:zombie_head"
   }
  ],
- "bossesWithoutDrops": []
+ "bossesWithoutDrops": [],
+ "recipes": [
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bogged_hatchet",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 35,
+   "note": "",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 1
+    },
+    {
+     "item": "swamp_mulch",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "lynx_claws",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 45,
+   "note": "",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 2
+    },
+    {
+     "item": "lynx_pelt",
+     "count": 1
+    },
+    {
+     "item": "feral_claw",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "raider_sword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 2
+    },
+    {
+     "item": "raiders_metal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crumbled_blade",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 55,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_forging_steel",
+     "count": 1
+    },
+    {
+     "item": "burial_remains",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "talon_sickle",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 65,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_forging_steel",
+     "count": 3
+    },
+    {
+     "item": "desert_talon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bogwoven_blade",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 75,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_forging_steel",
+     "count": 1
+    },
+    {
+     "item": "bogged_hatchet",
+     "count": 1
+    },
+    {
+     "item": "living_bark",
+     "count": 2
+    },
+    {
+     "item": "entangled_roots",
+     "count": 4
+    },
+    {
+     "item": "swamp_mulch",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "curled_branch",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 75,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_forging_steel",
+     "count": 1
+    },
+    {
+     "item": "deadwood_branch",
+     "count": 1
+    },
+    {
+     "item": "entangled_roots",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "alchemists_sword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 80,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "witchs_compound",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "basalt_basher",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 85,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 1
+    },
+    {
+     "item": "condensed_basalt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "deathsworn_longsword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "chewed_bones",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "charred_sword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 95,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "bone_ash",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "subterran_sandsword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 100,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "sand_scales",
+     "count": 3
+    },
+    {
+     "item": "desert_talon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "emberstone_blade",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 105,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "igneous_shell",
+     "count": 1
+    },
+    {
+     "item": "condensed_basalt",
+     "count": 1
+    },
+    {
+     "item": "molten_chitin",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "brittlebone_longsword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 1
+    },
+    {
+     "item": "charred_bone",
+     "count": 2
+    },
+    {
+     "item": "crushed_bones",
+     "count": 1
+    },
+    {
+     "item": "chewed_bones",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bonetooth_blade",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 115,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "muddy_fang",
+     "count": 1
+    },
+    {
+     "item": "thrasher_husk",
+     "count": 2
+    },
+    {
+     "item": "wyrm_tooth",
+     "count": 1
+    },
+    {
+     "item": "chewed_bones",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "obsidian_sword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 115,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "obsidian_scraps",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "vile_tipped_dagger",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 115,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "verdant_ectoplasm",
+     "count": 1
+    },
+    {
+     "item": "gnarled_tendon",
+     "count": 2
+    },
+    {
+     "item": "broodmother_mandible",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "volcanic_blade",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 115,
+   "note": "",
+   "from": [
+    {
+     "item": "emberstone_blade",
+     "count": 1
+    },
+    {
+     "item": "molten_gland",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "sword_of_the_ancients",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 120,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 8
+    },
+    {
+     "item": "ancient_sword_fragment",
+     "count": 1
+    },
+    {
+     "item": "sunken_weapon_fragment",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "volatility",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 120,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 3
+    },
+    {
+     "item": "cursed_brooch",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "radiant_saber",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 125,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 4
+    },
+    {
+     "item": "radiant_ectoplasm",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "magma_claws",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 130,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 4
+    },
+    {
+     "item": "magmasaur_scales",
+     "count": 1
+    },
+    {
+     "item": "molten_gland",
+     "count": 1
+    },
+    {
+     "item": "bone_ash",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "enchanted_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 25,
+   "note": "",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 1
+    },
+    {
+     "item": "enchanted_stone",
+     "count": 1
+    },
+    {
+     "item": "simple_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "compound_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 30,
+   "note": "",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 1
+    },
+    {
+     "item": "trampled_branch",
+     "count": 2
+    },
+    {
+     "item": "simple_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "myre_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 35,
+   "note": "",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 1
+    },
+    {
+     "item": "driftwood",
+     "count": 2
+    },
+    {
+     "item": "simple_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "fossilized_crossbow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 45,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "burial_remains",
+     "count": 1
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "heavy_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 45,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "raiders_metal",
+     "count": 1
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "iron_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "waterlogged_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 55,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "waves_rod",
+     "count": 2
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "boneclaw_crossbow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 65,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "desert_talon",
+     "count": 1
+    },
+    {
+     "item": "feral_claw",
+     "count": 4
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "swift_shot_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 65,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "vulture_feather",
+     "count": 1
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "windseeker_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "breeze_rod",
+     "count": 2
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "deadwood_crossbow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 75,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "deadwood_branch",
+     "count": 1
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bogwood_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 80,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "myre_bow",
+     "count": 1
+    },
+    {
+     "item": "entangled_roots",
+     "count": 2
+    },
+    {
+     "item": "swamp_mulch",
+     "count": 10
+    },
+    {
+     "item": "simple_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "firestarter_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 80,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "blaze_rod",
+     "count": 2
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "elementalists_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 85,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 3
+    },
+    {
+     "item": "waterlogged_bow",
+     "count": 1
+    },
+    {
+     "item": "windseeker_bow",
+     "count": 1
+    },
+    {
+     "item": "firestarter_bow",
+     "count": 1
+    },
+    {
+     "item": "white_pearl",
+     "count": 1
+    },
+    {
+     "item": "vulture_feather",
+     "count": 1
+    },
+    {
+     "item": "everlasting_flame",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "wicker_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "swift_shot_bow",
+     "count": 1
+    },
+    {
+     "item": "living_bark",
+     "count": 4
+    },
+    {
+     "item": "entangled_roots",
+     "count": 10
+    },
+    {
+     "item": "artisan_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "charred_ballista",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 95,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "illager_ballista",
+     "count": 1
+    },
+    {
+     "item": "bone_ash",
+     "count": 20
+    },
+    {
+     "item": "charred_bone",
+     "count": 2
+    },
+    {
+     "item": "artisan_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "emberwind_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 95,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 1
+    },
+    {
+     "item": "searing_gel",
+     "count": 2
+    },
+    {
+     "item": "bone_ash",
+     "count": 5
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "ghostfire_cannon",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 105,
+   "note": "",
+   "from": [
+    {
+     "item": "deck_hands_cannon",
+     "count": 1
+    },
+    {
+     "item": "glowing_ectoplasm",
+     "count": 1
+    },
+    {
+     "item": "ghostly_gunpowder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "phantom_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 3
+    },
+    {
+     "item": "chewed_bones",
+     "count": 4
+    },
+    {
+     "item": "page_of_evocation",
+     "count": 2
+    },
+    {
+     "item": "cursed_brooch",
+     "count": 1
+    },
+    {
+     "item": "artisan_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "swampwalker_bow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 3
+    },
+    {
+     "item": "verdant_ectoplasm",
+     "count": 1
+    },
+    {
+     "item": "gnarled_tendon",
+     "count": 2
+    },
+    {
+     "item": "muddy_fang",
+     "count": 1
+    },
+    {
+     "item": "artisan_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "obsidian_crossbow",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 115,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 2
+    },
+    {
+     "item": "obsidian_scraps",
+     "count": 2
+    },
+    {
+     "item": "advanced_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bow_of_the_ancients",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 120,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 7
+    },
+    {
+     "item": "sunken_weapon_fragment",
+     "count": 1
+    },
+    {
+     "item": "ancient_bow_fragment",
+     "count": 1
+    },
+    {
+     "item": "artisan_bow_string",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "nightmare_ballista",
+   "count": 1,
+   "kind": "Ranged Weapon",
+   "level": 130,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_fletching_steel",
+     "count": 10
+    },
+    {
+     "item": "illager_ballista",
+     "count": 1
+    },
+    {
+     "item": "nightmare_wisp",
+     "count": 4
+    },
+    {
+     "item": "broodmother_mandible",
+     "count": 2
+    },
+    {
+     "item": "radiant_ectoplasm",
+     "count": 1
+    },
+    {
+     "item": "artisan_bow_string",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "myre_twig",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 35,
+   "note": "",
+   "from": [
+    {
+     "item": "driftwood",
+     "count": 1
+    },
+    {
+     "item": "swamp_mulch",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "splashdown_staff",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_mending_steel",
+     "count": 2
+    },
+    {
+     "item": "myre_twig",
+     "count": 1
+    },
+    {
+     "item": "waves_rod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "cursed_flask",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 60,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_mending_steel",
+     "count": 1
+    },
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "witchs_compound",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "windrunner_staff",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_mending_steel",
+     "count": 3
+    },
+    {
+     "item": "sorcerers_wand",
+     "count": 1
+    },
+    {
+     "item": "breeze_rod",
+     "count": 1
+    },
+    {
+     "item": "vulture_feather",
+     "count": 1
+    },
+    {
+     "item": "burial_remains",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "explosive_flask",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 85,
+   "note": "",
+   "from": [
+    {
+     "item": "cursed_flask",
+     "count": 1
+    },
+    {
+     "item": "advanced_mending_steel",
+     "count": 1
+    },
+    {
+     "item": "everlasting_flame",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "fangs_of_evocation",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_mending_steel",
+     "count": 1
+    },
+    {
+     "item": "page_of_evocation",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crystal_branch",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 95,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_mending_steel",
+     "count": 1
+    },
+    {
+     "item": "giant_tree_branch",
+     "count": 1
+    },
+    {
+     "item": "imbued_shard",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "spirit_shroom",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 95,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_mending_steel",
+     "count": 2
+    },
+    {
+     "item": "glowing_ectoplasm",
+     "count": 1
+    },
+    {
+     "item": "mystic_mushroom",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bloodmoon_antler",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "feral_antler",
+     "count": 1
+    },
+    {
+     "item": "advanced_mending_steel",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "flamewraith_staff",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_mending_steel",
+     "count": 1
+    },
+    {
+     "item": "charred_wand",
+     "count": 1
+    },
+    {
+     "item": "blaze_rod",
+     "count": 1
+    },
+    {
+     "item": "everlasting_flame",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "void_sceptre",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_mending_steel",
+     "count": 2
+    },
+    {
+     "item": "echo_sceptre",
+     "count": 1
+    },
+    {
+     "item": "nightmare_wisp",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "tidal_surge_staff",
+   "count": 1,
+   "kind": "Magic Weapon",
+   "level": 120,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_mending_steel",
+     "count": 4
+    },
+    {
+     "item": "tidal_pearl",
+     "count": 1
+    },
+    {
+     "item": "white_pearl",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemplate_amethyst",
+   "count": 1,
+   "kind": "Plating",
+   "level": 10,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "uncut_amethyst",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_copper_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 10,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "copper_scraps",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_leather_hide",
+   "count": 1,
+   "kind": "Plating",
+   "level": 10,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "simple_leather",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_golden_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 30,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "golden_scraps",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_leather_reinforced",
+   "count": 1,
+   "kind": "Plating",
+   "level": 30,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "saddle_leather",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemplate_sapphire",
+   "count": 1,
+   "kind": "Plating",
+   "level": 30,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "uncut_sapphire",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_chainmail_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "chainmail_scraps",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_leather_studded",
+   "count": 1,
+   "kind": "Plating",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "crocodile_scute",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemplate_topaz",
+   "count": 1,
+   "kind": "Plating",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "uncut_topaz",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemplate_diamond",
+   "count": 1,
+   "kind": "Plating",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "uncut_diamond",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_leather_dire",
+   "count": 1,
+   "kind": "Plating",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "dire_hide",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_iron_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "iron_scraps",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemplate_emerald",
+   "count": 1,
+   "kind": "Plating",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "uncut_emerald",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_netherite_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "netherite_scraps",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_leather_scaled",
+   "count": 1,
+   "kind": "Plating",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "sand_scales",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_obsidian_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "obsidian_scraps",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_leather_radiant",
+   "count": 1,
+   "kind": "Plating",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "radiant_hide",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemplate_ruby",
+   "count": 1,
+   "kind": "Plating",
+   "level": 110,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "uncut_ruby",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_black_fur_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 5,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "black_bear_fur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_raider_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 10,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "raider_fabric",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_grizzly_fur_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 15,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "grizzly_bear_fur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_imbued_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 15,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "enchanted_stone",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_slimestone_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 15,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "enchanted_stone",
+     "count": 1
+    },
+    {
+     "item": "sticky_gel",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_lynxhide_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 30,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "lynx_pelt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_gemcrust_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 40,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "encrusted_husk",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_sailors_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 40,
+   "note": "",
+   "from": [
+    {
+     "item": "basic_thread",
+     "count": 1
+    },
+    {
+     "item": "pirate_sash",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_warband_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 40,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "embroidered_fabric",
+     "count": 1
+    },
+    {
+     "item": "ravager_fur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_barksewn_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "living_bark",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_spellcaster_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 50,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "torn_garb",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_bejewelled_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 60,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "bejewelled_husk",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_brimstone_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "reinforcement_slimestone_weave",
+     "count": 1
+    },
+    {
+     "item": "searing_gel",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_huskwalker_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 70,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "thrasher_husk",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_elementalists_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 80,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "reinforcement_spellcaster_weave",
+     "count": 1
+    },
+    {
+     "item": "waves_rod",
+     "count": 1
+    },
+    {
+     "item": "breeze_rod",
+     "count": 1
+    },
+    {
+     "item": "blaze_rod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_spectral_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 80,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "spectral_cloth",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_charred_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 85,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "charred_bone",
+     "count": 1
+    },
+    {
+     "item": "searing_gel",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_necrotooth_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 85,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "spectral_cloth",
+     "count": 1
+    },
+    {
+     "item": "chewed_bones",
+     "count": 1
+    },
+    {
+     "item": "burial_remains",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_invocation_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 90,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "casters_silk",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_ancient_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 100,
+   "note": "",
+   "from": [
+    {
+     "item": "grandmaster_thread",
+     "count": 1
+    },
+    {
+     "item": "ancient_ceremonial_fabric",
+     "count": 1
+    },
+    {
+     "item": "lotus_petal",
+     "count": 100
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_animated_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 100,
+   "note": "",
+   "from": [
+    {
+     "item": "animated_ether",
+     "count": 300
+    },
+    {
+     "item": "artisan_thread",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_captains_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 100,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "captains_lace",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_cursed_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 100,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "casters_silk",
+     "count": 1
+    },
+    {
+     "item": "imbued_shard",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_nightmaric_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 100,
+   "note": "",
+   "from": [
+    {
+     "item": "artisan_thread",
+     "count": 1
+    },
+    {
+     "item": "chewed_bones",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_magmatic_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 120,
+   "note": "",
+   "from": [
+    {
+     "item": "grandmaster_thread",
+     "count": 1
+    },
+    {
+     "item": "magmasaur_scales",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "reinforcement_titanskin_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 120,
+   "note": "",
+   "from": [
+    {
+     "item": "grandmaster_thread",
+     "count": 1
+    },
+    {
+     "item": "devourer_husk",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "cleansing_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "bezoar",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_archery_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_ranged_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "concentrated_ranged_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_guardian_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "shell_plate",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_melee_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "concentrated_ranged_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "concentrated_magic_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_magic_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "horn_splinter",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_magic_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "nightshade",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_magic_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "star_flower",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_magic_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "glow_gland",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_melee_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "thick_bone",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_melee_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "feral_heart",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_melee_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "serrated_fang",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_melee_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "feral_blood",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_ranged_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "shed_scale",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_ranged_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "tail_feather",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_ranged_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "hooked_beak",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_ranged_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "wing_tendon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_venom_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "rancid_saliva",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_sorcerer_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_magic_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "concentrated_magic_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "concentrated_warrior_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_melee_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "concentrated_melee_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_archery_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "crude_ranged_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "crude_ranged_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_guardian_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "molten_chitin",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "crude_melee_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "crude_ranged_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "crude_magic_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_magic_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "slime_membrane",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_magic_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "moon_flower",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_magic_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "prism_shard",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_magic_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "lotus_petal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_melee_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "undead_marrow",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_melee_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "quickroot",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_melee_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "feral_claw",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_melee_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "bloodroot",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_ranged_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "hollow_bone",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_ranged_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "windseed",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_ranged_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "swamp_mulch",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_ranged_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "owl_feather",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_venom_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "crude_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "bile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_sorcerer_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "crude_magic_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "crude_magic_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "crude_warrior_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "crude_melee_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "crude_melee_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "emergency_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "stim_fruit",
+     "count": 4
+    },
+    {
+     "item": "cinder_brew",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "gluttonous_draught",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "acid_gland",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "mystic_jelly",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "overloaded_archery_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_archery_potion",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "overloaded_magic_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_magic_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "overloaded_melee_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_melee_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "overloaded_ranged_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_ranged_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "overloaded_sorcerer_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_sorcerer_potion",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "overloaded_warrior_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "concentrated_warrior_potion",
+     "count": 1
+    },
+    {
+     "item": "volcanic_bile",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "ravenous_draught",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "acid_gland",
+     "count": 1
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "cinder_jelly",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_archery_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "refined_ranged_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "refined_ranged_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_guardian_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "molten_chitin",
+     "count": 1
+    },
+    {
+     "item": "shell_plate",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "refined_melee_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "refined_ranged_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "refined_magic_defense_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_magic_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "slime_membrane",
+     "count": 1
+    },
+    {
+     "item": "horn_splinter",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_magic_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "moon_flower",
+     "count": 1
+    },
+    {
+     "item": "nightshade",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_magic_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "prism_shard",
+     "count": 1
+    },
+    {
+     "item": "star_flower",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_magic_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "lotus_petal",
+     "count": 1
+    },
+    {
+     "item": "glow_gland",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_melee_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "undead_marrow",
+     "count": 1
+    },
+    {
+     "item": "thick_bone",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_melee_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "quickroot",
+     "count": 1
+    },
+    {
+     "item": "feral_heart",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_melee_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "feral_claw",
+     "count": 1
+    },
+    {
+     "item": "serrated_fang",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_melee_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "bloodroot",
+     "count": 1
+    },
+    {
+     "item": "feral_blood",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_ranged_defense_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "hollow_bone",
+     "count": 1
+    },
+    {
+     "item": "shed_scale",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_ranged_frenzy_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "windseed",
+     "count": 1
+    },
+    {
+     "item": "tail_feather",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_ranged_pierce_rating_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "swamp_mulch",
+     "count": 1
+    },
+    {
+     "item": "hooked_beak",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_ranged_strength_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "owl_feather",
+     "count": 1
+    },
+    {
+     "item": "wing_tendon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_venom_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "count": 1
+    },
+    {
+     "item": "bile",
+     "count": 1
+    },
+    {
+     "item": "rancid_saliva",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_sorcerer_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "refined_magic_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "refined_magic_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "refined_warrior_potion",
+   "count": 1,
+   "kind": "Potion",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "refined_melee_strength_potion",
+     "count": 1
+    },
+    {
+     "item": "refined_melee_pierce_rating_potion",
+     "count": 1
+    },
+    {
+     "item": "potion_tonic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "mysterious_pie",
+   "count": 1,
+   "kind": "Food with an Effect",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "mysterious_berries",
+     "count": 4
+    },
+    {
+     "item": "pillager_rations",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "cinder_brew",
+   "count": 1,
+   "kind": "Healing Drink",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "cinder_jelly",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "honey_brew",
+   "count": 1,
+   "kind": "Healing Drink",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "raw_nectar",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "mystic_brew",
+   "count": 1,
+   "kind": "Healing Drink",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "mystic_jelly",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "swamp_brew",
+   "count": 1,
+   "kind": "Healing Drink",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "swamp_jelly",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "advanced_fletching_steel",
+   "count": 1,
+   "kind": "Material",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_crafters_steel",
+     "count": 1
+    },
+    {
+     "item": "sinew",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "advanced_forging_steel",
+   "count": 1,
+   "kind": "Material",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_crafters_steel",
+     "count": 1
+    },
+    {
+     "item": "carbonite",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "advanced_mending_steel",
+   "count": 1,
+   "kind": "Material",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_crafters_steel",
+     "count": 1
+    },
+    {
+     "item": "arcanite",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "simple_fletching_steel",
+   "count": 1,
+   "kind": "Material",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_crafters_steel",
+     "count": 1
+    },
+    {
+     "item": "sinew",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "simple_forging_steel",
+   "count": 1,
+   "kind": "Material",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_crafters_steel",
+     "count": 1
+    },
+    {
+     "item": "carbonite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "simple_mending_steel",
+   "count": 1,
+   "kind": "Material",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "simple_crafters_steel",
+     "count": 1
+    },
+    {
+     "item": "arcanite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bottled_bee",
+   "count": 1,
+   "kind": "Single Use",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "baby_bee",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "bound_offering",
+   "count": 1,
+   "kind": "Single Use",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_albino_rat_meat",
+     "count": 5
+    },
+    {
+     "item": "coarse_hair",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_slayers_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "45 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "flint",
+     "count": 3
+    },
+    {
+     "item": "magnesite",
+     "count": 1
+    },
+    {
+     "item": "charcoal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_delvers_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "1 hour",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "flint",
+     "count": 3
+    },
+    {
+     "item": "magnesite",
+     "count": 1
+    },
+    {
+     "item": "saltpeter",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_shard_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "30 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "saltpeter",
+     "count": 2
+    },
+    {
+     "item": "charcoal",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_treasure_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "1 hour",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "flint",
+     "count": 3
+    },
+    {
+     "item": "magnesite",
+     "count": 1
+    },
+    {
+     "item": "phosphor",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_enchanted_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "30 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "charcoal",
+     "count": 3
+    },
+    {
+     "item": "phosphor",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_experience_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "1 hour and 30 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "brimstone",
+     "count": 3
+    },
+    {
+     "item": "cinnabar",
+     "count": 1
+    },
+    {
+     "item": "flint",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_lucky_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "45 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "charcoal",
+     "count": 3
+    },
+    {
+     "item": "pyrite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_reflection_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "1 hour and 15 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "brimstone",
+     "count": 3
+    },
+    {
+     "item": "cinnabar",
+     "count": 2
+    },
+    {
+     "item": "magnesite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_transmutation_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "1 hour and 30 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "brimstone",
+     "count": 4
+    },
+    {
+     "item": "cinnabar",
+     "count": 1
+    },
+    {
+     "item": "phosphor",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_anti_crumble_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "20 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "saltpeter",
+     "count": 3
+    },
+    {
+     "item": "pyrite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "chicken",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_chicken",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "cod",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_cod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "salmon",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_salmon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "pheasant_meat",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_pheasant_meat",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "sewer_rat_meat",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_sewer_rat_meat",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "duck_meat",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_duck_meat",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "tropical_fish",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_tropical_fish",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "black_bear_flank",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_black_bear_flank",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "elk_tenderloin",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_elk_tenderloin",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "pufferfish",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_pufferfish",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "grizzly_bear_flank",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_grizzly_bear_flank",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "hoglin_chop",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_hoglin_chop",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "lynx_loin",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_lynx_loin",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "mossbill_cutlet",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_mossbill_cutlet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "ravager_rib",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_ravager_rib",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "vulture_thigh",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_vulture_thigh",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "crocodile_steak",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_crocodile_steak",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "albino_rat_meat",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_albino_rat_meat",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "thornbeak_cutlet",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_thornbeak_cutlet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "leech_ray_fillet",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_leech_ray_fillet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "dire_bear_flank",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_dire_bear_flank",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "firecrest_cutlet",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_firecrest_cutlet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "thrasher_flank",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_thrasher_flank",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "gloomtail_cutlet",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_gloomtail_cutlet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "sand_brisket",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_sand_brisket",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "dragon_shrimp",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_dragon_shrimp",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "vampire_rat_meat",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_vampire_rat_meat",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "elk_striploin",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_elk_striploin",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_copper_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 20,
+   "note": "1,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_copper_plating",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_leather_hide",
+   "count": 1,
+   "kind": "Plating",
+   "level": 20,
+   "note": "1,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_leather_hide",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_gemplate_amethyst",
+   "count": 1,
+   "kind": "Plating",
+   "level": 20,
+   "note": "1,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_gemplate_amethyst",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_golden_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 40,
+   "note": "2,200 Gems",
+   "from": [
+    {
+     "item": "reinforcement_golden_plating",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_leather_reinforced",
+   "count": 1,
+   "kind": "Plating",
+   "level": 40,
+   "note": "2,200 Gems",
+   "from": [
+    {
+     "item": "reinforcement_leather_reinforced",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_gemplate_topaz",
+   "count": 1,
+   "kind": "Plating",
+   "level": 60,
+   "note": "4,400 Gems",
+   "from": [
+    {
+     "item": "reinforcement_gemplate_topaz",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_chainmail_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 60,
+   "note": "4,400 Gems",
+   "from": [
+    {
+     "item": "reinforcement_chainmail_plating",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_leather_studded",
+   "count": 1,
+   "kind": "Plating",
+   "level": 60,
+   "note": "4,400 Gems",
+   "from": [
+    {
+     "item": "reinforcement_leather_studded",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_gemplate_sapphire",
+   "count": 1,
+   "kind": "Plating",
+   "level": 40,
+   "note": "2,200 Gems",
+   "from": [
+    {
+     "item": "reinforcement_gemplate_sapphire",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_iron_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 80,
+   "note": "12,800 Gems",
+   "from": [
+    {
+     "item": "reinforcement_iron_plating",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_leather_dire",
+   "count": 1,
+   "kind": "Plating",
+   "level": 80,
+   "note": "12,800 Gems",
+   "from": [
+    {
+     "item": "reinforcement_leather_dire",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_gemplate_diamond",
+   "count": 1,
+   "kind": "Plating",
+   "level": 80,
+   "note": "12,800 Gems",
+   "from": [
+    {
+     "item": "reinforcement_gemplate_diamond",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_netherite_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 100,
+   "note": "40,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_netherite_plating",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_leather_scaled",
+   "count": 1,
+   "kind": "Plating",
+   "level": 100,
+   "note": "40,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_leather_scaled",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_gemplate_emerald",
+   "count": 1,
+   "kind": "Plating",
+   "level": 100,
+   "note": "40,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_gemplate_emerald",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_obsidian_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 120,
+   "note": "130,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_obsidian_plating",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_leather_radiant",
+   "count": 1,
+   "kind": "Plating",
+   "level": 120,
+   "note": "130,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_leather_radiant",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_gemplate_ruby",
+   "count": 1,
+   "kind": "Plating",
+   "level": 120,
+   "note": "130,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_gemplate_ruby",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ol'dur, Wardenfall",
+   "makes": "pet_feeder",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "500,000 Gems",
+   "from": [
+    {
+     "item": "stabilized_core_1",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Ol'dur, Wardenfall",
+   "makes": "strongbox",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "500,000 Gems",
+   "from": [
+    {
+     "item": "stabilized_core_1",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Ol'dur, Wardenfall",
+   "makes": "regrowth_stone",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "750,000 Gems",
+   "from": [
+    {
+     "item": "stabilized_core_2",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Ol'dur, Wardenfall",
+   "makes": "ghost_mirror",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "1,000,000 Gems",
+   "from": [
+    {
+     "item": "stabilized_core_3",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Ol'dur, Wardenfall",
+   "makes": "magpie_charm",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "1,000,000 Gems",
+   "from": [
+    {
+     "item": "stabilized_core_3",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "bug_net",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "250 Gems",
+   "from": [
+    {
+     "item": "coarse_hair",
+     "count": 2
+    },
+    {
+     "item": "trampled_branch",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "snap_trap",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "250 Gems",
+   "from": [
+    {
+     "item": "primitive_metal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "pit_fall",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "500 Gems",
+   "from": [
+    {
+     "item": "trampled_branch",
+     "count": 2
+    },
+    {
+     "item": "coarse_hair",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "hanging_net",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "1,000 Gems",
+   "from": [
+    {
+     "item": "coarse_hair",
+     "count": 2
+    },
+    {
+     "item": "coiled_fur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "spike_plate",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "2,500 Gems",
+   "from": [
+    {
+     "item": "hunters_steel",
+     "count": 1
+    },
+    {
+     "item": "jagged_bone",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "sea_lantern_trap",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "5,000 Gems",
+   "from": [
+    {
+     "item": "fish_oil",
+     "count": 1
+    },
+    {
+     "item": "hunters_steel",
+     "count": 1
+    },
+    {
+     "item": "coiled_fur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "wall_spike_plate",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "10,000 Gems",
+   "from": [
+    {
+     "item": "hunters_steel",
+     "count": 1
+    },
+    {
+     "item": "jagged_bone",
+     "count": 1
+    }
+   ]
+  }
+ ]
 }

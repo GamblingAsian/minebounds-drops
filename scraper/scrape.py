@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Collects MineBounds drops from the official wiki into the JSON file that the mod bundles.
+"""Collects MineBounds drops and recipes from the official wiki into the JSON file that the mod bundles.
 
     python3 scraper/scrape.py            read the wiki, reusing pages saved less than a day ago
     python3 scraper/scrape.py --fresh    download every page again
 
 Needs Python 3.10 or newer and nothing else. It follows the links on the wiki's pages, waits between requests, obeys
-robots.txt, and stops without writing anything if a page can't be read. It never fills in a drop that the wiki doesn't
-state. The report is printed and saved as scraper/report.txt.
+robots.txt, and stops without writing anything if a page can't be read. It never fills in a drop or a recipe that the
+wiki doesn't state. The report is printed and saved as scraper/report.txt.
 """
 import argparse
 import datetime
@@ -15,6 +15,7 @@ import json
 import pathlib
 import re
 import sys
+import textwrap
 import time
 import urllib.error
 import urllib.parse
@@ -323,19 +324,170 @@ def drop_table(site):
     return set(found)
 
 
+def unpack(data, index):
+    """One entry of a page's data with its pointers followed."""
+    value = data[index]
+    if isinstance(value, dict):
+        return {key: unpack(data, i) for key, i in value.items()}
+    return [unpack(data, i) for i in value] if isinstance(value, list) else value
+
+
+def item_entry(site, link):
+    """What the wiki's data says about one item, under the wiki's own keys."""
+    data = site.page(link).data()
+    index = next((i for i, x in enumerate(data) if isinstance(x, dict) and {"name", "type", "rarity"} <= x.keys()), None)
+    if index is None:
+        raise SystemExit(f"{SITE + link}: no item data. The wiki's layout may have changed. Nothing was written.")
+    return unpack(data, index)
+
+
+ITEM = "/wiki/items/"
+AMOUNT = re.compile(r"(\d+) \[[^\]]*\]\((/wiki/items/[^)#]+)\)")
+
+
+def sources_of(site, entry):
+    """How the wiki says to get a material that no mob drops and no recipe makes, in lines short enough for the game."""
+    ways = [f"Sold by {site.page('/wiki/npcs/' + s['npc']).title()}: {s['amount']} for {s['price']:,} {s['currency']}"
+            for s in entry.get("shops") or []]
+    ways += ["Caught with a trap: " + site.page("/wiki/mobs/" + mob).title() for mob in entry.get("trapped") or []]
+    # The first sentence. A link without words stands for the item's name.
+    ways += [re.sub(r"\[([^\]]*)\]\(([^)]*)\)", lambda m: m[1] or item_entry(site, m[2])["name"], entry["get"].split(". ")[0].rstrip("."))
+             ] if entry.get("get") else []
+    ways += ["Can be in a " + item_entry(site, ITEM + found[0])["name"] for found in entry.get("treasure") or []]
+    return [line for way in ways for line in textwrap.wrap(way, 40)]
+
+
+def recipe(station, makes, count, materials, kind="", level=None, note=""):
+    return {"station": station, "makes": makes, "count": count, "kind": kind, "level": level, "note": note, "from": materials}
+
+
+def table_recipes(site, problems, mismatches):
+    """The table on the crafting page, checked against every result's own page."""
+    data = site.page("/wiki/crafting").data()
+    keys = next((x for x in data if isinstance(x, dict) and "wiki-table-recipes" in x), None)
+    table = unpack(data, keys["wiki-table-recipes"]) if keys else {}
+    if table.get("columns") != ["You Get", "Kind", "Level", "Materials"]:
+        raise SystemExit("The table of recipes has changed. Nothing was written.")
+    found = []
+    for result, kind, level, materials in table["rows"]:
+        link = re.fullmatch(r"\[[^\]]*\]\((/wiki/items/[^)#]+)\)", result)
+        parts = [AMOUNT.fullmatch(part) for part in materials.split(", ")]
+        if not link or not all(parts):
+            problems.append(f"Can't read the recipe of {result}: {materials}")
+            continue
+        needs = [(m[2], int(m[1])) for m in parts]
+        own = item_entry(site, link[1]).get("recipe")
+        if own is None:
+            mismatches.append(f"{result} is in the table of recipes, but its own page has no recipe")
+        elif sorted((ITEM + i, n) for i, n in own["from"]) != sorted(needs):
+            mismatches.append(f"{result}: the table and its own page name different materials")
+        found.append(recipe("Runed Crafting Table", link[1], own["makes"] if own else 1, needs, kind, level or None))
+    stated = re.search(r"There are (\d+) recipes", site.page("/wiki/crafting").content().text())
+    if not stated or int(stated[1]) != len(found):
+        mismatches.append(f"The crafting page says {stated[1] if stated else 'nothing about how many'} recipes, its table has {len(found)}")
+    return found
+
+
+def bomb_recipes(site, problems):
+    """Boomer's bombs, from each bomb's page. Also the bombs that he can't build."""
+    found, without = [], []
+    for link in links(site.page("/wiki/mine-bombs").content(), ITEM + "bomb_"):
+        entry = item_entry(site, link)
+        text = entry.get("get", "")
+        made = re.search(r"builds it in (.+?) from (.+?)\.(?: |$)", text)
+        if made:
+            needs = [(m[2], int(m[1])) for m in AMOUNT.finditer(made[2])]
+            if len(needs) != made[2].count("]("):
+                problems.append(f"{entry['name']}: can't read its materials")
+                continue
+            found.append(recipe("Boomer, Wardenfall", link, 1, needs, "Mine Bomb", None, made[1]))
+        else:
+            without.append(entry["name"] + (" (Boomer can't build it)" if "can't build" in text else " (no recipe on its page)"))
+    return found, without
+
+
+def cooking_recipes(site, problems, mismatches):
+    """Raw food to cooked food, from each raw food's page. Also the food that isn't cooked."""
+    foods = {}
+    table = next(t for t in site.page("/wiki/food").content().find("table") if [h.text() for h in t.find("th")][:2] == ["Food", "Heals"])
+    for row in table.find("tr"):
+        if row.find("td"):
+            link = links(row.find("td")[0], ITEM)[0]
+            foods[item_entry(site, link)["name"]] = link
+    raw = {}
+    for link in links(site.page("/wiki/hunting").content(), ITEM + "raw_"):
+        cooked = re.search(r"Runed Campfire.* it becomes (.+?) \(heals ", item_entry(site, link).get("does", ""))
+        if cooked and cooked[1] in foods:
+            raw[foods[cooked[1]]] = link
+        else:
+            problems.append(f"{item_entry(site, link)['name']}: can't read what it becomes")
+    for name, link in foods.items():
+        stated = re.match(r"Cook \[[^\]]*\]\((/wiki/items/[^)#]+)\)", item_entry(site, link).get("get", ""))
+        if stated and stated[1] != raw.get(link):
+            mismatches.append(f"{name}: its page and the raw food's page disagree")
+    return ([recipe("Runed Campfire or Pocket Flame", link, 1, [(uncooked, 1)], "Food") for link, uncooked in raw.items()],
+            [name for name, link in foods.items() if link not in raw])
+
+
+def seller_recipes(site, problems):
+    """What NPCs make from materials and gems: the rows of their shops with something under Needs."""
+    found = []
+    # Needs is plain text. These pages link to the same materials.
+    guides = [link for page in ("/wiki/hunting", "/wiki/utility-locker") for link in links(site.page(page).content(), ITEM)]
+    names = {item_entry(site, link)["name"]: link for link in guides}
+    for npc in links(site.page("/wiki/npcs").content(), "/wiki/npcs/"):
+        for table in site.page(npc).content().find("table"):
+            if [h.text() for h in table.find("th")] != ["Item", "Price", "Amount", "Needs"]:
+                continue
+            for row in table.find("tr"):
+                cells = row.find("td")
+                if not cells or cells[3].text() == "–":
+                    continue
+                needs = [re.fullmatch(r"(\d+) (.+)", part) for part in cells[3].text().split(", ")]
+                made = links(cells[0], ITEM)
+                if not made or not all(m and m[2] in names for m in needs):
+                    problems.append(f"{site.page(npc).title()}: can't read what {cells[0].text()} needs")
+                    continue
+                found.append(recipe(f"{site.page(npc).title()}, Wardenfall", made[0], int(cells[2].text()),
+                                    [(names[m[2]], int(m[1])) for m in needs], "", None, cells[1].text()))
+    return found
+
+
+def masterwork_recipes(site, crafted, problems):
+    """Platings that Bjorn improves for gems. A plating's page links to the others of its kind."""
+    platings = [r["makes"] for r in crafted if r["kind"] == "Plating"]
+    names = {item_entry(site, link)["name"]: link for link in platings}
+    found = []
+    for link in links(site.page(platings[0]).content(), ITEM) if platings else []:
+        entry = item_entry(site, link)
+        if not entry["name"].startswith("Masterwork "):
+            continue
+        made = re.match(r"The Blacksmith makes it from one (.+?) for ([\d,]+) gems\b.*You need Combat Level (\d+)", entry.get("get", ""))
+        if made and made[1] in names:
+            found.append(recipe("Bjorn, Wardenfall", link, 1, [(names[made[1]], 1)], "Plating", int(made[3]), made[2] + " Gems"))
+        else:
+            problems.append(f"{entry['name']}: can't read how it is made")
+    return found
+
+
 # Vanilla items drawn when MineBounds' resource pack has no picture. First match wins.
-ITEM_ICONS = [("bow string|sinew|thread", "string"), ("arrow", "arrow"), (r"\bbow", "bow"), ("mould", "brick"),
+ITEM_ICONS = [("bomb", "tnt"), ("fuse cord", "string"), ("plating", "iron_ingot"), ("bow string|sinew|thread", "string"), ("arrow", "arrow"), (r"\bbow", "bow"), ("mould", "brick"),
               ("ore bag|bag|purse|goods|trinkets", "bundle"), ("coin|treasure", "gold_nugget"), ("key", "tripwire_hook"),
               ("sword|blade|cutlass|dagger", "iron_sword"), ("club|mace|hammer", "mace"), ("axe", "iron_axe"),
               ("staff|wand|sceptre|twig|spellslinger", "blaze_rod"), ("trident|spear", "trident"),
               ("helmet|hood", "leather_helmet"), ("scraps", "iron_nugget"), ("weave|fabric|lace|cloth", "leather"),
               ("ash|dust|salt|powder|flakes", "gunpowder"), ("core", "heart_of_the_sea"),
               ("gem|shard|crystal|prism", "amethyst_shard"), ("metal|steel|ingot", "iron_ingot"),
-              ("bottle", "glass_bottle"), ("potion|draught|elixir", "potion"),
+              ("bottle", "glass_bottle"), (r"potion|draught|elixir|flask|\bbrew\b", "potion"),
               ("map|ticket|contract|page|scroll", "paper"), ("bone|fang|tooth|mandible", "bone"),
               ("hide|skin|pelt|husk|scale", "rabbit_hide"), ("gland|saliva|bile|venom", "slime_ball"),
               ("eye", "ender_eye"), ("heart", "nether_wart"), ("feather", "feather"), ("orb|sigil|charm", "ender_pearl"),
-              ("cod", "cod"), ("salmon", "salmon"), ("chicken", "chicken"), ("sweet berries", "sweet_berries"), ("horn", "goat_horn"), ("coal", "charcoal")]
+              ("cod", "cod"), ("salmon", "salmon"), ("chicken", "chicken"), ("sweet berries", "sweet_berries"), ("horn", "goat_horn"), ("coal", "charcoal"),
+              ("crossbow|ballista|cannon", "crossbow"), ("saber|sickle|claws|volatility", "iron_sword"), ("hatchet", "iron_axe"),
+              ("leather", "leather"), ("pufferfish", "pufferfish"), ("tropical fish", "tropical_fish"), ("branch|antler", "stick"),
+              ("meat|flank|steak|chop|loin|rib|cutlet|fillet|brisket|thigh|shrimp", "cooked_beef"), ("pie", "pumpkin_pie"),
+              ("shroom", "brown_mushroom"), ("trap|net|plate|pit fall", "iron_trapdoor"), ("strongbox|feeder", "chest"),
+              ("mirror", "glass_pane"), ("stone", "stone")]
 MOB_ICONS = [("zombie", "zombie_head"), ("skelet", "skeleton_skull"), ("spider|brood", "spider_eye"),
              ("creeper", "creeper_head"), ("piglin", "piglin_head"), ("bear", "bone"), ("slime|sludge", "slime_ball"),
              ("magma", "magma_cream"), ("pirate|aqua|drowned", "nautilus_shell"), ("beetle|scorpion", "spider_eye"),
@@ -420,32 +572,57 @@ def main():
         mobs[link] = {"slug": slug(link), "name": name, "level": None, "region": where, "kind": "boss",
                       "url": SITE + link, "places": boss_places(site, link), "drops": drops}
 
+    recipes = table_recipes(site, problems, mismatches)
+    bombs, no_bomb = bomb_recipes(site, problems)
+    cooked, not_cooked = cooking_recipes(site, problems, mismatches)
+    recipes += bombs + cooked + masterwork_recipes(site, recipes, problems) + seller_recipes(site, problems)
+    used = list(dict.fromkeys(i for r in recipes for i in [r["makes"], *(m for m, _ in r["from"])]))
+    entries = {link: item_entry(site, link) for link in dict.fromkeys([*used, *items])}
+    results = {r["makes"] for r in recipes}
+    # Pages name what an item is used for, so a recipe that is missing above shows up here.
+    for link, entry in entries.items():
+        if entry.get("recipe") and link not in results:
+            mismatches.append(f"{entry['name']} has a recipe on its page, but the crafting page's table doesn't have it")
+        table_uses = {r["makes"] for r in recipes if r["station"] == "Runed Crafting Table" and link in dict(r["from"])}
+        if {ITEM + x for x in entry.get("makes") or []} != table_uses:
+            mismatches.append(f"{entry['name']}: its page's list of what it makes differs from the table of recipes")
+
     order = list(RARITIES.values()) + ["not_listed"]
     dropped = {item for mob in mobs.values() for item in mob["drops"]}
-    unused = sorted(items[i] for i in items if i not in dropped)
+    items.update({link: entries[link]["name"] for link in used})
+    shown = dropped | set(used)
+    unused = sorted(items[i] for i in items if i not in shown)
     result = {
         "source": SITE + "/wiki",
         "read": datetime.date.today().isoformat(),
         "items": sorted(({"slug": slug(i), "name": items[i], "url": SITE + i,
-                          "fallback": fallback(items[i], ITEM_ICONS, "paper")} for i in dropped), key=lambda x: x["slug"]),
+                          "fallback": fallback(items[i], ITEM_ICONS, "paper"),
+                          **({} if i in dropped or i in results else {"sources": sources_of(site, entries[i])})} for i in shown), key=lambda x: x["slug"]),
         "mobs": [dict(mob, fallback=fallback(mob["name"], MOB_ICONS, "name_tag"),
                       drops=[{"item": slug(i), "rarity": r, "odds": o}
                              for i, (r, o) in sorted(mob["drops"].items(), key=lambda d: (order.index(d[1][0]), slug(d[0])))])
                  for mob in sorted(mobs.values(), key=lambda m: m["slug"])],
         "bossesWithoutDrops": missing,
+        "recipes": [dict(r, makes=slug(r["makes"]), **{"from": [{"item": slug(i), "count": n} for i, n in r["from"]]})
+                    for r in recipes],
     }
     for kind in ("items", "mobs"):
         slugs = [x["slug"] for x in result[kind]]
         if len(slugs) != len(set(slugs)):
             raise SystemExit(f"Two {kind} have the same slug. Nothing was written.")
 
+    if len(results) != len(recipes):
+        raise SystemExit("Two recipes make the same item. Nothing was written.")
+
+    loose = sorted(((items[i], sources_of(site, entries[i])) for i in set(used) - dropped - results))
+    stations = list(dict.fromkeys(r["station"] for r in recipes))
     normal = [m for m in mobs.values() if m["kind"] == "mob"]
     pairs = sum(len(m["drops"]) for m in mobs.values())
     lines = [
         f"MineBounds wiki, read {result['read']}",
         f"Mobs: {len(normal)} (expected {EXPECTED_MOBS})" + ("" if len(normal) == EXPECTED_MOBS else "  <-- DIFFERENT"),
         f"Bosses: {len(boss_info)} ({', '.join(name for name, _ in boss_info.values())})",
-        f"Unique items: {len(dropped)}",
+        f"Unique items: {len(shown)} ({len(dropped)} dropped, {len(shown - dropped)} only in recipes)",
         f"Mob and item pairs: {pairs} ({sum(len(m['drops']) for m in normal)} from mobs, "
         f"{pairs - sum(len(m['drops']) for m in normal)} from bosses)",
         f"Rows in the drops page's table: {len(table)}; in the table but dropped by no mob or boss page: "
@@ -457,7 +634,12 @@ def main():
         f"Drops without a stated rarity or odds: {sum(r == 'not_listed' or not o for m in mobs.values() for r, o in m['drops'].values())}",
         f"Mobs and bosses without coordinates on the wiki: "
         + (", ".join(sorted(m["name"] for m in mobs.values() if not m["places"])) or "none"),
-        f"Items left out because nothing drops them: {', '.join(unused) or 'none'}",
+        f"Recipes: {len(recipes)} (" + ", ".join(f"{sum(r['station'] == s for r in recipes)} {s}" for s in stations) + ")",
+        f"Bombs without a recipe: {', '.join(no_bomb) or 'none'}",
+        f"Food that isn't cooked from raw food: {', '.join(not_cooked) or 'none'}",
+        f"Materials that no mob drops and no recipe makes: {len(loose)}",
+        *(f"  {name}: {' '.join(how) or 'THE WIKI DOES NOT SAY'}" for name, how in loose),
+        f"Items left out because nothing drops them and no recipe has them: {', '.join(unused) or 'none'}",
         f"Mismatches between mob or boss pages and item pages: {len(mismatches)}",
         *("  " + m for m in mismatches),
         f"Other problems: {len(problems)}",

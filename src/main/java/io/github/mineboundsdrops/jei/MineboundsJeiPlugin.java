@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
+import io.github.mineboundsdrops.core.Recipe;
 import java.util.List;
 import java.util.Optional;
 import mezz.jei.api.IModPlugin;
@@ -23,11 +24,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Adds the wiki's items and mobs to JEI, and a page of drops for each. */
+/** Adds the wiki's items and mobs to JEI, with their drops and recipes. */
 @JeiPlugin
 public final class MineboundsJeiPlugin implements IModPlugin {
 	static final IRecipeType<DropPage<DropItem>> ITEM_PAGES = pages("item_drops");
 	static final IRecipeType<DropPage<Mob>> MOB_PAGES = pages("mob_drops");
+
+	static final IRecipeType<Recipe> RECIPES = IRecipeType.create(MineboundsDropsClient.id("recipes"), Recipe.class);
 
 	static final DropData DATA = DropData.loadBundled(MineboundsDropsClient.LOGGER::warn);
 	private static final NameMatcher MATCHER = new NameMatcher(DATA.items());
@@ -57,16 +60,20 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		var gui = registration.getJeiHelpers().getGuiHelper();
-		registration.addRecipeCategories(DropCategory.ofItem(gui), DropCategory.ofMob(gui));
+		registration.addRecipeCategories(DropCategory.ofItem(gui), new RecipeCategory(gui), DropCategory.ofMob(gui));
 	}
 
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
 		registration.addRecipes(ITEM_PAGES, DATA.items().stream()
+				// An item that is only made has no drops to show. One that is neither has a page that says how to get it.
+				.filter(item -> !DATA.mobsThatDrop(item).isEmpty() || DATA.recipeFor(item) == null)
 				.map(item -> new DropPage<>(item, DATA.mobsThatDrop(item))).toList());
+		registration.addRecipes(RECIPES, List.copyOf(DATA.recipes()));
 		registration.addRecipes(MOB_PAGES, DATA.mobs().stream()
 				.map(mob -> new DropPage<>(mob, DATA.dropsOf(mob))).toList());
-		MineboundsDropsClient.LOGGER.info("Added {} items and {} mobs to JEI", DATA.items().size(), DATA.mobs().size());
+		MineboundsDropsClient.LOGGER.info("Added {} items, {} mobs and {} recipes to JEI", DATA.items().size(), DATA.mobs().size(),
+				DATA.recipes().size());
 	}
 
 	@Override
@@ -85,7 +92,7 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	}
 
 	/**
-	 * Opens the Mob Drops page of the real item under the mouse.
+	 * Opens the drops and the recipe of the real item under the mouse.
 	 *
 	 * @return false if nothing was opened, because no item is there or its name is not on the wiki
 	 */

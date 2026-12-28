@@ -31,7 +31,7 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 	static final IIngredientType<Mob> MOB_TYPE = type("mob", Mob.class);
 
 	static final WikiIngredient<DropItem> ITEM = new WikiIngredient<>(ITEM_TYPE, "item", DropItem::slug, DropItem::name,
-			item -> List.of("MineBounds item"), Icons::draw);
+			WikiIngredient::origin, Icons::draw);
 	static final WikiIngredient<Mob> MOB = new WikiIngredient<>(MOB_TYPE, "mob", Mob::slug, Mob::name,
 			WikiIngredient::whereabouts, Icons::draw);
 
@@ -69,6 +69,12 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 				return type;
 			}
 		};
+	}
+
+	private static List<String> origin(DropItem item) {
+		List<String> lines = new ArrayList<>(List.of("MineBounds item"));
+		lines.addAll(item.sources());
+		return lines;
 	}
 
 	/** Level and region, then every place with its coordinates. */

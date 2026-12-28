@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import io.github.mineboundsdrops.core.Recipe;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -58,6 +59,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			part("coordinates", this::coordinates);
 			part("clicking", this::clicking);
 			part("long lists", this::longLists);
+			part("recipes", this::recipes);
 			part("lookup key", () -> lookupKey(world));
 			part("update command", this::updateCommand);
 			part("pack icons", this::packIcons);
@@ -116,6 +118,11 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 
 			for (RecipeIngredientRole role : List.of(RecipeIngredientRole.OUTPUT, RecipeIngredientRole.INPUT)) {
 				for (DropItem item : MineboundsJeiPlugin.DATA.items()) {
+					// Right-click on a material shows what it makes instead.
+					if (role == RecipeIngredientRole.INPUT && MineboundsJeiPlugin.DATA.isMaterial(item)) {
+						continue;
+					}
+
 					if (!rows(jei, MineboundsJeiPlugin.ITEM_PAGES, WikiIngredient.ITEM_TYPE, item, role)
 							.equals(MineboundsJeiPlugin.DATA.mobsThatDrop(item))) {
 						problems.append(item.name()).append(", ");
@@ -252,6 +259,98 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 				});
 	}
 
+	/** Recipes in JEI's lookup against the data, then the same by mouse and keyboard. */
+	private void recipes() {
+		String wrong = context.computeOnClient(client -> {
+			var data = MineboundsJeiPlugin.DATA;
+			var jei = MineboundsJeiPlugin.runtime;
+			StringBuilder problems = new StringBuilder();
+
+			for (DropItem item : data.items()) {
+				List<Recipe> makes = lookup(jei, item, RecipeIngredientRole.OUTPUT);
+				List<Recipe> uses = lookup(jei, item, RecipeIngredientRole.INPUT);
+				Recipe own = data.recipeFor(item);
+
+				if (!makes.equals(own == null ? List.of() : List.of(own)) || uses.size() != data.recipes().stream()
+						.filter(recipe -> recipe.materials().stream().anyMatch(need -> need.item().equals(item))).count()) {
+					problems.append(item.name()).append(", ");
+				}
+			}
+
+			return problems.toString();
+		});
+		check("every item shows its recipe and what it makes" + wrong, wrong.isEmpty());
+
+		var font = context.computeOnClient(client -> client.font);
+		String wide = context.computeOnClient(client -> MineboundsJeiPlugin.DATA.recipes().stream()
+				.filter(recipe -> font.width(recipe.makes().name()) > RecipeCategory.WIDTH - 2
+						|| font.width(recipe.about()) > RecipeCategory.WIDTH - 2 || font.width(recipe.where()) > RecipeCategory.WIDTH - 2
+						|| recipe.materials().size() > 9)
+				.map(recipe -> recipe.makes().name()).toList().toString());
+		check("every recipe fits: " + wide, wide.equals("[]"));
+
+		openInventory();
+		search("alchemist's sword");
+		moveToListed(WikiIngredient.ITEM_TYPE, item("Alchemist's Sword"));
+		click();
+		expectRecipes("left-click opens the recipe", "Alchemist's Sword");
+		context.waitTicks(3);
+		context.takeScreenshot("recipe");
+		var layout = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
+		move(layout.getX() + 10, layout.getY() + 42);
+		context.waitTicks(5);
+		context.takeScreenshot("recipe-tooltip");
+		click();
+		expectRecipes("clicking a material opens its own recipe", "Advanced Forging Steel");
+		closeAll();
+
+		openInventory();
+		search("basic thread");
+		moveToListed(WikiIngredient.ITEM_TYPE, item("Basic Thread"));
+		context.waitTicks(5);
+		context.takeScreenshot("bought-material-tooltip");
+		click();
+		expectPage("a material that nothing drops says how to get it", item("Basic Thread"));
+		context.takeScreenshot("bought-material");
+		closeAll();
+
+		openInventory();
+		search("basic thread");
+		moveToListed(WikiIngredient.ITEM_TYPE, item("Basic Thread"));
+		context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+		context.waitTick();
+		context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+		context.waitTicks(5);
+		check("right-click shows what a material makes", on(jei -> gui(jei).isOpen()
+				&& gui(jei).getVisibleRecipeLayouts().stream().allMatch(shown -> shown.getRecipe() instanceof Recipe recipe
+						&& recipe.materials().stream().anyMatch(need -> need.item().name().equals("Basic Thread")))));
+		context.takeScreenshot("material-uses");
+		closeAll();
+
+		for (String name : List.of("Elementalist's Bow", "Animated Weave", "Shard Bomb", "Masterwork Copper Plating", "Stabilized Core Lv. I")) {
+			openInventory();
+			show(WikiIngredient.ITEM_TYPE, item(name));
+			context.waitTicks(3);
+			context.takeScreenshot("recipe-" + name.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z]+", "-"));
+			closeAll();
+		}
+
+		search("");
+	}
+
+	private static List<Recipe> lookup(IJeiRuntime jei, DropItem item, RecipeIngredientRole role) {
+		return jei.getRecipeManager().createRecipeLookup(MineboundsJeiPlugin.RECIPES).limitFocus(List.of(jei.getJeiHelpers()
+				.getFocusFactory().createFocus(role, WikiIngredient.ITEM_TYPE, item))).get().toList();
+	}
+
+	private void expectRecipes(String what, String makes) {
+		context.waitTicks(3);
+		String shown = on(jei -> !gui(jei).isOpen() ? "nothing" : gui(jei).getVisibleRecipeLayouts().stream()
+				.map(IRecipeLayoutDrawable::getRecipe)
+				.map(recipe -> recipe instanceof Recipe made ? made.makes().name() : recipe.toString()).toList().toString());
+		check(what + ": " + shown, shown.equals("[" + makes + "]"));
+	}
+
 	private void lookupKey(TestSingleplayerContext world) {
 		Component icon = Component.literal("\uE001").withStyle(style ->
 				style.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minebounds", "icons"))));
@@ -345,6 +444,11 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		show(WikiIngredient.ITEM_TYPE, item("Mystic Ash"));
 		context.waitTicks(5);
 		context.takeScreenshot("pack-mystic-ash");
+		closeAll();
+		openInventory();
+		show(WikiIngredient.ITEM_TYPE, item("Elementalist's Bow"));
+		context.waitTicks(5);
+		context.takeScreenshot("pack-recipe");
 		closeAll();
 		openInventory();
 		show(WikiIngredient.MOB_TYPE, mob("Zombie Miner"));

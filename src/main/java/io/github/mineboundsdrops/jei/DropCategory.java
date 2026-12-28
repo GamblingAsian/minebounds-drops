@@ -74,7 +74,8 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	static DropCategory<DropItem, Mob> ofItem(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.ITEM_PAGES, "mineboundsdrops.category.item",
 				gui.createDrawableItemStack(new ItemStack(Items.ZOMBIE_HEAD)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
-				page -> "Dropped by " + page.rows().size() + (page.rows().size() == 1 ? " mob" : " mobs"),
+				page -> page.rows().isEmpty() ? "No mob drops it" : "Dropped by " + page.rows().size()
+						+ (page.rows().size() == 1 ? " mob" : " mobs"),
 				drop -> drop.mob().level() > 0 ? "Lv " + drop.mob().level() : "",
 				drop -> drop.mob().region().isEmpty() && drop.mob().boss() ? "Boss" : drop.mob().region(), 24, 30);
 	}
@@ -130,8 +131,11 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	public void setRecipe(IRecipeLayoutBuilder builder, DropPage<S> page, IFocusGroup focuses) {
 		IIngredientType<S> subjectType = subject.getIngredientType();
 		builder.addOutputSlot(2, 2).add(subjectType, page.subject()).setStandardSlotBackground();
-		// Lets U and right-click open the same page as R and left-click.
-		builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(subjectType, page.subject());
+
+		// Lets U and right-click open the same page as R and left-click, unless they have recipes to show.
+		if (!(page.subject() instanceof DropItem item && MineboundsJeiPlugin.DATA.isMaterial(item))) {
+			builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(subjectType, page.subject());
+		}
 
 		for (Drop drop : page.rows()) {
 			int above = DropList.iconOffset(rowHeight);
@@ -165,7 +169,12 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		}
 
 		if (page.rows().isEmpty()) {
-			left(graphics, font, "The wiki lists no drops", headerHeight + 6, GRAY, 0);
+			List<String> lines = page.subject() instanceof DropItem item && !item.sources().isEmpty() ? item.sources()
+					: List.of("The wiki lists no drops");
+
+			for (int i = 0; i < lines.size(); i++) {
+				left(graphics, font, lines.get(i), headerHeight + 6 + i * 10, GRAY, 0);
+			}
 		}
 	}
 

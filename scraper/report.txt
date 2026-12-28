@@ -1,14 +1,54 @@
 MineBounds wiki, read 2026-12-28
 Mobs: 117 (expected 117)
 Bosses: 6 (Giant Sludge, Gemstone Scorpion, The Basilisk, The Infested One, The Devourer, The Ascended Basilisk)
-Unique items: 300
+Unique items: 582 (300 dropped, 282 only in recipes)
 Mob and item pairs: 1773 (1710 from mobs, 63 from bosses)
 Rows in the drops page's table: 270; in the table but dropped by no mob or boss page: none; dropped by a mob but not in the table: none
 Mobs with no drops on their page (16): Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dune Moth, Fennec, Forest Critter, Forgelord, Forgewalker, Lily Paddle, Myre Butterfly, Ochre Butterfly, Tadpole, Viper Eel, Volcanic Salamander
 Bosses with no stated drops (missing data): none
 Drops without a stated rarity or odds: 0
 Mobs and bosses without coordinates on the wiki: Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dolphin, Dune Moth, Evil Ent, Fennec, Forest Critter, Forgelord, Forgewalker, Infested Creeper, Infested Evoker, Infested Skeleton, Infested Slime, Infested Warden, Infested Zombie, Lava Fly, Lich, Lily Paddle, Murk Wolf, Myre Butterfly, Ochre Butterfly, Reaver, Tadpole, Viper Eel, Volcanic Salamander
-Items left out because nothing drops them: none
+Recipes: 246 (178 Runed Crafting Table, 10 Boomer, Wardenfall, 28 Runed Campfire or Pocket Flame, 18 Bjorn, Wardenfall, 5 Ol'dur, Wardenfall, 7 Ruth, Wardenfall)
+Bombs without a recipe: Stock Bomb (Boomer can't build it)
+Food that isn't cooked from raw food: Pillager Rations, Smoldering Steak
+Materials that no mob drops and no recipe makes: 36
+  Advanced Thread: Sold by Hela: 1 for 10,000 Gems
+  Artisan Thread: Sold by Hela: 1 for 100,000 Gems
+  Basic Thread: Sold by Hela: 1 for 1,000 Gems
+  Fuse Cord: Sold by Boomer: 1 for 500 Gems
+  Grandmaster Thread: A legendary reward of the Relic Hunt Can be in a Millennium Trove
+  Raw Albino Rat Meat: Caught with a trap: Albino Rat
+  Raw Black Bear Flank: Caught with a trap: Black Bear
+  Raw Chicken: Caught with a trap: Chicken
+  Raw Cod: Caught with a trap: Cod
+  Raw Crocodile Steak: Caught with a trap: Crocodile
+  Raw Dire Bear Flank: Caught with a trap: Dire Bear
+  Raw Dragon Shrimp: Caught with a trap: Dragon Shrimp
+  Raw Duck Meat: Caught with a trap: Duck
+  Raw Elk Striploin: Caught with a trap: Feral Elk
+  Raw Elk Tenderloin: Caught with a trap: Crystal Elk
+  Raw Firecrest Cutlet: Caught with a trap: Firecrest
+  Raw Gloomtail Cutlet: Caught with a trap: Gloomtail
+  Raw Grizzly Bear Flank: Caught with a trap: Grizzly Bear
+  Raw Hoglin Chop: Caught with a trap: Hoglin
+  Raw Leech Ray Fillet: Caught with a trap: Leech Ray
+  Raw Lynx Loin: Caught with a trap: Lynx
+  Raw Mossbill Cutlet: Caught with a trap: Mossbill
+  Raw Pheasant Meat: Caught with a trap: Pheasant
+  Raw Pufferfish: Caught with a trap: Pufferfish
+  Raw Ravager Rib: Caught with a trap: Ravager
+  Raw Salmon: Caught with a trap: Salmon
+  Raw Sand Brisket: Caught with a trap: Sand Shark
+  Raw Sewer Rat Meat: Caught with a trap: Sewer Rat
+  Raw Thornbeak Cutlet: Caught with a trap: Thornbeak
+  Raw Thrasher Flank: Caught with a trap: Thrasher
+  Raw Tropical Fish: Caught with a trap: Tropical Fish
+  Raw Vampire Rat Meat: Caught with a trap: Vampire Rat
+  Raw Vulture Thigh: Caught with a trap: Vulture
+  Stabilized Core Lv. I: Sold by Ol'dur: 5 for 500 MineBucks Percy in Wardenfall makes it from an Unstable Core Lv. I, but most of them crack
+  Stabilized Core Lv. II: Sold by Ol'dur: 5 for 500 MineBucks Percy in Wardenfall makes it from an Unstable Core Lv. II, but most of them crack
+  Stabilized Core Lv. III: Sold by Ol'dur: 5 for 750 MineBucks Percy in Wardenfall makes it from an Unstable Core Lv. III, but most of them crack
+Items left out because nothing drops them and no recipe has them: none
 Mismatches between mob or boss pages and item pages: 0
 Other problems: 6
   Infested Zombie: no region on its page
