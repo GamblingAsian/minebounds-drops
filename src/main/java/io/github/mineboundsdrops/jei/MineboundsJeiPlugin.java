@@ -6,11 +6,14 @@ import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
 import io.github.mineboundsdrops.core.Recipe;
+import io.github.mineboundsdrops.core.ServerAddress;
 import java.util.List;
 import java.util.Optional;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IModIngredientRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -18,6 +21,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -79,6 +83,23 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
 		runtime = jeiRuntime;
+		ServerData server = Minecraft.getInstance().getCurrentServer();
+
+		// JEI starts anew for every world and server, so this never carries over to another one.
+		if (server != null && ServerAddress.isMineBounds(server.ip)) {
+			hideMinecraftRecipes(jeiRuntime);
+		}
+	}
+
+	/** Crafting grids, furnaces, brewing stands and the like make nothing on MineBounds. */
+	static void hideMinecraftRecipes(IJeiRuntime jei) {
+		IRecipeManager recipes = jei.getRecipeManager();
+		var types = recipes.createRecipeCategoryLookup().get()
+				.map(IRecipeCategory::getRecipeType)
+				.filter(type -> type.getUid().getNamespace().equals(Identifier.DEFAULT_NAMESPACE))
+				.toList();
+		types.forEach(recipes::hideRecipeCategory);
+		MineboundsDropsClient.LOGGER.info("Hid {} kinds of normal Minecraft recipes, which don't work on MineBounds", types.size());
 	}
 
 	@Override

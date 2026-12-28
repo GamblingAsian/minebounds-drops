@@ -20,6 +20,7 @@ An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop eac
 - Click an item that can be made to see its recipe, with the place or NPC that makes it. For an item that is also dropped, the recipe is on the second tab.
 - Right-click a material, or press **U** on it, to see everything it makes. A material that is neither dropped nor made, such as thread, says where the wiki says to get it.
 - Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't in the mod's data, nothing happens.
+- While you are on MineBounds, JEI hides normal Minecraft recipes, because crafting grids, furnaces and the like make nothing there. They are back in other worlds and servers.
 - The mod updates itself. When the game starts it checks this repository's releases, downloads a newer one, tells you in chat, and swaps it in when you close Minecraft. `/mbdrops update` checks right away. An update that needs another version of Minecraft, Fabric or JEI is not installed. Version 1.0.0 can't do this yet, so replace that one by hand.
 
 Item pictures come from the resource pack that MineBounds sends you when you join. Before you join, and for mobs, you see vanilla items instead.

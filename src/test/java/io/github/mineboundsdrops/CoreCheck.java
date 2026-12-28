@@ -8,6 +8,7 @@ import io.github.mineboundsdrops.core.NameMatcher;
 import io.github.mineboundsdrops.core.Place;
 import io.github.mineboundsdrops.core.Rarity;
 import io.github.mineboundsdrops.core.Recipe;
+import io.github.mineboundsdrops.core.ServerAddress;
 import io.github.mineboundsdrops.core.Versions;
 import java.io.StringReader;
 import java.util.ArrayList;
@@ -25,6 +26,15 @@ public final class CoreCheck {
 		names(data);
 		odds();
 		badData();
+
+		for (String address : List.of("play.minebounds.com", "minebounds.com", "PLAY.MineBounds.com:25565", " play.minebounds.com. ")) {
+			check(address + " is MineBounds", ServerAddress.isMineBounds(address));
+		}
+
+		for (String address : List.of("", "localhost:25565", "notminebounds.com", "minebounds.com.example.org")) {
+			check("'" + address + "' is not MineBounds", !ServerAddress.isMineBounds(address));
+		}
+
 		check("versions", Versions.isNewer("1.10.0", "1.9.2") && !Versions.isNewer("1.0.0", "1.0.0")
 				&& !Versions.isNewer("junk", "1.0.0"));
 	}

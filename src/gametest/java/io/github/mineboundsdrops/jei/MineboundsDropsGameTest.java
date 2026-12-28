@@ -16,6 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.IRecipeLayoutDrawable;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.IFocus;
@@ -38,6 +39,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -60,6 +62,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			part("clicking", this::clicking);
 			part("long lists", this::longLists);
 			part("recipes", this::recipes);
+			part("normal recipes", this::normalRecipes);
 			part("lookup key", () -> lookupKey(world));
 			part("update command", this::updateCommand);
 			part("pack icons", this::packIcons);
@@ -336,6 +339,36 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		}
 
 		search("");
+	}
+
+	/** Hides them the way joining MineBounds does. JEI starts anew for the next world, so nothing has to be undone. */
+	private void normalRecipes() {
+		List<String> before = categories();
+		check("normal recipes stay outside MineBounds: " + before, before.contains("minecraft:crafting")
+				&& before.contains("minecraft:smelting"));
+		check("a stick has normal recipes", pagesFor(Items.STICK) > 0);
+		context.runOnClient(client -> MineboundsJeiPlugin.hideMinecraftRecipes(MineboundsJeiPlugin.runtime));
+		List<String> after = categories();
+		check("only normal recipes are hidden: " + after, after.equals(before.stream()
+				.filter(id -> !id.startsWith("minecraft:")).toList()) && after.contains("mineboundsdrops:recipes"));
+		check("a stick has no recipes left", pagesFor(Items.STICK) == 0);
+		openInventory();
+		show(VanillaTypes.ITEM_STACK, new ItemStack(Items.STICK));
+		context.waitTicks(3);
+		check("a stick opens nothing", !on(jei -> gui(jei).isOpen()));
+		show(WikiIngredient.ITEM_TYPE, item("Alchemist's Sword"));
+		expectRecipes("MineBounds recipes still open", "Alchemist's Sword");
+		closeAll();
+	}
+
+	private List<String> categories() {
+		return on(jei -> jei.getRecipeManager().createRecipeCategoryLookup().get()
+				.map(category -> category.getRecipeType().getUid().toString()).toList());
+	}
+
+	private long pagesFor(Item item) {
+		return on(jei -> jei.getRecipeManager().createRecipeCategoryLookup().limitFocus(List.of(jei.getJeiHelpers().getFocusFactory()
+				.createFocus(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, new ItemStack(item)))).get().count());
 	}
 
 	private static List<Recipe> lookup(IJeiRuntime jei, DropItem item, RecipeIngredientRole role) {
