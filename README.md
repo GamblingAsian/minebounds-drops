@@ -33,4 +33,4 @@ python3 scraper/scrape.py --fresh
 
 ## Build
 
-`gradle build` (Java 25, Gradle 9.9.4) makes the jar in `build/libs` and checks the data. `gradle runClientGameTest` tests the mod in the real game. GitHub Actions runs both on every push, and publishes a release from the main branch when `version` is new.
+`./gradlew build` (needs Java 25) makes the jar in `build/libs` and checks the data. `./gradlew runClientGameTest` opens Minecraft on your computer and tests the mod in it. GitHub Actions runs the first on every push, and publishes a release from the main branch when `version` is new.
