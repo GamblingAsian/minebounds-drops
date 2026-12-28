@@ -120,12 +120,11 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 		Component name = stack.getHoverName();
 		StringBuilder normalFont = new StringBuilder();
 		// Servers draw icons and badges as text in their own fonts.
-		for (Component part : name.toFlatList()) {
-			if (part.getStyle().getFont().equals(Style.EMPTY.getFont())) {
-				normalFont.append(part.getString());
+		name.visitWithoutResult((style, text) -> {
+			if (style.getFont().equals(Style.EMPTY.getFont())) {
+				normalFont.append(text);
 			}
-		}
-
+		}, Style.EMPTY);
 		return MATCHER.find(name.getString(), normalFont.toString());
 	}
 }
