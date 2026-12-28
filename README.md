@@ -17,7 +17,7 @@ An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop eac
 - Click an item, or press **R** on it, to see every mob that drops it, best odds first. Scroll the list with the mouse wheel or the bar.
 - Click a mob to see its full drop list, also best odds first. Click an item there to go back to that item's mobs.
 - Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't a known drop, nothing happens.
-- `/mbdrops update` checks this repository for a newer release and gives you the link. It doesn't download anything.
+- The mod updates itself. When the game starts it checks this repository's releases, downloads a newer one, tells you in chat, and swaps it in when you close Minecraft. `/mbdrops update` checks right away. An update that needs another version of Minecraft, Fabric or JEI is not installed. Version 1.0.0 can't do this yet, so replace that one by hand.
 
 Item pictures come from the resource pack that MineBounds sends you when you join. Before you join, and for mobs, you see vanilla items instead.
 
