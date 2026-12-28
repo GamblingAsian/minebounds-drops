@@ -33,6 +33,8 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 	private static final int BELOW_FIRST = 2;
 	/** From the text to the edge of a tooltip's background picture. */
 	private static final int MARGIN = 12;
+	/** Every tooltip ends with an empty line. Lines below move this far into it, because the rarest frames are thick. */
+	private static final int UP = 6;
 	private static final int HEADING = 25;
 	private static final int WHITE = 0xFFFFFF;
 	private static final String[] STYLES = {"common", "uncommon", "rare", "ur", "hr"};
@@ -113,7 +115,7 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 
 	@Override
 	public int getHeight(Font font) {
-		return tooltip.rows() * LINE;
+		return tooltip.rows() * LINE - UP;
 	}
 
 	@Override
@@ -148,7 +150,7 @@ final class PackTooltip implements ClientTooltipComponent, TooltipComponent {
 
 	private void background(GuiGraphicsExtractor graphics, Font font, int x, int y) {
 		int width = 0;
-		int height = 0;
+		int height = UP;
 
 		for (Either<FormattedText, TooltipComponent> line : all) {
 			width = Math.max(width, line.map(font::width, part -> part instanceof ClientTooltipComponent c ? c.getWidth(font) : 0));
