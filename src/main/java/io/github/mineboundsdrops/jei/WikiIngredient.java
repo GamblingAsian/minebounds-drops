@@ -1,0 +1,129 @@
+package io.github.mineboundsdrops.jei;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import io.github.mineboundsdrops.MineboundsDropsClient;
+import io.github.mineboundsdrops.core.DropItem;
+import io.github.mineboundsdrops.core.Mob;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import mezz.jei.api.ingredients.IIngredientHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
+import mezz.jei.api.ingredients.IIngredientType;
+import mezz.jei.api.ingredients.rendering.IIngredientRenderContext;
+import mezz.jei.api.ingredients.subtypes.UidContext;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Tells JEI how to name, compare, draw and save one kind of wiki entry. Entries are told apart by wiki slug, so they
+ * never merge with vanilla items or with each other.
+ */
+final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRenderer<T> {
+	static final IIngredientType<DropItem> ITEM_TYPE = type("item", DropItem.class);
+	static final IIngredientType<Mob> MOB_TYPE = type("mob", Mob.class);
+
+	static final WikiIngredient<DropItem> ITEM = new WikiIngredient<>(ITEM_TYPE, "item", DropItem::slug, DropItem::name,
+			item -> "MineBounds item", Icons::draw);
+	static final WikiIngredient<Mob> MOB = new WikiIngredient<>(MOB_TYPE, "mob", Mob::slug, Mob::name, Mob::place, Icons::draw);
+
+	@FunctionalInterface
+	private interface Painter<T> {
+		void draw(GuiGraphicsExtractor graphics, T ingredient, int x, int y);
+	}
+
+	private final IIngredientType<T> type;
+	private final String kind;
+	private final Function<T, String> slug;
+	private final Function<T, String> name;
+	private final Function<T, String> details;
+	private final Painter<T> painter;
+
+	private WikiIngredient(IIngredientType<T> type, String kind, Function<T, String> slug, Function<T, String> name,
+			Function<T, String> details, Painter<T> painter) {
+		this.type = type;
+		this.kind = kind;
+		this.slug = slug;
+		this.name = name;
+		this.details = details;
+		this.painter = painter;
+	}
+
+	private static <T> IIngredientType<T> type(String kind, Class<T> type) {
+		return new IIngredientType<>() {
+			@Override
+			public String getUid() {
+				return MineboundsDropsClient.MOD_ID + ":" + kind;
+			}
+
+			@Override
+			public Class<? extends T> getIngredientClass() {
+				return type;
+			}
+		};
+	}
+
+	/** Saves bookmarks by slug. A slug that a later version no longer has is dropped by JEI. */
+	Codec<T> codec(Function<String, @Nullable T> bySlug) {
+		return Codec.STRING.comapFlatMap(saved -> {
+			T found = bySlug.apply(saved);
+			return found == null ? DataResult.error(() -> "Unknown MineBounds " + kind + " " + saved) : DataResult.success(found);
+		}, slug);
+	}
+
+	@Override
+	public IIngredientType<T> getIngredientType() {
+		return type;
+	}
+
+	@Override
+	public String getDisplayName(T ingredient) {
+		return name.apply(ingredient);
+	}
+
+	@Override
+	public Object getUid(T ingredient, UidContext context) {
+		return slug.apply(ingredient);
+	}
+
+	@Override
+	public Identifier getIdentifier(T ingredient) {
+		return MineboundsDropsClient.id(kind + "/" + slug.apply(ingredient));
+	}
+
+	@Override
+	public T copyIngredient(T ingredient) {
+		return ingredient;
+	}
+
+	@Override
+	public String getErrorInfo(@Nullable T ingredient) {
+		return "MineBounds " + kind + " " + (ingredient == null ? "null" : slug.apply(ingredient));
+	}
+
+	@Override
+	@SuppressWarnings("removal")
+	public void render(GuiGraphicsExtractor graphics, T ingredient) {
+		painter.draw(graphics, ingredient, 0, 0);
+	}
+
+	@Override
+	public void render(GuiGraphicsExtractor graphics, T ingredient, int x, int y, IIngredientRenderContext context) {
+		painter.draw(graphics, ingredient, x, y);
+	}
+
+	@Override
+	public List<Component> getTooltip(T ingredient, Item.TooltipContext context, @Nullable Player player, TooltipFlag flag) {
+		List<Component> lines = new ArrayList<>();
+		lines.add(Component.literal(name.apply(ingredient)));
+		lines.add(Component.literal(details.apply(ingredient)).withStyle(ChatFormatting.GRAY));
+		return lines;
+	}
+}
