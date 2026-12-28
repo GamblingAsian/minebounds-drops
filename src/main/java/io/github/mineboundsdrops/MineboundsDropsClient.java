@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.jei.MineboundsJeiPlugin;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -19,13 +20,24 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** The lookup key and /mbdrops update. Everything else is in the JEI plugin. */
+/** The lookup key and the updater. Everything else is in the JEI plugin. */
 public final class MineboundsDropsClient implements ClientModInitializer {
 	public static final String MOD_ID = "mineboundsdrops";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitializeClient() {
+		AutoUpdater.start();
+		// The updater runs on its own thread, and at launch there is no chat to write to yet.
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			String notice = AutoUpdater.notice;
+
+			if (notice != null && client.player != null) {
+				AutoUpdater.notice = null;
+				say(Component.literal(notice));
+			}
+		});
+
 		KeyMapping.Category category = KeyMapping.Category.register(id("main"));
 		KeyMapping lookup = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping("key.mineboundsdrops.lookup", InputConstants.KEY_Y, category));
@@ -39,7 +51,7 @@ public final class MineboundsDropsClient implements ClientModInitializer {
 				dispatcher.register(ClientCommands.literal("mbdrops")
 						.then(ClientCommands.literal("update").executes(context -> {
 							say(Component.literal("Checking GitHub for updates..."));
-							UpdateChecker.check();
+							AutoUpdater.checkNow();
 							return 1;
 						}))));
 	}
