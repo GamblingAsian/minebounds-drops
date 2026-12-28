@@ -22,7 +22,7 @@
   },
   {
    "slug": "advanced_crafters_steel",
-   "name": "Advanced Crafters Steel",
+   "name": "Advanced Crafter's Steel",
    "url": "https://minebounds.com/wiki/items/advanced_crafters_steel",
    "fallback": "minecraft:iron_ingot"
   },
@@ -70,7 +70,7 @@
   },
   {
    "slug": "arc_of_crysterium",
-   "name": "Arc Of Crysterium",
+   "name": "Arc of Crysterium",
    "url": "https://minebounds.com/wiki/items/arc_of_crysterium",
    "fallback": "minecraft:paper"
   },
@@ -124,7 +124,7 @@
   },
   {
    "slug": "auctioneers_orb",
-   "name": "Auctioneers Orb",
+   "name": "Auctioneer's Orb",
    "url": "https://minebounds.com/wiki/items/auctioneers_orb",
    "fallback": "minecraft:ender_pearl"
   },
@@ -166,13 +166,13 @@
   },
   {
    "slug": "black_bear_fur",
-   "name": "Black Bear Fur",
+   "name": "Black Fur",
    "url": "https://minebounds.com/wiki/items/black_bear_fur",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "blade_of_stone",
-   "name": "Blade Of Stone",
+   "name": "Blade of Stone",
    "url": "https://minebounds.com/wiki/items/blade_of_stone",
    "fallback": "minecraft:iron_sword"
   },
@@ -226,7 +226,7 @@
   },
   {
    "slug": "builders_kit",
-   "name": "Builders Kit",
+   "name": "Builder's Kit",
    "url": "https://minebounds.com/wiki/items/builders_kit",
    "fallback": "minecraft:paper"
   },
@@ -238,13 +238,13 @@
   },
   {
    "slug": "captains_cutlass",
-   "name": "Captains Cutlass",
+   "name": "Captain's Cutlass",
    "url": "https://minebounds.com/wiki/items/captains_cutlass",
    "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "captains_lace",
-   "name": "Captains Lace",
+   "name": "Captain's Lace",
    "url": "https://minebounds.com/wiki/items/captains_lace",
    "fallback": "minecraft:leather"
   },
@@ -256,13 +256,13 @@
   },
   {
    "slug": "casters_silk",
-   "name": "Casters Silk",
+   "name": "Caster's Silk",
    "url": "https://minebounds.com/wiki/items/casters_silk",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "casters_twig",
-   "name": "Casters Twig",
+   "name": "Caster's Twig",
    "url": "https://minebounds.com/wiki/items/casters_twig",
    "fallback": "minecraft:blaze_rod"
   },
@@ -442,7 +442,7 @@
   },
   {
    "slug": "dead_mans_dagger",
-   "name": "Dead Mans Dagger",
+   "name": "Dead Man's Dagger",
    "url": "https://minebounds.com/wiki/items/dead_mans_dagger",
    "fallback": "minecraft:iron_sword"
   },
@@ -454,7 +454,7 @@
   },
   {
    "slug": "deck_hands_cannon",
-   "name": "Deck Hands Cannon",
+   "name": "Deck Hand's Cannon",
    "url": "https://minebounds.com/wiki/items/deck_hands_cannon",
    "fallback": "minecraft:paper"
   },
@@ -514,7 +514,7 @@
   },
   {
    "slug": "elders_seal",
-   "name": "Elders Seal",
+   "name": "Elder's Seal",
    "url": "https://minebounds.com/wiki/items/elders_seal",
    "fallback": "minecraft:paper"
   },
@@ -562,19 +562,19 @@
   },
   {
    "slug": "eye_of_corruption",
-   "name": "Eye Of Corruption",
+   "name": "Eye of Corruption",
    "url": "https://minebounds.com/wiki/items/eye_of_corruption",
    "fallback": "minecraft:ender_eye"
   },
   {
    "slug": "eye_of_destruction",
-   "name": "Eye Of Destruction",
+   "name": "Eye of Destruction",
    "url": "https://minebounds.com/wiki/items/eye_of_destruction",
    "fallback": "minecraft:ender_eye"
   },
   {
    "slug": "eye_of_revengeance",
-   "name": "Eye Of Revengeance",
+   "name": "Eye of Revengeance",
    "url": "https://minebounds.com/wiki/items/eye_of_revengeance",
    "fallback": "minecraft:ender_eye"
   },
@@ -706,7 +706,7 @@
   },
   {
    "slug": "gem_bag",
-   "name": "Gem Bag",
+   "name": "Bag of Gems",
    "url": "https://minebounds.com/wiki/items/gem_bag",
    "fallback": "minecraft:bundle"
   },
@@ -724,7 +724,7 @@
   },
   {
    "slug": "gilded_auctioneers_orb",
-   "name": "Gilded Auctioneers Orb",
+   "name": "Gilded Auctioneer's Orb",
    "url": "https://minebounds.com/wiki/items/gilded_auctioneers_orb",
    "fallback": "minecraft:ender_pearl"
   },
@@ -766,7 +766,7 @@
   },
   {
    "slug": "grizzly_bear_fur",
-   "name": "Grizzly Bear Fur",
+   "name": "Grizzly Fur",
    "url": "https://minebounds.com/wiki/items/grizzly_bear_fur",
    "fallback": "minecraft:paper"
   },
@@ -796,7 +796,7 @@
   },
   {
    "slug": "honey_comb",
-   "name": "Honey Comb",
+   "name": "Honeycomb",
    "url": "https://minebounds.com/wiki/items/honey_comb",
    "fallback": "minecraft:paper"
   },
@@ -810,11 +810,11 @@
    "slug": "horn_splinter",
    "name": "Horn Splinter",
    "url": "https://minebounds.com/wiki/items/horn_splinter",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:goat_horn"
   },
   {
    "slug": "hunters_steel",
-   "name": "Hunters Steel",
+   "name": "Hunter's Steel",
    "url": "https://minebounds.com/wiki/items/hunters_steel",
    "fallback": "minecraft:iron_ingot"
   },
@@ -880,7 +880,7 @@
   },
   {
    "slug": "jewellers_mining_contract",
-   "name": "Jewellers Mining Contract",
+   "name": "Jeweller's Mining Contract",
    "url": "https://minebounds.com/wiki/items/jewellers_mining_contract",
    "fallback": "minecraft:paper"
   },
@@ -958,25 +958,25 @@
   },
   {
    "slug": "merchants_bond",
-   "name": "Merchants Bond",
+   "name": "Merchant's Bond",
    "url": "https://minebounds.com/wiki/items/merchants_bond",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "merchants_seal",
-   "name": "Merchants Seal",
+   "name": "Merchant's Seal",
    "url": "https://minebounds.com/wiki/items/merchants_seal",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "miners_permit",
-   "name": "Miners Permit",
+   "name": "Miner's Permit",
    "url": "https://minebounds.com/wiki/items/miners_permit",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "miners_seal",
-   "name": "Miners Seal",
+   "name": "Miner's Seal",
    "url": "https://minebounds.com/wiki/items/miners_seal",
    "fallback": "minecraft:paper"
   },
@@ -1072,7 +1072,7 @@
   },
   {
    "slug": "orb_of_ascension",
-   "name": "Orb Of Ascension",
+   "name": "Orb of Ascension",
    "url": "https://minebounds.com/wiki/items/orb_of_ascension",
    "fallback": "minecraft:ender_pearl"
   },
@@ -1084,7 +1084,7 @@
   },
   {
    "slug": "page_of_evocation",
-   "name": "Page Of Evocation",
+   "name": "Page of Evocation",
    "url": "https://minebounds.com/wiki/items/page_of_evocation",
    "fallback": "minecraft:paper"
   },
@@ -1228,7 +1228,7 @@
   },
   {
    "slug": "quarterstaff_of_dread",
-   "name": "Quarterstaff Of Dread",
+   "name": "Quarterstaff of Dread",
    "url": "https://minebounds.com/wiki/items/quarterstaff_of_dread",
    "fallback": "minecraft:blaze_rod"
   },
@@ -1240,7 +1240,7 @@
   },
   {
    "slug": "radiant_auctioneers_orb",
-   "name": "Radiant Auctioneers Orb",
+   "name": "Radiant Auctioneer's Orb",
    "url": "https://minebounds.com/wiki/items/radiant_auctioneers_orb",
    "fallback": "minecraft:ender_pearl"
   },
@@ -1264,7 +1264,7 @@
   },
   {
    "slug": "raiders_metal",
-   "name": "Raiders Metal",
+   "name": "Raider's Metal",
    "url": "https://minebounds.com/wiki/items/raiders_metal",
    "fallback": "minecraft:iron_ingot"
   },
@@ -1284,7 +1284,7 @@
    "slug": "ravager_horn",
    "name": "Ravager Horn",
    "url": "https://minebounds.com/wiki/items/ravager_horn",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:goat_horn"
   },
   {
    "slug": "raw_nectar",
@@ -1360,7 +1360,7 @@
   },
   {
    "slug": "scholars_mining_contract",
-   "name": "Scholars Mining Contract",
+   "name": "Scholar's Mining Contract",
    "url": "https://minebounds.com/wiki/items/scholars_mining_contract",
    "fallback": "minecraft:paper"
   },
@@ -1402,13 +1402,13 @@
   },
   {
    "slug": "sigil_of_fortune",
-   "name": "Sigil Of Fortune",
+   "name": "Sigil of Fortune",
    "url": "https://minebounds.com/wiki/items/sigil_of_fortune",
    "fallback": "minecraft:ender_pearl"
   },
   {
    "slug": "sigil_of_power",
-   "name": "Sigil Of Power",
+   "name": "Sigil of Power",
    "url": "https://minebounds.com/wiki/items/sigil_of_power",
    "fallback": "minecraft:ender_pearl"
   },
@@ -1420,7 +1420,7 @@
   },
   {
    "slug": "simple_crafters_steel",
-   "name": "Simple Crafters Steel",
+   "name": "Simple Crafter's Steel",
    "url": "https://minebounds.com/wiki/items/simple_crafters_steel",
    "fallback": "minecraft:iron_ingot"
   },
@@ -1456,7 +1456,7 @@
   },
   {
    "slug": "sorcerers_wand",
-   "name": "Sorcerers Wand",
+   "name": "Sorcerer's Wand",
    "url": "https://minebounds.com/wiki/items/sorcerers_wand",
    "fallback": "minecraft:blaze_rod"
   },
@@ -1510,7 +1510,7 @@
   },
   {
    "slug": "stonecutters_mining_contract",
-   "name": "Stonecutters Mining Contract",
+   "name": "Stonecutter's Mining Contract",
    "url": "https://minebounds.com/wiki/items/stonecutters_mining_contract",
    "fallback": "minecraft:paper"
   },
@@ -1542,7 +1542,7 @@
    "slug": "sweet_berries",
    "name": "Sweet Berries",
    "url": "https://minebounds.com/wiki/items/sweet_berries",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:sweet_berries"
   },
   {
    "slug": "tail_feather",
@@ -1552,13 +1552,13 @@
   },
   {
    "slug": "talisman_of_fortune",
-   "name": "Talisman Of Fortune",
+   "name": "Talisman of Fortune",
    "url": "https://minebounds.com/wiki/items/talisman_of_fortune",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "talisman_of_power",
-   "name": "Talisman Of Power",
+   "name": "Talisman of Power",
    "url": "https://minebounds.com/wiki/items/talisman_of_power",
    "fallback": "minecraft:paper"
   },
@@ -1612,7 +1612,7 @@
   },
   {
    "slug": "traders_charm",
-   "name": "Traders Charm",
+   "name": "Trader's Charm",
    "url": "https://minebounds.com/wiki/items/traders_charm",
    "fallback": "minecraft:ender_pearl"
   },
@@ -1684,25 +1684,25 @@
   },
   {
    "slug": "unstable_core_1",
-   "name": "Unstable Core 1",
+   "name": "Unstable Core Lv. I",
    "url": "https://minebounds.com/wiki/items/unstable_core_1",
    "fallback": "minecraft:heart_of_the_sea"
   },
   {
    "slug": "unstable_core_2",
-   "name": "Unstable Core 2",
+   "name": "Unstable Core Lv. II",
    "url": "https://minebounds.com/wiki/items/unstable_core_2",
    "fallback": "minecraft:heart_of_the_sea"
   },
   {
    "slug": "unstable_core_3",
-   "name": "Unstable Core 3",
+   "name": "Unstable Core Lv. III",
    "url": "https://minebounds.com/wiki/items/unstable_core_3",
    "fallback": "minecraft:heart_of_the_sea"
   },
   {
    "slug": "unstable_core_4",
-   "name": "Unstable Core 4",
+   "name": "Unstable Core Lv. IV",
    "url": "https://minebounds.com/wiki/items/unstable_core_4",
    "fallback": "minecraft:heart_of_the_sea"
   },
@@ -1726,13 +1726,13 @@
   },
   {
    "slug": "vial_of_embers",
-   "name": "Vial Of Embers",
+   "name": "Vial of Embers",
    "url": "https://minebounds.com/wiki/items/vial_of_embers",
    "fallback": "minecraft:paper"
   },
   {
    "slug": "vial_of_flares",
-   "name": "Vial Of Flares",
+   "name": "Vial of Flares",
    "url": "https://minebounds.com/wiki/items/vial_of_flares",
    "fallback": "minecraft:paper"
   },
@@ -1750,7 +1750,7 @@
   },
   {
    "slug": "warlords_charm",
-   "name": "Warlords Charm",
+   "name": "Warlord's Charm",
    "url": "https://minebounds.com/wiki/items/warlords_charm",
    "fallback": "minecraft:ender_pearl"
   },
@@ -1792,7 +1792,7 @@
   },
   {
    "slug": "witchs_compound",
-   "name": "Witchs Compound",
+   "name": "Witch's Compound",
    "url": "https://minebounds.com/wiki/items/witchs_compound",
    "fallback": "minecraft:paper"
   },
@@ -2395,75 +2395,55 @@
    "drops": [
     {
      "item": "basilisk_skin",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "blade_of_stone",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "cobalt_mould",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "feral_heart",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_ivory_flakes",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_keratin_flakes",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_oracle_bone",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "jagged_bone",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "orb_of_ascension",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "quarterstaff_of_dread",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "rancid_saliva",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "serrated_fang",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "shed_scale",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "sinew",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "twin_fang",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "unstable_core_1",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
-     "item": "unstable_core_4",
-     "rarity": "not_listed"
+     "item": "blade_of_stone",
+     "rarity": "uncommon"
     },
     {
-     "item": "venom_reservoir",
-     "rarity": "not_listed"
+     "item": "feral_heart",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "rancid_saliva",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "serrated_fang",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "shed_scale",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "sinew",
+     "rarity": "uncommon"
     }
    ],
    "fallback": "minecraft:name_tag"
@@ -2477,76 +2457,60 @@
    "url": "https://minebounds.com/wiki/basilisk#meeting-the-ascended-basilisk",
    "drops": [
     {
-     "item": "basilisk_skin",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "blade_of_stone",
-     "rarity": "not_listed"
-    },
-    {
      "item": "cobalt_mould",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "feral_heart",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_ivory_flakes",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_keratin_flakes",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_oracle_bone",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "jagged_bone",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "orb_of_ascension",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "quarterstaff_of_dread",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "rancid_saliva",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "serrated_fang",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "shed_scale",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "sinew",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "twin_fang",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "unstable_core_1",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "unstable_core_4",
-     "rarity": "not_listed"
+     "rarity": "common"
+    },
+    {
+     "item": "feral_heart",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "quarterstaff_of_dread",
+     "rarity": "uncommon"
     },
     {
      "item": "venom_reservoir",
-     "rarity": "not_listed"
+     "rarity": "uncommon"
     }
    ],
    "fallback": "minecraft:name_tag"
@@ -3537,35 +3501,35 @@
    "drops": [
     {
      "item": "acid_gland",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "assorted_cores",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "bloodstone",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "chewed_bones",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "devourer_husk",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "engulfed_minerals",
-     "rarity": "not_listed"
+     "rarity": "common"
+    },
+    {
+     "item": "devourer_husk",
+     "rarity": "uncommon"
     },
     {
      "item": "sunken_weapon_fragment",
-     "rarity": "not_listed"
+     "rarity": "uncommon"
     },
     {
      "item": "titanium_mould",
-     "rarity": "not_listed"
+     "rarity": "uncommon"
+    },
+    {
+     "item": "bloodstone",
+     "rarity": "rare"
     }
    ],
    "fallback": "minecraft:name_tag"
@@ -4707,40 +4671,40 @@
    "url": "https://minebounds.com/wiki/gemstone-scorpion",
    "drops": [
     {
-     "item": "arc_of_crysterium",
-     "rarity": "not_listed"
-    },
-    {
      "item": "bejewelled_husk",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "cracked_gems",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "crystal_convertor",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "crystal_mould",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "encrusted_husk",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "flawless_gems",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "polished_gems",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "prism_shard",
-     "rarity": "not_listed"
+     "rarity": "common"
+    },
+    {
+     "item": "crystal_mould",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "arc_of_crysterium",
+     "rarity": "rare"
+    },
+    {
+     "item": "crystal_convertor",
+     "rarity": "very_rare"
     }
    ],
    "fallback": "minecraft:spider_eye"
@@ -4956,48 +4920,48 @@
    "url": "https://minebounds.com/wiki/giant-sludge",
    "drops": [
     {
-     "item": "carbonite",
-     "rarity": "not_listed"
-    },
-    {
      "item": "magnetic_dust",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "potent_crystalline_flakes",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "potent_enriching_salt",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "potent_mystical_flakes",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "potent_prismatic_flakes",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "potent_softening_salt",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "pyrite",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "saltpeter",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "sludge_staff",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "unstable_core_1",
-     "rarity": "not_listed"
+     "rarity": "common"
+    },
+    {
+     "item": "potent_enriching_salt",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "potent_softening_salt",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "carbonite",
+     "rarity": "rare"
     }
    ],
    "fallback": "minecraft:slime_ball"
@@ -6035,36 +5999,36 @@
    "url": "https://minebounds.com/wiki/infested-one",
    "drops": [
     {
-     "item": "eye_of_corruption",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "eye_of_destruction",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "eye_of_revengeance",
-     "rarity": "not_listed"
-    },
-    {
      "item": "gem_bag",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "heart_vessel",
-     "rarity": "not_listed"
-    },
-    {
-     "item": "lucky_heart",
-     "rarity": "not_listed"
+     "rarity": "common"
     },
     {
      "item": "resin_mould",
-     "rarity": "not_listed"
+     "rarity": "common"
+    },
+    {
+     "item": "eye_of_corruption",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "eye_of_destruction",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "eye_of_revengeance",
+     "rarity": "uncommon"
+    },
+    {
+     "item": "lucky_heart",
+     "rarity": "rare"
     },
     {
      "item": "reverberance",
-     "rarity": "not_listed"
+     "rarity": "rare"
     }
    ],
    "fallback": "minecraft:name_tag"

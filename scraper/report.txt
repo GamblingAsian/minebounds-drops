@@ -1,0 +1,18 @@
+MineBounds wiki, read 2026-12-28
+Mobs: 117 (expected 117)
+Bosses: 6 (Giant Sludge, Gemstone Scorpion, The Basilisk, The Infested One, The Devourer, The Ascended Basilisk)
+Unique items: 300
+Mob and item pairs: 1773 (1710 from mobs, 63 from bosses)
+Rows in the drops page's table: 270; in the table but dropped by no mob or boss page: none; dropped by a mob but not in the table: none
+Mobs with no drops on their page (16): Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dune Moth, Fennec, Forest Critter, Forgelord, Forgewalker, Lily Paddle, Myre Butterfly, Ochre Butterfly, Tadpole, Viper Eel, Volcanic Salamander
+Bosses with no stated drops (missing data): none
+Drops without a stated rarity: 0
+Items left out because nothing drops them: none
+Mismatches between mob or boss pages and item pages: 0
+Other problems: 6
+  Infested Zombie: no region on its page
+  Infested Slime: no region on its page
+  Infested Creeper: no region on its page
+  Infested Skeleton: no region on its page
+  Infested Evoker: no region on its page
+  Infested Warden: no region on its page

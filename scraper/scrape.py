@@ -214,6 +214,12 @@ def item_page(site, link, colors):
             reading = False
         elif reading and node.tag == "a" and "wiki-tile" in node.classes():
             sources[node.attrs["href"]] = (node.find("b")[0].text(), color_rarity(node, colors))
+    # The page shows 12 mobs. The rest, behind "Show All", are only in its data, as mob id, odds and rarity number.
+    data = site.page(link).data()
+    entry = next((x for x in data if isinstance(x, dict) and {"name", "type", "drops"} <= x.keys()), None)
+    for row in (data[entry["drops"]] if entry else None) or []:
+        mob, _, rarity = (data[i] for i in data[row])
+        sources.setdefault(f"/wiki/mobs/{mob}", (mob, list(RARITIES.values())[rarity]))
     return site.page(link).title(), sources
 
 
@@ -279,7 +285,7 @@ ITEM_ICONS = [("bow string|sinew|thread", "string"), ("arrow", "arrow"), (r"\bbo
               ("map|ticket|contract|page|scroll", "paper"), ("bone|fang|tooth|mandible", "bone"),
               ("hide|skin|pelt|husk|scale", "rabbit_hide"), ("gland|saliva|bile|venom", "slime_ball"),
               ("eye", "ender_eye"), ("heart", "nether_wart"), ("feather", "feather"), ("orb|sigil|charm", "ender_pearl"),
-              ("cod", "cod"), ("salmon", "salmon"), ("coal", "charcoal")]
+              ("cod", "cod"), ("salmon", "salmon"), ("chicken", "chicken"), ("sweet berries", "sweet_berries"), ("horn", "goat_horn"), ("coal", "charcoal")]
 MOB_ICONS = [("zombie", "zombie_head"), ("skelet", "skeleton_skull"), ("spider|brood", "spider_eye"),
              ("creeper", "creeper_head"), ("piglin", "piglin_head"), ("bear", "bone"), ("slime|sludge", "slime_ball"),
              ("magma", "magma_cream"), ("pirate|aqua|drowned", "nautilus_shell"), ("beetle|scorpion", "spider_eye"),
