@@ -1,10 +1,12 @@
 package io.github.mineboundsdrops.jei;
 
+import io.github.mineboundsdrops.core.Defense;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.Place;
 import io.github.mineboundsdrops.core.Rarity;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -25,6 +27,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A heading with one item or mob, and a scrolling list with a row for each drop. {@code S} is what the page is about
@@ -51,7 +54,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	/** What follows the name on a row's first line, and the left end of its second. */
 	private final Function<Drop, String> level;
 	private final Function<Drop, String> region;
-	/** Mobs have a line with coordinates, in the heading or in the rows. */
+	/** Room for the lines about a mob: its place, coordinates and, in the heading, Defense. */
 	final int headerHeight;
 	final int rowHeight;
 
@@ -84,7 +87,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	static DropCategory<Mob, DropItem> ofMob(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.MOB_PAGES, "mineboundsdrops.category.mob",
 				gui.createDrawableItemStack(new ItemStack(Items.CHEST)), WikiIngredient.MOB, WikiIngredient.ITEM, Drop::item,
-				page -> page.subject().place(), drop -> "", drop -> split(drop)[1], 34, 20);
+				page -> page.subject().place(), drop -> "", drop -> split(drop)[1], 44, 20);
 	}
 
 	/** Such as "Sold by Hela · Dropped by 8 mobs". */
@@ -172,11 +175,16 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	@Override
 	public void draw(DropPage<S> page, IRecipeSlotsView slots, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
 		Font font = Minecraft.getInstance().font;
-		left(graphics, font, subject.getDisplayName(page.subject()), 2, DARK, 0);
-		left(graphics, font, summary.apply(page), 12, GRAY, 0);
+		int corner = page.subject() instanceof Mob mob && mob.kind() != Mob.Kind.NPC ? drawDefense(graphics, font, mob.defense()) : 0;
+		left(graphics, font, subject.getDisplayName(page.subject()), 2, DARK, corner);
+		left(graphics, font, summary.apply(page), 12, GRAY, corner);
 
 		if (page.subject() instanceof Mob mob) {
-			left(graphics, font, coordinates(font, mob), 22, GRAY, 0);
+			List<String> lines = coordinates(font, mob, corner, 2);
+
+			for (int i = 0; i < lines.size(); i++) {
+				left(graphics, font, lines.get(i), 22 + i * 10, GRAY, corner);
+			}
 		}
 
 		if (page.rows().isEmpty()) {
@@ -187,6 +195,26 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 				left(graphics, font, lines.get(i), headerHeight + 6 + i * 10, GRAY, 0);
 			}
 		}
+	}
+
+	/**
+	 * The mob's Defense in the top right corner, with the numbers under each other.
+	 *
+	 * @return how wide it is
+	 */
+	private static int drawDefense(GuiGraphicsExtractor graphics, Font font, @Nullable Defense defense) {
+		List<String> styles = defense == null ? List.of("Not on the wiki") : List.of("Melee", "Ranged", "Magic");
+		List<String> values = defense == null ? List.of("") : List.of(defense.melee(), defense.ranged(), defense.magic());
+		int gap = defense == null ? 0 : 6;
+		int width = styles.stream().mapToInt(font::width).max().orElseThrow() + gap + values.stream().mapToInt(font::width).max().orElseThrow();
+		graphics.text(font, "Defense", TEXT_RIGHT - width, 2, DARK, false);
+
+		for (int i = 0; i < styles.size(); i++) {
+			graphics.text(font, styles.get(i), TEXT_RIGHT - width, 12 + i * 10, GRAY, false);
+			right(graphics, font, values.get(i), 12 + i * 10, DARK);
+		}
+
+		return width;
 	}
 
 	/** The odds or price, and what stands in brackets after it: "400 MineBucks (30 minutes)" is a price and a time. */
@@ -212,24 +240,50 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		right(graphics, font, rarity, y + 11, drop.rarity().color());
 
 		if (link.apply(drop) instanceof Mob mob) {
-			left(graphics, font, coordinates(font, mob), y + 20, GRAY, 0);
+			left(graphics, font, coordinates(font, mob, 0, 1).getFirst(), y + 20, GRAY, 0);
 		}
 	}
 
-	/** As many places as fit on one line. The tooltip has all of them, with their names. */
-	static String coordinates(Font font, Mob mob) {
+	/** As many places as fit on the lines. The tooltip has all of them, with their names. */
+	static List<String> coordinates(Font font, Mob mob, int reserved, int lines) {
 		List<String> places = mob.places().stream().map(Place::coordinates).toList();
 
 		for (int shown = places.size(); shown > 0; shown--) {
-			String line = String.join(" · ", places.subList(0, shown))
-					+ (shown < places.size() ? " · +" + (places.size() - shown) + " more" : "");
+			List<String> parts = new ArrayList<>(places.subList(0, shown));
 
-			if (font.width(line) <= TEXT_RIGHT - TEXT_X) {
-				return line;
+			if (shown < places.size()) {
+				parts.add("+" + (places.size() - shown) + " more");
+			}
+
+			List<String> wrapped = wrap(font, parts, room(reserved));
+
+			if (wrapped.size() <= lines || shown == 1) {
+				return wrapped;
 			}
 		}
 
-		return "Coordinates not on the wiki";
+		return List.of("Coordinates not on the wiki");
+	}
+
+	private static List<String> wrap(Font font, List<String> parts, int room) {
+		List<String> lines = new ArrayList<>();
+
+		for (String part : parts) {
+			String longer = lines.isEmpty() ? part : lines.getLast() + " · " + part;
+
+			if (lines.isEmpty() || font.width(longer) > room) {
+				lines.add(part);
+			} else {
+				lines.set(lines.size() - 1, longer);
+			}
+		}
+
+		return lines;
+	}
+
+	/** Pixels for text on the left when something {@code reserved} pixels wide is on the right. */
+	private static int room(int reserved) {
+		return TEXT_RIGHT - TEXT_X - (reserved > 0 ? reserved + 4 : 0);
 	}
 
 	/**
@@ -238,7 +292,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	 * @return where the text ends
 	 */
 	private static int left(GuiGraphicsExtractor graphics, Font font, String text, int y, int color, int reserved) {
-		int room = TEXT_RIGHT - TEXT_X - (reserved > 0 ? reserved + 4 : 0);
+		int room = room(reserved);
 
 		if (font.width(text) > room) {
 			text = font.plainSubstrByWidth(text, room - font.width("...")) + "...";

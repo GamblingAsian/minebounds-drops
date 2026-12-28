@@ -1,5 +1,6 @@
 package io.github.mineboundsdrops;
 
+import io.github.mineboundsdrops.core.Defense;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
@@ -57,6 +58,12 @@ public final class CoreCheck {
 		Mob miner = data.mobs().stream().filter(mob -> mob.name().equals("Zombie Miner")).findFirst().orElseThrow();
 		check("Zombie Miner is " + miner.place(), miner.level() == 3 && miner.region().equals("Amethyst Forest"));
 		check("Zombie Miner's first place", miner.places().getFirst().equals(new Place("Forest Camp", 394, 88, 335)));
+		check("Hoglin's Defense", data.mob("hoglin").defense().equals(new Defense("50", "64", "50")));
+		check("only magic hurts a Giant Amethyst Beetle",
+				data.mob("giant_amethyst_beetle").defense().equals(new Defense("Immune", "Immune", "105")));
+		// The wiki shows none for five small animals.
+		check("mobs with Defense", data.mobs().stream().filter(mob -> mob.defense() != null).count() >= 118
+				&& data.mobs().stream().allMatch(mob -> mob.kind() == Mob.Kind.MOB || (mob.defense() == null) == (mob.kind() == Mob.Kind.NPC)));
 		check("Zombie Miner drops", has(data, miner, "Tattered Ore Bag", Rarity.COMMON)
 				&& has(data, miner, "Sewer Key", Rarity.VERY_RARE));
 

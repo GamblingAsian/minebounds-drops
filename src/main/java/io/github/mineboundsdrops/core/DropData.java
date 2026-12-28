@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import org.jspecify.annotations.Nullable;
 
 /** The bundled wiki data. An entry that cannot be used is skipped with a warning; loading never throws. */
 public final class DropData {
@@ -101,7 +102,7 @@ public final class DropData {
 		JsonElement level = json.get("level");
 		Mob mob = new Mob(slug(json, "slug"), text(json, "name"),
 				level == null || level.isJsonNull() ? 0 : level.getAsInt(), optional(json, "region"),
-				kind(json), places(json, warn), optional(json, "fallback"));
+				kind(json), places(json, warn), defense(json), optional(json, "fallback"));
 
 		if (mobs.putIfAbsent(mob.slug(), mob) != null) {
 			warn.accept("Skipped a second mob with the slug " + mob.slug());
@@ -222,6 +223,12 @@ public final class DropData {
 		}
 
 		return List.copyOf(places);
+	}
+
+	/** Null if the data has none. */
+	private static @Nullable Defense defense(JsonObject json) {
+		return json.get("defense") instanceof JsonObject defense
+				? new Defense(text(defense, "melee"), text(defense, "ranged"), text(defense, "magic")) : null;
 	}
 
 	/** Slugs become part of texture and page ids, which allow only these characters. */

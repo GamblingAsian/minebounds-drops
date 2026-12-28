@@ -8,6 +8,7 @@ Mobs with no drops on their page (16): Amethyst Beetle, Amethyst Butterfly, Axol
 Bosses with no stated drops (missing data): none
 Drops without a stated rarity or odds: 0
 Mobs and bosses without coordinates on the wiki: Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dolphin, Dune Moth, Evil Ent, Fennec, Forest Critter, Forgelord, Forgewalker, Infested Creeper, Infested Evoker, Infested Skeleton, Infested Slime, Infested Warden, Infested Zombie, Lava Fly, Lich, Lily Paddle, Murk Wolf, Myre Butterfly, Ochre Butterfly, Reaver, Tadpole, Viper Eel, Volcanic Salamander
+Mobs and bosses without Defense on the wiki: Amethyst Beetle, Fennec, Forest Critter, Lily Paddle, Volcanic Salamander
 Recipes: 246 (178 Runed Crafting Table, 10 Boomer, Wardenfall, 28 Runed Campfire or Pocket Flame, 18 Bjorn, Wardenfall, 5 Ol'dur, Wardenfall, 7 Ruth, Wardenfall)
 NPC shops: 8 (C-136 30, Hubert 5, Boomer 1, Hela 6, Ol'dur 16, Ruth 9, Jasper 6, Melanie 36), 109 items
 Pets: 19 (11 from eggs, 7 sold by an NPC, 1 from the Battle Pass)
@@ -56,10 +57,15 @@ Materials and eggs that no mob drops, no NPC sells and no recipe makes: 40
   Winter Wolf Egg: Can be in a Luxury Treasure Map
 Items left out because nothing drops them and no recipe has them: none
 Mismatches between mob or boss pages and item pages: 0
-Other problems: 6
+Other problems: 11
   Infested Zombie: no region on its page
   Infested Slime: no region on its page
   Infested Creeper: no region on its page
   Infested Skeleton: no region on its page
   Infested Evoker: no region on its page
   Infested Warden: no region on its page
+  Forest Critter: no Defense on its page
+  Amethyst Beetle: no Defense on its page
+  Fennec: no Defense on its page
+  Volcanic Salamander: no Defense on its page
+  Lily Paddle: no Defense on its page

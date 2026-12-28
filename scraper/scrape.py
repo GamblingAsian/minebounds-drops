@@ -219,7 +219,8 @@ def mob_page(site, link, colors, problems):
     if not regions:
         problems.append(f"{page.title()}: no region on its page")
     return {"slug": slug(link), "name": page.title(), "level": level, "region": ", ".join(regions) or None,
-            "kind": "mob", "url": SITE + link, "places": mob_places(page, problems), "drops": drops}
+            "kind": "mob", "url": SITE + link, "places": mob_places(page, problems), "defense": mob_defense(page, problems),
+            "drops": drops}
 
 
 AT = r"-?\d+, -?\d+, -?\d+"
@@ -238,6 +239,47 @@ def mob_places(page, problems):
         return []
     camps = [data[i] for i in data[entry["camps"]]] if "camps" in entry else []
     return [{"name": data[camp["name"]], "at": [data[n] for n in data[camp["at"]]]} for camp in camps if "at" in camp]
+
+
+STYLES = ("melee", "ranged", "magic")
+
+
+def mob_defense(page, problems):
+    """Defense against each style of attack, as the page shows it: a number or "Immune". None if the page has none."""
+    data = page.data()
+    entry = next((x for x in data if isinstance(x, dict) and {"name", "level", "armour"} <= x.keys()), None)
+    stated = {style: data[i] for style, i in data[entry["armour"]].items()} if entry and isinstance(data[entry["armour"]], dict) else {}
+    shown = re.search(r"Defense ?melee ?(\d+|Immune) ?ranged ?(\d+|Immune) ?magic ?(\d+|Immune)", page.content().text())
+    if shown is None:
+        problems.append(f"{page.title()}: no Defense on its page")
+        return None
+    found = dict(zip(STYLES, shown.groups()))
+    if any(value != "Immune" and value != str(stated.get(style)) for style, value in found.items()):
+        raise SystemExit(f"{page.url}: its Defense {found} differs from the page's data {stated}. Nothing was written.")
+    return found
+
+
+def boss_defense(site, link, name, problems):
+    """Defense from the facts on a boss's page, or from the row of a table with a column for each boss or door."""
+    content = site.page(link).content()
+    facts = {node.text(): node.parent.find("dd")[0].text() for node in content.find("dt") if node.parent.find("dd")}
+    found = {}
+    # Such as "172 melee, 155 ranged and magic" and "77 to 144, melee and magic".
+    for value, styles in re.findall(r"(\d+(?: to \d+)?),? ((?:melee|ranged|magic)(?: and (?:melee|ranged|magic))?)", facts.get("Defense", "")):
+        found.update(dict.fromkeys(styles.split(" and "), value))
+    if facts.get("Immune To") == "Ranged weapons":
+        found["ranged"] = "Immune"
+    for table in content.find("table"):
+        heads = [th.text() for th in table.find("th")]
+        for row in table.find("tr"):
+            cells = [td.text() for td in row.find("td")]
+            if cells and cells[0] == "Defense, all three styles":
+                value = cells[heads.index(name)] if name in heads else f"{cells[1]} to {cells[-1]}"
+                found = dict.fromkeys(STYLES, value)
+    if set(found) != set(STYLES):
+        problems.append(f"{name}: can't read its Defense: {facts.get('Defense')}")
+        return None
+    return {style: found[style] for style in STYLES}
 
 
 def boss_places(site, link):
@@ -667,7 +709,8 @@ def main():
         if not drops:
             missing.append(name)
         mobs[link] = {"slug": slug(link), "name": name, "level": None, "region": where, "kind": "boss",
-                      "url": SITE + link, "places": boss_places(site, link), "drops": drops}
+                      "url": SITE + link, "places": boss_places(site, link),
+                      "defense": boss_defense(site, link, name, problems), "drops": drops}
 
     recipes = table_recipes(site, problems, mismatches)
     bombs, no_bomb = bomb_recipes(site, problems)
@@ -737,6 +780,8 @@ def main():
         f"Drops without a stated rarity or odds: {sum(r == 'not_listed' or not o for m in mobs.values() for r, o in m['drops'].values())}",
         f"Mobs and bosses without coordinates on the wiki: "
         + (", ".join(sorted(m["name"] for m in mobs.values() if not m["places"])) or "none"),
+        f"Mobs and bosses without Defense on the wiki: "
+        + (", ".join(sorted(m["name"] for m in mobs.values() if not m["defense"])) or "none"),
         f"Recipes: {len(recipes)} (" + ", ".join(f"{sum(r['station'] == s for r in recipes)} {s}" for s in stations) + ")",
         f"NPC shops: {len(npcs)} (" + ", ".join(f"{npc['name']} {len({i for i, _ in npc['drops']})}" for npc in npcs)
         + f"), {len(sold)} items",
