@@ -61,6 +61,7 @@ public final class DropData {
 			JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
 			each(root, "items", warn, entry -> data.addItem(entry, warn));
 			each(root, "mobs", warn, entry -> data.addMob(entry, warn));
+			each(root, "npcs", warn, entry -> data.addMob(entry, warn));
 			each(root, "recipes", warn, entry -> data.addRecipe(entry, warn));
 		} catch (RuntimeException e) {
 			warn.accept("Could not read the drop data: " + e);
@@ -104,7 +105,7 @@ public final class DropData {
 		JsonElement level = json.get("level");
 		Mob mob = new Mob(slug(json, "slug"), text(json, "name"),
 				level == null || level.isJsonNull() ? 0 : level.getAsInt(), optional(json, "region"),
-				"boss".equals(optional(json, "kind")), places(json, warn), optional(json, "fallback"));
+				kind(json), places(json, warn), optional(json, "fallback"));
 
 		if (mobs.putIfAbsent(mob.slug(), mob) != null) {
 			warn.accept("Skipped a second mob with the slug " + mob.slug());
@@ -171,6 +172,14 @@ public final class DropData {
 		return count;
 	}
 
+	private static Mob.Kind kind(JsonObject json) {
+		return switch (optional(json, "kind")) {
+			case "boss" -> Mob.Kind.BOSS;
+			case "npc" -> Mob.Kind.NPC;
+			default -> Mob.Kind.MOB;
+		};
+	}
+
 	private static List<Place> places(JsonObject json, Consumer<String> warn) {
 		List<Place> places = new ArrayList<>();
 
@@ -214,6 +223,7 @@ public final class DropData {
 		return Collections.unmodifiableCollection(items.values());
 	}
 
+	/** Mobs, bosses and NPCs with a shop. */
 	public Collection<Mob> mobs() {
 		return Collections.unmodifiableCollection(mobs.values());
 	}
@@ -242,7 +252,7 @@ public final class DropData {
 		return materials.contains(item.slug());
 	}
 
-	/** Best odds first, then lowest level. */
+	/** Every way to get it but recipes. Shops first, then the best odds, then the lowest level. */
 	public List<Drop> mobsThatDrop(DropItem item) {
 		return Collections.unmodifiableList(byItem.getOrDefault(item.slug(), List.of()));
 	}

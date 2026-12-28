@@ -346,10 +346,8 @@ AMOUNT = re.compile(r"(\d+) \[[^\]]*\]\((/wiki/items/[^)#]+)\)")
 
 
 def sources_of(site, entry):
-    """How the wiki says to get a material that no mob drops and no recipe makes, in lines short enough for the game."""
-    ways = [f"Sold by {site.page('/wiki/npcs/' + s['npc']).title()}: {s['amount']} for {s['price']:,} {s['currency']}"
-            for s in entry.get("shops") or []]
-    ways += ["Caught with a trap: " + site.page("/wiki/mobs/" + mob).title() for mob in entry.get("trapped") or []]
+    """How the wiki says to get a material that no mob drops, no NPC sells and no recipe makes, in lines short enough for the game."""
+    ways = ["Caught with a trap: " + site.page("/wiki/mobs/" + mob).title() for mob in entry.get("trapped") or []]
     # The first sentence. A link without words stands for the item's name.
     ways += [re.sub(r"\[([^\]]*)\]\(([^)]*)\)", lambda m: m[1] or item_entry(site, m[2])["name"], entry["get"].split(". ")[0].rstrip("."))
              ] if entry.get("get") else []
@@ -450,6 +448,47 @@ def seller_recipes(site, problems):
                     continue
                 found.append(recipe(f"{site.page(npc).title()}, Wardenfall", made[0], int(cells[2].text()),
                                     [(names[m[2]], int(m[1])) for m in needs], "", None, cells[1].text()))
+    return found
+
+
+def offer(price, amount="1", needs="–"):
+    return (f"{amount} for " if amount != "1" else "") + price + (" + materials" if needs != "–" else "")
+
+
+def shops(site, problems):
+    """NPCs with a shop: who and where they are, and what they sell as (item link, price)."""
+    found = []
+    for link in links(site.page("/wiki/npcs").content(), "/wiki/npcs/"):
+        page, sells = site.page(link), []
+        for table in page.content().find("table"):
+            if [h.text() for h in table.find("th")][:3] != ["Item", "Price", "Amount"]:
+                continue
+            for cells in filter(None, (row.find("td") for row in table.find("tr"))):
+                item = links(cells[0], ITEM)
+                if item:
+                    sells.append((item[0], offer(*(cell.text() for cell in cells[1:]))))
+                else:
+                    problems.append(f"{page.title()}: {cells[0].text()} doesn't link to an item")
+        # Boosters have no table. Their own pages say who sells them.
+        for item in links(site.page("/wiki/boosters").content(), ITEM):
+            own = re.match(r"\[[^\]]*\]\((/wiki/npcs/[^)]+)\) in \w+ sells it for \[(\w+)\]\([^)]*\): (.+?)\.(?: |$)", item_entry(site, item).get("get", ""))
+            if own and own[1] == link:
+                sells += [(item, f"{price} {own[2]} ({time})") for price, time in re.findall(r"([\d,]+) for (\d+ \w+)", own[3])]
+        if not sells:
+            continue
+        for item in dict.fromkeys(item for item, _ in sells):
+            stated = [offer(f"{s['price']:,} {s['currency']}", str(s["amount"]), s.get("needs", "–"))
+                      for s in item_entry(site, item).get("shops") or [] if s["npc"] == link.split("/")[-1]]
+            if stated and sorted(stated) != sorted(price for i, price in sells if i == item):
+                problems.append(f"{page.title()} and the page of {item} give different prices")
+        data = page.data()
+        npc = unpack(data, next(i for i, x in enumerate(data) if isinstance(x, dict) and {"name", "quote"} <= x.keys()))
+        regions = list(dict.fromkeys(at["region"] for at in npc["at"]))
+        where = " and ".join(regions) if len(regions) < 3 else f"{len(npc['at'])} places"
+        found.append({"slug": link.split("/")[-1], "name": page.title(), "level": None,
+                      "region": " · ".join(filter(None, [npc.get("title"), where])), "kind": "npc", "url": SITE + link,
+                      "places": [{"name": at["region"], "at": at["at"]} for at in npc["at"]], "fallback": "minecraft:emerald",
+                      "drops": sells})
     return found
 
 
@@ -577,7 +616,9 @@ def main():
     cooked, not_cooked = cooking_recipes(site, problems, mismatches)
     recipes += bombs + cooked + masterwork_recipes(site, recipes, problems) + seller_recipes(site, problems)
     used = list(dict.fromkeys(i for r in recipes for i in [r["makes"], *(m for m, _ in r["from"])]))
-    entries = {link: item_entry(site, link) for link in dict.fromkeys([*used, *items])}
+    npcs = shops(site, problems)
+    sold = {item for npc in npcs for item, _ in npc["drops"]}
+    entries = {link: item_entry(site, link) for link in dict.fromkeys([*used, *items, *sorted(sold)])}
     results = {r["makes"] for r in recipes}
     # Pages name what an item is used for, so a recipe that is missing above shows up here.
     for link, entry in entries.items():
@@ -589,32 +630,33 @@ def main():
 
     order = list(RARITIES.values()) + ["not_listed"]
     dropped = {item for mob in mobs.values() for item in mob["drops"]}
-    items.update({link: entries[link]["name"] for link in used})
-    shown = dropped | set(used)
+    items.update({link: entries[link]["name"] for link in [*used, *sold]})
+    shown = dropped | set(used) | sold
     unused = sorted(items[i] for i in items if i not in shown)
     result = {
         "source": SITE + "/wiki",
         "read": datetime.date.today().isoformat(),
         "items": sorted(({"slug": slug(i), "name": items[i], "url": SITE + i,
                           "fallback": fallback(items[i], ITEM_ICONS, "paper"),
-                          **({} if i in dropped or i in results else {"sources": sources_of(site, entries[i])})} for i in shown), key=lambda x: x["slug"]),
+                          **({} if i in dropped | results | sold else {"sources": sources_of(site, entries[i])})} for i in shown), key=lambda x: x["slug"]),
         "mobs": [dict(mob, fallback=fallback(mob["name"], MOB_ICONS, "name_tag"),
                       drops=[{"item": slug(i), "rarity": r, "odds": o}
                              for i, (r, o) in sorted(mob["drops"].items(), key=lambda d: (order.index(d[1][0]), slug(d[0])))])
                  for mob in sorted(mobs.values(), key=lambda m: m["slug"])],
+        "npcs": [dict(npc, drops=[{"item": slug(i), "rarity": "sold", "odds": price} for i, price in npc["drops"]]) for npc in npcs],
         "bossesWithoutDrops": missing,
         "recipes": [dict(r, makes=slug(r["makes"]), **{"from": [{"item": slug(i), "count": n} for i, n in r["from"]]})
                     for r in recipes],
     }
-    for kind in ("items", "mobs"):
-        slugs = [x["slug"] for x in result[kind]]
+    for kind, listed in (("items", result["items"]), ("mobs", result["mobs"] + result["npcs"])):
+        slugs = [x["slug"] for x in listed]
         if len(slugs) != len(set(slugs)):
             raise SystemExit(f"Two {kind} have the same slug. Nothing was written.")
 
     if len(results) != len(recipes):
         raise SystemExit("Two recipes make the same item. Nothing was written.")
 
-    loose = sorted(((items[i], sources_of(site, entries[i])) for i in set(used) - dropped - results))
+    loose = sorted(((items[i], sources_of(site, entries[i])) for i in set(used) - dropped - results - sold))
     stations = list(dict.fromkeys(r["station"] for r in recipes))
     normal = [m for m in mobs.values() if m["kind"] == "mob"]
     pairs = sum(len(m["drops"]) for m in mobs.values())
@@ -622,7 +664,7 @@ def main():
         f"MineBounds wiki, read {result['read']}",
         f"Mobs: {len(normal)} (expected {EXPECTED_MOBS})" + ("" if len(normal) == EXPECTED_MOBS else "  <-- DIFFERENT"),
         f"Bosses: {len(boss_info)} ({', '.join(name for name, _ in boss_info.values())})",
-        f"Unique items: {len(shown)} ({len(dropped)} dropped, {len(shown - dropped)} only in recipes)",
+        f"Unique items: {len(shown)} ({len(dropped)} dropped, {len(shown - dropped)} only made or sold)",
         f"Mob and item pairs: {pairs} ({sum(len(m['drops']) for m in normal)} from mobs, "
         f"{pairs - sum(len(m['drops']) for m in normal)} from bosses)",
         f"Rows in the drops page's table: {len(table)}; in the table but dropped by no mob or boss page: "
@@ -635,9 +677,11 @@ def main():
         f"Mobs and bosses without coordinates on the wiki: "
         + (", ".join(sorted(m["name"] for m in mobs.values() if not m["places"])) or "none"),
         f"Recipes: {len(recipes)} (" + ", ".join(f"{sum(r['station'] == s for r in recipes)} {s}" for s in stations) + ")",
+        f"NPC shops: {len(npcs)} (" + ", ".join(f"{npc['name']} {len({i for i, _ in npc['drops']})}" for npc in npcs)
+        + f"), {len(sold)} items",
         f"Bombs without a recipe: {', '.join(no_bomb) or 'none'}",
         f"Food that isn't cooked from raw food: {', '.join(not_cooked) or 'none'}",
-        f"Materials that no mob drops and no recipe makes: {len(loose)}",
+        f"Materials that no mob drops, no NPC sells and no recipe makes: {len(loose)}",
         *(f"  {name}: {' '.join(how) or 'THE WIKI DOES NOT SAY'}" for name, how in loose),
         f"Items left out because nothing drops them and no recipe has them: {', '.join(unused) or 'none'}",
         f"Mismatches between mob or boss pages and item pages: {len(mismatches)}",

@@ -41,7 +41,7 @@ public final class CoreCheck {
 
 	private static void bundled(DropData data) {
 		// 117 mobs on the wiki when this was written, plus bosses.
-		check("mobs: " + data.mobs().size(), data.mobs().size() >= 117);
+		check("mobs: " + data.mobs().size(), data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.MOB).count() >= 117);
 
 		DropItem ash = data.items().stream().filter(item -> item.name().equals("Mystic Ash")).findFirst().orElseThrow();
 		check("Mystic Ash Common", mobs(data, ash, Rarity.COMMON).equals(
@@ -84,6 +84,13 @@ public final class CoreCheck {
 		check("a cooked food", needs(recipe(data, "Salmon")).equals("1 Raw Salmon"));
 		check("a Masterwork plating", needs(recipe(data, "Masterwork Copper Plating")).equals("1 Copper Plating"));
 		check("a trap", needs(recipe(data, "Bug Net")).equals("2 Coarse Hair, 1 Trampled Branch"));
+		check("bought, not made", data.recipeFor(data.item("basic_thread")) == null);
+		Drop thread = data.mobsThatDrop(data.item("basic_thread")).getFirst();
+		check("Basic Thread is sold: " + thread, thread.mob().name().equals("Hela") && thread.rarity() == Rarity.SOLD
+				&& thread.odds().equals("1,000 Gems") && thread.mob().region().equals("Tailor · Wardenfall")
+				&& thread.mob().places().getFirst().coordinates().equals("-46, 117, 287"));
+		check("every shop has a place", data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.NPC)
+				.filter(npc -> !npc.places().isEmpty() && !data.dropsOf(npc).isEmpty()).count() == 8);
 		check("no recipe for a drop", data.recipeFor(data.item("mystic_ash")) == null);
 	}
 
@@ -146,7 +153,7 @@ public final class CoreCheck {
 				{"items":[{"slug":"ok","name":"Ok"},{"slug":"Bad Slug","name":"x"},7],
 				 "mobs":[{"slug":"m","name":"M","level":null,"region":null,"places":[{"name":"P","at":[1,2]},{"name":"Q","at":[1,-2,3]}],"drops":[
 				   {"item":"ok","rarity":"rare"},{"item":"gone","rarity":"rare"},{"item":"ok","rarity":"mythic"}]}],
-				 "recipes":[{"makes":"ok","count":1,"station":"S","from":[{"item":"gone","count":1}]},
+				 "npcs":[],"recipes":[{"makes":"ok","count":1,"station":"S","from":[{"item":"gone","count":1}]},
 				   {"makes":"ok","count":1,"station":"S","from":[]},{"makes":"ok","count":1,"station":"S","from":[{"item":"ok","count":0}]},
 				   {"makes":"ok","count":2,"station":"S","from":[{"item":"ok","count":3}]}]}
 				"""), warnings::add);

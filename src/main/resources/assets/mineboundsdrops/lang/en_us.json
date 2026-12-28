@@ -1,7 +1,7 @@
 {
   "key.category.mineboundsdrops.main": "MineBounds Drops",
   "key.mineboundsdrops.lookup": "Show drops and recipe of hovered item",
-  "mineboundsdrops.category.item": "Mob Drops",
+  "mineboundsdrops.category.item": "Where to Get It",
   "mineboundsdrops.category.recipe": "MineBounds Recipes",
-  "mineboundsdrops.category.mob": "Mob's Full Drop List"
+  "mineboundsdrops.category.mob": "Full List of Items"
 }

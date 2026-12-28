@@ -7,6 +7,8 @@ public enum Rarity {
 	RARE("rare", "Rare", 0xFF1F4FAF),
 	VERY_RARE("very_rare", "Very Rare", 0xFF7A1FA2),
 	EXTREMELY_RARE("extremely_rare", "Extremely Rare", 0xFFA84300),
+	/** Not a drop: an NPC sells it, and the odds are its price. */
+	SOLD("sold", "Sold here", 0xFF8A6A00),
 	/** The wiki names the drop but not how rare it is, as on some boss pages. */
 	NOT_LISTED("not_listed", "Rarity not listed", 0xFF6A6A6A);
 

@@ -4,6 +4,7 @@ import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.Place;
+import io.github.mineboundsdrops.core.Rarity;
 import java.util.List;
 import java.util.function.Function;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -70,21 +71,30 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		this.rowHeight = rowHeight;
 	}
 
-	/** "Mob Drops": every mob that drops one item. */
+	/** "Where to Get It": every mob that drops one item, and before them every NPC that sells it. */
 	static DropCategory<DropItem, Mob> ofItem(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.ITEM_PAGES, "mineboundsdrops.category.item",
 				gui.createDrawableItemStack(new ItemStack(Items.ZOMBIE_HEAD)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
-				page -> page.rows().isEmpty() ? "No mob drops it" : "Dropped by " + page.rows().size()
-						+ (page.rows().size() == 1 ? " mob" : " mobs"),
+				DropCategory::sources,
 				drop -> drop.mob().level() > 0 ? "Lv " + drop.mob().level() : "",
-				drop -> drop.mob().region().isEmpty() && drop.mob().boss() ? "Boss" : drop.mob().region(), 24, 30);
+				drop -> drop.mob().region().isEmpty() && drop.mob().kind() == Mob.Kind.BOSS ? "Boss" : drop.mob().region(), 24, 30);
 	}
 
-	/** Everything that one mob drops. */
+	/** Everything that one mob drops or one NPC sells. */
 	static DropCategory<Mob, DropItem> ofMob(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.MOB_PAGES, "mineboundsdrops.category.mob",
 				gui.createDrawableItemStack(new ItemStack(Items.CHEST)), WikiIngredient.MOB, WikiIngredient.ITEM, Drop::item,
 				page -> page.subject().place(), drop -> "", drop -> "", 34, 20);
+	}
+
+	/** Such as "Sold by Hela · Dropped by 8 mobs". */
+	private static String sources(DropPage<DropItem> page) {
+		List<String> sellers = page.rows().stream().filter(drop -> drop.rarity() == Rarity.SOLD)
+				.map(drop -> drop.mob().name()).distinct().toList();
+		long mobs = page.rows().stream().filter(drop -> drop.rarity() != Rarity.SOLD).count();
+		String sold = sellers.isEmpty() ? "" : "Sold by " + String.join(" and ", sellers);
+		String dropped = mobs == 0 ? "" : "Dropped by " + mobs + (mobs == 1 ? " mob" : " mobs");
+		return sold.isEmpty() && dropped.isEmpty() ? "No mob drops it" : sold + (sold.isEmpty() || dropped.isEmpty() ? "" : " · ") + dropped;
 	}
 
 	@Override
@@ -144,8 +154,9 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 					.add(linked.getIngredientType(), link.apply(drop))
 					// The whole row can be clicked, not only the icon.
 					.setHoverPadding(above - 1, above, 1, WIDTH - DropList.BAR - 20)
-					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal("Drop rarity: "
-							+ drop.rarity().label() + (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
+					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal(
+							drop.rarity() == Rarity.SOLD ? "Price: " + drop.odds() : "Drop rarity: " + drop.rarity().label()
+									+ (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
 		}
 	}
 

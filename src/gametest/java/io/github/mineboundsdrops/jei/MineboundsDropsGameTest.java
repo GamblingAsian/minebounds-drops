@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import io.github.mineboundsdrops.core.Rarity;
 import io.github.mineboundsdrops.core.Recipe;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -313,8 +314,32 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.waitTicks(5);
 		context.takeScreenshot("bought-material-tooltip");
 		click();
-		expectPage("a material that nothing drops says how to get it", item("Basic Thread"));
+		expectPage("a sold material opens its page", item("Basic Thread"));
+		check("Hela sells it: " + rows(), rows().size() == 1 && rows().getFirst().mob().name().equals("Hela"));
 		context.takeScreenshot("bought-material");
+		moveToRow(0, 90);
+		context.waitTicks(5);
+		context.takeScreenshot("npc-tooltip");
+		click();
+		expectPage("clicking an NPC opens the shop", mob("Hela"));
+		closeAll();
+
+		for (String name : List.of("Melanie", "Jasper", "Hubert")) {
+			openInventory();
+			show(WikiIngredient.MOB_TYPE, mob(name));
+			context.waitTicks(3);
+			context.takeScreenshot("shop-" + name.toLowerCase(java.util.Locale.ROOT));
+			closeAll();
+		}
+
+		DropItem both = MineboundsJeiPlugin.DATA.items().stream().filter(item -> !MineboundsJeiPlugin.DATA.mobsThatDrop(item).isEmpty()
+				&& MineboundsJeiPlugin.DATA.mobsThatDrop(item).getFirst().rarity() == Rarity.SOLD
+				&& MineboundsJeiPlugin.DATA.mobsThatDrop(item).getLast().rarity() != Rarity.SOLD)
+				.findFirst().orElseThrow();
+		openInventory();
+		show(WikiIngredient.ITEM_TYPE, both);
+		context.waitTicks(3);
+		context.takeScreenshot("sold-and-dropped");
 		closeAll();
 
 		openInventory();
@@ -330,7 +355,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.takeScreenshot("material-uses");
 		closeAll();
 
-		for (String name : List.of("Elementalist's Bow", "Animated Weave", "Shard Bomb", "Masterwork Copper Plating", "Stabilized Core Lv. I")) {
+		for (String name : List.of("Elementalist's Bow", "Animated Weave", "Shard Bomb", "Masterwork Copper Plating", "Raw Salmon")) {
 			openInventory();
 			show(WikiIngredient.ITEM_TYPE, item(name));
 			context.waitTicks(3);

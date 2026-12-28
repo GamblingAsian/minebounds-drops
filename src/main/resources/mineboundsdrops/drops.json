@@ -45,13 +45,16 @@
    "fallback": "minecraft:iron_ingot"
   },
   {
+   "slug": "advanced_spellslinger",
+   "name": "Advanced Spellslinger",
+   "url": "https://minebounds.com/wiki/items/advanced_spellslinger",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
    "slug": "advanced_thread",
    "name": "Advanced Thread",
    "url": "https://minebounds.com/wiki/items/advanced_thread",
-   "fallback": "minecraft:string",
-   "sources": [
-    "Sold by Hela: 1 for 10,000 Gems"
-   ]
+   "fallback": "minecraft:string"
   },
   {
    "slug": "adventurer_bow",
@@ -138,6 +141,24 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "armorers_blade",
+   "name": "Armorer's Blade",
+   "url": "https://minebounds.com/wiki/items/armorers_blade",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "armorers_bow",
+   "name": "Armorer's Bow",
+   "url": "https://minebounds.com/wiki/items/armorers_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "armorers_spellslinger",
+   "name": "Armorer's Spellslinger",
+   "url": "https://minebounds.com/wiki/items/armorers_spellslinger",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
    "slug": "arrow",
    "name": "Arrow",
    "url": "https://minebounds.com/wiki/items/arrow",
@@ -153,10 +174,7 @@
    "slug": "artisan_thread",
    "name": "Artisan Thread",
    "url": "https://minebounds.com/wiki/items/artisan_thread",
-   "fallback": "minecraft:string",
-   "sources": [
-    "Sold by Hela: 1 for 100,000 Gems"
-   ]
+   "fallback": "minecraft:string"
   },
   {
    "slug": "artisan_zombie_club",
@@ -171,6 +189,12 @@
    "fallback": "minecraft:heart_of_the_sea"
   },
   {
+   "slug": "astronautoutfit_chestplate",
+   "name": "Astronaut Chestplate",
+   "url": "https://minebounds.com/wiki/items/astronautoutfit_chestplate",
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
    "slug": "auctioneers_orb",
    "name": "Auctioneer's Orb",
    "url": "https://minebounds.com/wiki/items/auctioneers_orb",
@@ -183,6 +207,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "ballista_bolts",
+   "name": "Ballista Bolt",
+   "url": "https://minebounds.com/wiki/items/ballista_bolts",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "basalt_basher",
    "name": "Basalt Basher",
    "url": "https://minebounds.com/wiki/items/basalt_basher",
@@ -192,10 +222,7 @@
    "slug": "basic_thread",
    "name": "Basic Thread",
    "url": "https://minebounds.com/wiki/items/basic_thread",
-   "fallback": "minecraft:string",
-   "sources": [
-    "Sold by Hela: 1 for 1,000 Gems"
-   ]
+   "fallback": "minecraft:string"
   },
   {
    "slug": "basilisk_skin",
@@ -364,6 +391,36 @@
    "name": "Bonetooth Blade",
    "url": "https://minebounds.com/wiki/items/bonetooth_blade",
    "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "booster_combat_xp",
+   "name": "Combat Experience Booster",
+   "url": "https://minebounds.com/wiki/items/booster_combat_xp",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "booster_mutations",
+   "name": "Mutation Booster",
+   "url": "https://minebounds.com/wiki/items/booster_mutations",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "booster_sell",
+   "name": "Sell Booster",
+   "url": "https://minebounds.com/wiki/items/booster_sell",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "booster_shards",
+   "name": "Shards Booster",
+   "url": "https://minebounds.com/wiki/items/booster_shards",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
+   "slug": "booster_xp",
+   "name": "Experience Booster",
+   "url": "https://minebounds.com/wiki/items/booster_xp",
+   "fallback": "minecraft:paper"
   },
   {
    "slug": "bottled_bee",
@@ -714,6 +771,12 @@
    "fallback": "minecraft:iron_nugget"
   },
   {
+   "slug": "copper_sword",
+   "name": "Copper Sword",
+   "url": "https://minebounds.com/wiki/items/copper_sword",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "cracked_gale_flakes",
    "name": "Cracked Gale Flakes",
    "url": "https://minebounds.com/wiki/items/cracked_gale_flakes",
@@ -900,6 +963,12 @@
    "fallback": "minecraft:amethyst_shard"
   },
   {
+   "slug": "crystal_extractor",
+   "name": "Crystal Extractor",
+   "url": "https://minebounds.com/wiki/items/crystal_extractor",
+   "fallback": "minecraft:amethyst_shard"
+  },
+  {
    "slug": "crystal_mould",
    "name": "Crystal Mould",
    "url": "https://minebounds.com/wiki/items/crystal_mould",
@@ -922,6 +991,12 @@
    "name": "Cursed Flask",
    "url": "https://minebounds.com/wiki/items/cursed_flask",
    "fallback": "minecraft:potion"
+  },
+  {
+   "slug": "cyberoutfit_chestplate",
+   "name": "Cyberpunk Chestplate",
+   "url": "https://minebounds.com/wiki/items/cyberoutfit_chestplate",
+   "fallback": "minecraft:iron_trapdoor"
   },
   {
    "slug": "dead_mans_dagger",
@@ -978,6 +1053,12 @@
    "fallback": "minecraft:rabbit_hide"
   },
   {
+   "slug": "diamond_sword",
+   "name": "Diamond Sword",
+   "url": "https://minebounds.com/wiki/items/diamond_sword",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
    "slug": "diamond_tipped_arrow",
    "name": "Diamond Tipped Arrow",
    "url": "https://minebounds.com/wiki/items/diamond_tipped_arrow",
@@ -1005,6 +1086,12 @@
    "slug": "driftwood",
    "name": "Driftwood",
    "url": "https://minebounds.com/wiki/items/driftwood",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "drop_cage",
+   "name": "Drop Cage",
+   "url": "https://minebounds.com/wiki/items/drop_cage",
    "fallback": "minecraft:paper"
   },
   {
@@ -1242,6 +1329,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "fish_pot",
+   "name": "Fish Pot",
+   "url": "https://minebounds.com/wiki/items/fish_pot",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "flamewraith_staff",
    "name": "Flamewraith Staff",
    "url": "https://minebounds.com/wiki/items/flamewraith_staff",
@@ -1296,13 +1389,226 @@
    "fallback": "minecraft:crossbow"
   },
   {
+   "slug": "fruit_apple",
+   "name": "Apple",
+   "url": "https://minebounds.com/wiki/items/fruit_apple",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_banana",
+   "name": "Banana",
+   "url": "https://minebounds.com/wiki/items/fruit_banana",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_blackberries",
+   "name": "Blackberries",
+   "url": "https://minebounds.com/wiki/items/fruit_blackberries",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_blueberries",
+   "name": "Blueberries",
+   "url": "https://minebounds.com/wiki/items/fruit_blueberries",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_cherry",
+   "name": "Cherries",
+   "url": "https://minebounds.com/wiki/items/fruit_cherry",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_coconut",
+   "name": "Coconut",
+   "url": "https://minebounds.com/wiki/items/fruit_coconut",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_cranberries",
+   "name": "Cranberries",
+   "url": "https://minebounds.com/wiki/items/fruit_cranberries",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_apple",
+   "name": "Golden Apple",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_apple",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_banana",
+   "name": "Golden Banana",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_banana",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_blackberries",
+   "name": "Golden Blackberries",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_blackberries",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_blueberries",
+   "name": "Golden Blueberries",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_blueberries",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_cherry",
+   "name": "Golden Cherries",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_cherry",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_coconut",
+   "name": "Golden Coconut",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_coconut",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_cranberries",
+   "name": "Golden Cranberries",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_cranberries",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_grapes",
+   "name": "Golden Grapes",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_grapes",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_guava",
+   "name": "Golden Guava",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_guava",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_kiwi",
+   "name": "Golden Kiwi",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_kiwi",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_lemon",
+   "name": "Golden Lemon",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_lemon",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_lime",
+   "name": "Golden Lime",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_lime",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_mango",
+   "name": "Golden Mango",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_mango",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_orange",
+   "name": "Golden Orange",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_orange",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_papaya",
+   "name": "Golden Papaya",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_papaya",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_peach",
+   "name": "Golden Peach",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_peach",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_pineapple",
+   "name": "Golden Pineapple",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_pineapple",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_golden_plum",
+   "name": "Golden Plum",
+   "url": "https://minebounds.com/wiki/items/fruit_golden_plum",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_grapes",
+   "name": "Grapes",
+   "url": "https://minebounds.com/wiki/items/fruit_grapes",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_guava",
+   "name": "Guava",
+   "url": "https://minebounds.com/wiki/items/fruit_guava",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_kiwi",
+   "name": "Kiwi",
+   "url": "https://minebounds.com/wiki/items/fruit_kiwi",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_lemon",
+   "name": "Lemon",
+   "url": "https://minebounds.com/wiki/items/fruit_lemon",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_lime",
+   "name": "Lime",
+   "url": "https://minebounds.com/wiki/items/fruit_lime",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_mango",
+   "name": "Mango",
+   "url": "https://minebounds.com/wiki/items/fruit_mango",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_orange",
+   "name": "Orange",
+   "url": "https://minebounds.com/wiki/items/fruit_orange",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_papaya",
+   "name": "Papaya",
+   "url": "https://minebounds.com/wiki/items/fruit_papaya",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_peach",
+   "name": "Peach",
+   "url": "https://minebounds.com/wiki/items/fruit_peach",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_pineapple",
+   "name": "Pineapple",
+   "url": "https://minebounds.com/wiki/items/fruit_pineapple",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "fruit_plum",
+   "name": "Plum",
+   "url": "https://minebounds.com/wiki/items/fruit_plum",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "fuse_cord",
    "name": "Fuse Cord",
    "url": "https://minebounds.com/wiki/items/fuse_cord",
-   "fallback": "minecraft:string",
-   "sources": [
-    "Sold by Boomer: 1 for 500 Gems"
-   ]
+   "fallback": "minecraft:string"
   },
   {
    "slug": "gem_bag",
@@ -1339,6 +1645,12 @@
    "name": "Gilded Auctioneer's Orb",
    "url": "https://minebounds.com/wiki/items/gilded_auctioneers_orb",
    "fallback": "minecraft:ender_pearl"
+  },
+  {
+   "slug": "gilded_sword",
+   "name": "Gilded Sword",
+   "url": "https://minebounds.com/wiki/items/gilded_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "glass_bottle",
@@ -1393,6 +1705,12 @@
    ]
   },
   {
+   "slug": "greater_pet_candy",
+   "name": "Greater Pet Candy",
+   "url": "https://minebounds.com/wiki/items/greater_pet_candy",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "greater_pet_tonic",
    "name": "Greater Pet Tonic",
    "url": "https://minebounds.com/wiki/items/greater_pet_tonic",
@@ -1423,6 +1741,18 @@
    "fallback": "minecraft:nether_wart"
   },
   {
+   "slug": "heavy_arrow",
+   "name": "Heavy Arrow",
+   "url": "https://minebounds.com/wiki/items/heavy_arrow",
+   "fallback": "minecraft:arrow"
+  },
+  {
+   "slug": "heavy_ballista_bolt",
+   "name": "Heavy Ballista Bolt",
+   "url": "https://minebounds.com/wiki/items/heavy_ballista_bolt",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "heavy_bow",
    "name": "Heavy Bow",
    "url": "https://minebounds.com/wiki/items/heavy_bow",
@@ -1433,6 +1763,12 @@
    "name": "Heavy Counterweight",
    "url": "https://minebounds.com/wiki/items/heavy_counterweight",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "heavy_crossbow",
+   "name": "Heavy Crossbow",
+   "url": "https://minebounds.com/wiki/items/heavy_crossbow",
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "hidden_weight",
@@ -1483,6 +1819,12 @@
    "fallback": "minecraft:iron_ingot"
   },
   {
+   "slug": "hunting_bow",
+   "name": "Hunting Bow",
+   "url": "https://minebounds.com/wiki/items/hunting_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "igneous_shell",
    "name": "Igneous Shell",
    "url": "https://minebounds.com/wiki/items/igneous_shell",
@@ -1531,6 +1873,18 @@
    "fallback": "minecraft:iron_nugget"
   },
   {
+   "slug": "iron_sword",
+   "name": "Iron Sword",
+   "url": "https://minebounds.com/wiki/items/iron_sword",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "iron_tipped_arrow",
+   "name": "Iron Tipped Arrow",
+   "url": "https://minebounds.com/wiki/items/iron_tipped_arrow",
+   "fallback": "minecraft:arrow"
+  },
+  {
    "slug": "jagged_bone",
    "name": "Jagged Bone",
    "url": "https://minebounds.com/wiki/items/jagged_bone",
@@ -1559,6 +1913,12 @@
    "name": "Leech Ray Fillet",
    "url": "https://minebounds.com/wiki/items/leech_ray_fillet",
    "fallback": "minecraft:cooked_beef"
+  },
+  {
+   "slug": "lesser_pet_candy",
+   "name": "Lesser Pet Candy",
+   "url": "https://minebounds.com/wiki/items/lesser_pet_candy",
+   "fallback": "minecraft:paper"
   },
   {
    "slug": "lesser_pet_tonic",
@@ -1657,6 +2017,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "master_spellslinger",
+   "name": "Master Spellslinger",
+   "url": "https://minebounds.com/wiki/items/master_spellslinger",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
    "slug": "merchants_bond",
    "name": "Merchant's Bond",
    "url": "https://minebounds.com/wiki/items/merchants_bond",
@@ -1709,6 +2075,12 @@
    "name": "Muddy Fang",
    "url": "https://minebounds.com/wiki/items/muddy_fang",
    "fallback": "minecraft:bone"
+  },
+  {
+   "slug": "mutation_scraper",
+   "name": "Mutation Scraper",
+   "url": "https://minebounds.com/wiki/items/mutation_scraper",
+   "fallback": "minecraft:paper"
   },
   {
    "slug": "myre_bow",
@@ -1775,6 +2147,12 @@
    "name": "Netherite Scraps",
    "url": "https://minebounds.com/wiki/items/netherite_scraps",
    "fallback": "minecraft:iron_nugget"
+  },
+  {
+   "slug": "netherite_sword",
+   "name": "Netherite Sword",
+   "url": "https://minebounds.com/wiki/items/netherite_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "netherite_tipped_arrow",
@@ -1879,6 +2257,30 @@
    "fallback": "minecraft:chest"
   },
   {
+   "slug": "pet_incubator",
+   "name": "Pet Incubator",
+   "url": "https://minebounds.com/wiki/items/pet_incubator",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "pet_incubator_accelerator",
+   "name": "Incubator Accelerator",
+   "url": "https://minebounds.com/wiki/items/pet_incubator_accelerator",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "pet_kibble",
+   "name": "Pet Kibble",
+   "url": "https://minebounds.com/wiki/items/pet_kibble",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "pet_pod",
+   "name": "Pet Pod",
+   "url": "https://minebounds.com/wiki/items/pet_pod",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "phantom_bow",
    "name": "Phantom Bow",
    "url": "https://minebounds.com/wiki/items/phantom_bow",
@@ -1925,6 +2327,12 @@
    "name": "Pirate Sash",
    "url": "https://minebounds.com/wiki/items/pirate_sash",
    "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "pirateoutfit_chestplate",
+   "name": "Pirate Chestplate",
+   "url": "https://minebounds.com/wiki/items/pirateoutfit_chestplate",
+   "fallback": "minecraft:iron_trapdoor"
   },
   {
    "slug": "pit_fall",
@@ -2383,6 +2791,12 @@
    ]
   },
   {
+   "slug": "recurve_bow",
+   "name": "Recurve Bow",
+   "url": "https://minebounds.com/wiki/items/recurve_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "refined_archery_potion",
    "name": "Refined Archery Potion",
    "url": "https://minebounds.com/wiki/items/refined_archery_potion",
@@ -2501,6 +2915,12 @@
    "name": "Regrowth Stone",
    "url": "https://minebounds.com/wiki/items/regrowth_stone",
    "fallback": "minecraft:stone"
+  },
+  {
+   "slug": "reinforced_crossbow",
+   "name": "Reinforced Crossbow",
+   "url": "https://minebounds.com/wiki/items/reinforced_crossbow",
+   "fallback": "minecraft:crossbow"
   },
   {
    "slug": "reinforced_zombie_club",
@@ -2851,6 +3271,12 @@
    "fallback": "minecraft:leather"
   },
   {
+   "slug": "reinforcement_sheepskin_plating",
+   "name": "Sheepskin Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_sheepskin_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
    "slug": "reinforcement_slimestone_weave",
    "name": "Slimestone Weave",
    "url": "https://minebounds.com/wiki/items/reinforcement_slimestone_weave",
@@ -2887,10 +3313,22 @@
    "fallback": "minecraft:stone"
   },
   {
+   "slug": "resin_bow",
+   "name": "Resin Bow",
+   "url": "https://minebounds.com/wiki/items/resin_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
    "slug": "resin_mould",
    "name": "Resin Mould",
    "url": "https://minebounds.com/wiki/items/resin_mould",
    "fallback": "minecraft:brick"
+  },
+  {
+   "slug": "resin_sword",
+   "name": "Resin Sword",
+   "url": "https://minebounds.com/wiki/items/resin_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "reverberance",
@@ -3025,6 +3463,12 @@
    "fallback": "minecraft:iron_ingot"
   },
   {
+   "slug": "simple_crossbow",
+   "name": "Simple Crossbow",
+   "url": "https://minebounds.com/wiki/items/simple_crossbow",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "simple_fletching_steel",
    "name": "Simple Fletching Steel",
    "url": "https://minebounds.com/wiki/items/simple_fletching_steel",
@@ -3047,6 +3491,12 @@
    "name": "Simple Mending Steel",
    "url": "https://minebounds.com/wiki/items/simple_mending_steel",
    "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "simple_spellslinger",
+   "name": "Simple Spellslinger",
+   "url": "https://minebounds.com/wiki/items/simple_spellslinger",
+   "fallback": "minecraft:blaze_rod"
   },
   {
    "slug": "simple_zombie_club",
@@ -3091,6 +3541,12 @@
    "fallback": "minecraft:mace"
   },
   {
+   "slug": "specimen_case",
+   "name": "Specimen Case",
+   "url": "https://minebounds.com/wiki/items/specimen_case",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "spectral_cloth",
    "name": "Spectral Cloth",
    "url": "https://minebounds.com/wiki/items/spectral_cloth",
@@ -3130,37 +3586,25 @@
    "slug": "stabilized_core_1",
    "name": "Stabilized Core Lv. I",
    "url": "https://minebounds.com/wiki/items/stabilized_core_1",
-   "fallback": "minecraft:heart_of_the_sea",
-   "sources": [
-    "Sold by Ol'dur: 5 for 500 MineBucks",
-    "Percy in Wardenfall makes it from an",
-    "Unstable Core Lv. I, but most of them",
-    "crack"
-   ]
+   "fallback": "minecraft:heart_of_the_sea"
   },
   {
    "slug": "stabilized_core_2",
    "name": "Stabilized Core Lv. II",
    "url": "https://minebounds.com/wiki/items/stabilized_core_2",
-   "fallback": "minecraft:heart_of_the_sea",
-   "sources": [
-    "Sold by Ol'dur: 5 for 500 MineBucks",
-    "Percy in Wardenfall makes it from an",
-    "Unstable Core Lv. II, but most of them",
-    "crack"
-   ]
+   "fallback": "minecraft:heart_of_the_sea"
   },
   {
    "slug": "stabilized_core_3",
    "name": "Stabilized Core Lv. III",
    "url": "https://minebounds.com/wiki/items/stabilized_core_3",
-   "fallback": "minecraft:heart_of_the_sea",
-   "sources": [
-    "Sold by Ol'dur: 5 for 750 MineBucks",
-    "Percy in Wardenfall makes it from an",
-    "Unstable Core Lv. III, but most of them",
-    "crack"
-   ]
+   "fallback": "minecraft:heart_of_the_sea"
+  },
+  {
+   "slug": "stabilized_core_4",
+   "name": "Stabilized Core Lv. IV",
+   "url": "https://minebounds.com/wiki/items/stabilized_core_4",
+   "fallback": "minecraft:heart_of_the_sea"
   },
   {
    "slug": "star_flower",
@@ -3185,6 +3629,12 @@
    "name": "Stolen Goods",
    "url": "https://minebounds.com/wiki/items/stolen_goods",
    "fallback": "minecraft:bundle"
+  },
+  {
+   "slug": "stone_sword",
+   "name": "Stone Sword",
+   "url": "https://minebounds.com/wiki/items/stone_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "stonecutters_mining_contract",
@@ -3355,6 +3805,30 @@
    "fallback": "minecraft:ender_pearl"
   },
   {
+   "slug": "trainers_ash",
+   "name": "Trainer's Ash",
+   "url": "https://minebounds.com/wiki/items/trainers_ash",
+   "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "trainers_bow",
+   "name": "Trainer's Bow",
+   "url": "https://minebounds.com/wiki/items/trainers_bow",
+   "fallback": "minecraft:bow"
+  },
+  {
+   "slug": "trainers_spellslinger",
+   "name": "Trainer's Spellslinger",
+   "url": "https://minebounds.com/wiki/items/trainers_spellslinger",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
+   "slug": "trainers_staff",
+   "name": "Trainer's Staff",
+   "url": "https://minebounds.com/wiki/items/trainers_staff",
+   "fallback": "minecraft:blaze_rod"
+  },
+  {
    "slug": "trampled_branch",
    "name": "Trampled Branch",
    "url": "https://minebounds.com/wiki/items/trampled_branch",
@@ -3371,6 +3845,12 @@
    "name": "Tropical Fish",
    "url": "https://minebounds.com/wiki/items/tropical_fish",
    "fallback": "minecraft:tropical_fish"
+  },
+  {
+   "slug": "twin_chisel",
+   "name": "Twin Chisel",
+   "url": "https://minebounds.com/wiki/items/twin_chisel",
+   "fallback": "minecraft:paper"
   },
   {
    "slug": "twin_fang",
@@ -3605,6 +4085,12 @@
    "name": "Witch's Compound",
    "url": "https://minebounds.com/wiki/items/witchs_compound",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "wooden_sword",
+   "name": "Wooden Sword",
+   "url": "https://minebounds.com/wiki/items/wooden_sword",
+   "fallback": "minecraft:iron_sword"
   },
   {
    "slug": "wyrm_tooth",
@@ -16289,6 +16775,886 @@
     }
    ],
    "fallback": "minecraft:zombie_head"
+  }
+ ],
+ "npcs": [
+  {
+   "slug": "c_136",
+   "name": "C-136",
+   "level": null,
+   "region": "Armory · Wardenfall and Desert",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/c_136",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      59,
+      117,
+      346
+     ]
+    },
+    {
+     "name": "Desert",
+     "at": [
+      -564,
+      93,
+      -280
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "trainers_ash",
+     "rarity": "sold",
+     "odds": "25 Gems"
+    },
+    {
+     "item": "arrow",
+     "rarity": "sold",
+     "odds": "16 for 50 Gems"
+    },
+    {
+     "item": "heavy_arrow",
+     "rarity": "sold",
+     "odds": "16 for 150 Gems"
+    },
+    {
+     "item": "iron_tipped_arrow",
+     "rarity": "sold",
+     "odds": "16 for 350 Gems"
+    },
+    {
+     "item": "reinforcement_sheepskin_plating",
+     "rarity": "sold",
+     "odds": "500 Gems"
+    },
+    {
+     "item": "trainers_bow",
+     "rarity": "sold",
+     "odds": "500 Gems"
+    },
+    {
+     "item": "trainers_spellslinger",
+     "rarity": "sold",
+     "odds": "500 Gems"
+    },
+    {
+     "item": "wooden_sword",
+     "rarity": "sold",
+     "odds": "500 Gems"
+    },
+    {
+     "item": "ballista_bolts",
+     "rarity": "sold",
+     "odds": "16 for 800 Gems"
+    },
+    {
+     "item": "stone_sword",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "heavy_ballista_bolt",
+     "rarity": "sold",
+     "odds": "16 for 4,000 Gems"
+    },
+    {
+     "item": "copper_sword",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "simple_crossbow",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "trainers_staff",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "gilded_sword",
+     "rarity": "sold",
+     "odds": "10,000 Gems"
+    },
+    {
+     "item": "hunting_bow",
+     "rarity": "sold",
+     "odds": "10,000 Gems"
+    },
+    {
+     "item": "simple_spellslinger",
+     "rarity": "sold",
+     "odds": "10,000 Gems"
+    },
+    {
+     "item": "iron_sword",
+     "rarity": "sold",
+     "odds": "25,000 Gems"
+    },
+    {
+     "item": "reinforced_crossbow",
+     "rarity": "sold",
+     "odds": "25,000 Gems"
+    },
+    {
+     "item": "advanced_spellslinger",
+     "rarity": "sold",
+     "odds": "40,000 Gems"
+    },
+    {
+     "item": "diamond_sword",
+     "rarity": "sold",
+     "odds": "40,000 Gems"
+    },
+    {
+     "item": "recurve_bow",
+     "rarity": "sold",
+     "odds": "40,000 Gems"
+    },
+    {
+     "item": "heavy_crossbow",
+     "rarity": "sold",
+     "odds": "75,000 Gems"
+    },
+    {
+     "item": "netherite_sword",
+     "rarity": "sold",
+     "odds": "75,000 Gems"
+    },
+    {
+     "item": "master_spellslinger",
+     "rarity": "sold",
+     "odds": "100,000 Gems"
+    },
+    {
+     "item": "resin_bow",
+     "rarity": "sold",
+     "odds": "100,000 Gems"
+    },
+    {
+     "item": "resin_sword",
+     "rarity": "sold",
+     "odds": "100,000 Gems"
+    },
+    {
+     "item": "armorers_blade",
+     "rarity": "sold",
+     "odds": "150,000 Gems"
+    },
+    {
+     "item": "armorers_bow",
+     "rarity": "sold",
+     "odds": "150,000 Gems"
+    },
+    {
+     "item": "armorers_spellslinger",
+     "rarity": "sold",
+     "odds": "150,000 Gems"
+    }
+   ]
+  },
+  {
+   "slug": "hubert",
+   "name": "Hubert",
+   "level": null,
+   "region": "Chemist · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/hubert",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      -17,
+      119,
+      329
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "booster_sell",
+     "rarity": "sold",
+     "odds": "400 MineBucks (30 minutes)"
+    },
+    {
+     "item": "booster_sell",
+     "rarity": "sold",
+     "odds": "700 MineBucks (1 hour)"
+    },
+    {
+     "item": "booster_sell",
+     "rarity": "sold",
+     "odds": "1,600 MineBucks (3 hours)"
+    },
+    {
+     "item": "booster_shards",
+     "rarity": "sold",
+     "odds": "400 MineBucks (30 minutes)"
+    },
+    {
+     "item": "booster_shards",
+     "rarity": "sold",
+     "odds": "700 MineBucks (1 hour)"
+    },
+    {
+     "item": "booster_shards",
+     "rarity": "sold",
+     "odds": "1,600 MineBucks (3 hours)"
+    },
+    {
+     "item": "booster_xp",
+     "rarity": "sold",
+     "odds": "400 MineBucks (30 minutes)"
+    },
+    {
+     "item": "booster_xp",
+     "rarity": "sold",
+     "odds": "700 MineBucks (1 hour)"
+    },
+    {
+     "item": "booster_xp",
+     "rarity": "sold",
+     "odds": "1,600 MineBucks (3 hours)"
+    },
+    {
+     "item": "booster_mutations",
+     "rarity": "sold",
+     "odds": "400 MineBucks (30 minutes)"
+    },
+    {
+     "item": "booster_mutations",
+     "rarity": "sold",
+     "odds": "700 MineBucks (1 hour)"
+    },
+    {
+     "item": "booster_mutations",
+     "rarity": "sold",
+     "odds": "1,600 MineBucks (3 hours)"
+    },
+    {
+     "item": "booster_combat_xp",
+     "rarity": "sold",
+     "odds": "400 MineBucks (30 minutes)"
+    },
+    {
+     "item": "booster_combat_xp",
+     "rarity": "sold",
+     "odds": "700 MineBucks (1 hour)"
+    },
+    {
+     "item": "booster_combat_xp",
+     "rarity": "sold",
+     "odds": "1,600 MineBucks (3 hours)"
+    }
+   ]
+  },
+  {
+   "slug": "boomer",
+   "name": "Boomer",
+   "level": null,
+   "region": "MineBombs · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/boomer",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      -42,
+      118,
+      333
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "fuse_cord",
+     "rarity": "sold",
+     "odds": "500 Gems"
+    }
+   ]
+  },
+  {
+   "slug": "hela",
+   "name": "Hela",
+   "level": null,
+   "region": "Tailor · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/hela",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      -46,
+      117,
+      287
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "basic_thread",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "advanced_thread",
+     "rarity": "sold",
+     "odds": "10,000 Gems"
+    },
+    {
+     "item": "artisan_thread",
+     "rarity": "sold",
+     "odds": "100,000 Gems"
+    },
+    {
+     "item": "astronautoutfit_chestplate",
+     "rarity": "sold",
+     "odds": "1,000 MineBucks"
+    },
+    {
+     "item": "cyberoutfit_chestplate",
+     "rarity": "sold",
+     "odds": "1,500 MineBucks"
+    },
+    {
+     "item": "pirateoutfit_chestplate",
+     "rarity": "sold",
+     "odds": "1,500 MineBucks"
+    }
+   ]
+  },
+  {
+   "slug": "oldur",
+   "name": "Ol'dur",
+   "level": null,
+   "region": "Construct · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/oldur",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      -47,
+      119,
+      255
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "crystal_extractor",
+     "rarity": "sold",
+     "odds": "50,000 Gems"
+    },
+    {
+     "item": "specimen_case",
+     "rarity": "sold",
+     "odds": "50,000 Gems"
+    },
+    {
+     "item": "twin_chisel",
+     "rarity": "sold",
+     "odds": "50,000 Gems"
+    },
+    {
+     "item": "pet_feeder",
+     "rarity": "sold",
+     "odds": "500,000 Gems + materials"
+    },
+    {
+     "item": "strongbox",
+     "rarity": "sold",
+     "odds": "500,000 Gems + materials"
+    },
+    {
+     "item": "regrowth_stone",
+     "rarity": "sold",
+     "odds": "750,000 Gems + materials"
+    },
+    {
+     "item": "ghost_mirror",
+     "rarity": "sold",
+     "odds": "1,000,000 Gems + materials"
+    },
+    {
+     "item": "magpie_charm",
+     "rarity": "sold",
+     "odds": "1,000,000 Gems + materials"
+    },
+    {
+     "item": "infinite_teleportation_crystal",
+     "rarity": "sold",
+     "odds": "500 MineBucks"
+    },
+    {
+     "item": "mutation_scraper",
+     "rarity": "sold",
+     "odds": "500 MineBucks"
+    },
+    {
+     "item": "stabilized_core_1",
+     "rarity": "sold",
+     "odds": "5 for 500 MineBucks"
+    },
+    {
+     "item": "stabilized_core_2",
+     "rarity": "sold",
+     "odds": "5 for 500 MineBucks"
+    },
+    {
+     "item": "reset_stone",
+     "rarity": "sold",
+     "odds": "750 MineBucks"
+    },
+    {
+     "item": "stabilized_core_3",
+     "rarity": "sold",
+     "odds": "5 for 750 MineBucks"
+    },
+    {
+     "item": "stabilized_core_4",
+     "rarity": "sold",
+     "odds": "5 for 750 MineBucks"
+    },
+    {
+     "item": "builders_kit",
+     "rarity": "sold",
+     "odds": "1,500 MineBucks"
+    }
+   ]
+  },
+  {
+   "slug": "ruth",
+   "name": "Ruth",
+   "level": null,
+   "region": "Trapper · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/ruth",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      -9,
+      120,
+      195
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "drop_cage",
+     "rarity": "sold",
+     "odds": "50 Gems"
+    },
+    {
+     "item": "fish_pot",
+     "rarity": "sold",
+     "odds": "100 Gems"
+    },
+    {
+     "item": "bug_net",
+     "rarity": "sold",
+     "odds": "250 Gems + materials"
+    },
+    {
+     "item": "snap_trap",
+     "rarity": "sold",
+     "odds": "250 Gems + materials"
+    },
+    {
+     "item": "pit_fall",
+     "rarity": "sold",
+     "odds": "500 Gems + materials"
+    },
+    {
+     "item": "hanging_net",
+     "rarity": "sold",
+     "odds": "1,000 Gems + materials"
+    },
+    {
+     "item": "spike_plate",
+     "rarity": "sold",
+     "odds": "2,500 Gems + materials"
+    },
+    {
+     "item": "sea_lantern_trap",
+     "rarity": "sold",
+     "odds": "5,000 Gems + materials"
+    },
+    {
+     "item": "wall_spike_plate",
+     "rarity": "sold",
+     "odds": "10,000 Gems + materials"
+    }
+   ]
+  },
+  {
+   "slug": "jasper",
+   "name": "Jasper",
+   "level": null,
+   "region": "Pets · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/jasper",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      113,
+      118,
+      175
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "pet_kibble",
+     "rarity": "sold",
+     "odds": "4 for 2,000 Gems"
+    },
+    {
+     "item": "pet_kibble",
+     "rarity": "sold",
+     "odds": "32 for 10,000 Gems"
+    },
+    {
+     "item": "pet_pod",
+     "rarity": "sold",
+     "odds": "100,000 Gems"
+    },
+    {
+     "item": "pet_incubator",
+     "rarity": "sold",
+     "odds": "250,000 Gems"
+    },
+    {
+     "item": "pet_incubator_accelerator",
+     "rarity": "sold",
+     "odds": "1,000,000 Gems"
+    },
+    {
+     "item": "lesser_pet_candy",
+     "rarity": "sold",
+     "odds": "200 MineBucks"
+    },
+    {
+     "item": "pet_incubator_accelerator",
+     "rarity": "sold",
+     "odds": "250 MineBucks"
+    },
+    {
+     "item": "greater_pet_candy",
+     "rarity": "sold",
+     "odds": "300 MineBucks"
+    },
+    {
+     "item": "lesser_pet_candy",
+     "rarity": "sold",
+     "odds": "3 for 500 MineBucks"
+    },
+    {
+     "item": "greater_pet_candy",
+     "rarity": "sold",
+     "odds": "3 for 800 MineBucks"
+    },
+    {
+     "item": "lesser_pet_candy",
+     "rarity": "sold",
+     "odds": "5 for 800 MineBucks"
+    },
+    {
+     "item": "pet_incubator_accelerator",
+     "rarity": "sold",
+     "odds": "4 for 800 MineBucks"
+    },
+    {
+     "item": "greater_pet_candy",
+     "rarity": "sold",
+     "odds": "5 for 1,300 MineBucks"
+    }
+   ]
+  },
+  {
+   "slug": "melanie",
+   "name": "Melanie",
+   "level": null,
+   "region": "Fruit Vendor · 10 places",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/melanie",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      173,
+      115,
+      288
+     ]
+    },
+    {
+     "name": "Amethyst Forest",
+     "at": [
+      303,
+      63,
+      512
+     ]
+    },
+    {
+     "name": "Amethyst Forest",
+     "at": [
+      -67,
+      72,
+      517
+     ]
+    },
+    {
+     "name": "Wetlands",
+     "at": [
+      -364,
+      55,
+      683
+     ]
+    },
+    {
+     "name": "Desert",
+     "at": [
+      -481,
+      79,
+      161
+     ]
+    },
+    {
+     "name": "Desert",
+     "at": [
+      -574,
+      97,
+      -267
+     ]
+    },
+    {
+     "name": "Desert",
+     "at": [
+      -310,
+      99,
+      -346
+     ]
+    },
+    {
+     "name": "Badlands",
+     "at": [
+      -120,
+      128,
+      132
+     ]
+    },
+    {
+     "name": "Volcano",
+     "at": [
+      170,
+      145,
+      -290
+     ]
+    },
+    {
+     "name": "Sculk City",
+     "at": [
+      198,
+      119,
+      13
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "fruit_banana",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_blueberries",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_coconut",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_grapes",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_papaya",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_peach",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_pineapple",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_plum",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    },
+    {
+     "item": "fruit_cranberries",
+     "rarity": "sold",
+     "odds": "2,000 Gems"
+    },
+    {
+     "item": "fruit_apple",
+     "rarity": "sold",
+     "odds": "3,000 Gems"
+    },
+    {
+     "item": "fruit_blackberries",
+     "rarity": "sold",
+     "odds": "3,000 Gems"
+    },
+    {
+     "item": "fruit_cherry",
+     "rarity": "sold",
+     "odds": "3,000 Gems"
+    },
+    {
+     "item": "fruit_guava",
+     "rarity": "sold",
+     "odds": "3,000 Gems"
+    },
+    {
+     "item": "fruit_mango",
+     "rarity": "sold",
+     "odds": "3,000 Gems"
+    },
+    {
+     "item": "fruit_kiwi",
+     "rarity": "sold",
+     "odds": "4,000 Gems"
+    },
+    {
+     "item": "fruit_lemon",
+     "rarity": "sold",
+     "odds": "4,000 Gems"
+    },
+    {
+     "item": "fruit_lime",
+     "rarity": "sold",
+     "odds": "4,000 Gems"
+    },
+    {
+     "item": "fruit_golden_banana",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_blueberries",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_coconut",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_cranberries",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_grapes",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_papaya",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_peach",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_pineapple",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_golden_plum",
+     "rarity": "sold",
+     "odds": "5,000 Gems"
+    },
+    {
+     "item": "fruit_orange",
+     "rarity": "sold",
+     "odds": "8,000 Gems"
+    },
+    {
+     "item": "fruit_golden_apple",
+     "rarity": "sold",
+     "odds": "15,000 Gems"
+    },
+    {
+     "item": "fruit_golden_blackberries",
+     "rarity": "sold",
+     "odds": "15,000 Gems"
+    },
+    {
+     "item": "fruit_golden_cherry",
+     "rarity": "sold",
+     "odds": "15,000 Gems"
+    },
+    {
+     "item": "fruit_golden_guava",
+     "rarity": "sold",
+     "odds": "15,000 Gems"
+    },
+    {
+     "item": "fruit_golden_mango",
+     "rarity": "sold",
+     "odds": "15,000 Gems"
+    },
+    {
+     "item": "fruit_golden_kiwi",
+     "rarity": "sold",
+     "odds": "20,000 Gems"
+    },
+    {
+     "item": "fruit_golden_lemon",
+     "rarity": "sold",
+     "odds": "20,000 Gems"
+    },
+    {
+     "item": "fruit_golden_lime",
+     "rarity": "sold",
+     "odds": "20,000 Gems"
+    },
+    {
+     "item": "fruit_golden_orange",
+     "rarity": "sold",
+     "odds": "40,000 Gems"
+    }
+   ]
   }
  ],
  "bossesWithoutDrops": [],

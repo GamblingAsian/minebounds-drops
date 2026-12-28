@@ -4,20 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A MineBounds mob or boss, identified by its wiki slug.
+ * Someone that items come from: a MineBounds mob, boss or shopkeeper, identified by its wiki slug.
  *
  * @param level 0 when the wiki does not state one
- * @param region empty when the wiki does not state one
+ * @param region empty when the wiki does not state one. For an NPC also what it is, such as "Tailor · Wardenfall"
  * @param places empty when the wiki gives no coordinates
  * @param fallbackIcon id of the vanilla item drawn when there is no picture
  */
-public record Mob(String slug, String name, int level, String region, boolean boss, List<Place> places,
+public record Mob(String slug, String name, int level, String region, Kind kind, List<Place> places,
 		String fallbackIcon) {
+	public enum Kind {
+		MOB, BOSS, NPC
+	}
+
 	/** For example "Level 3 · Amethyst Forest". */
 	public String place() {
 		List<String> parts = new ArrayList<>();
 
-		if (boss) {
+		if (kind == Kind.BOSS) {
 			parts.add("Boss");
 		}
 

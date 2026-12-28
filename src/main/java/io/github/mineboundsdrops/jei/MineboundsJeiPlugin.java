@@ -28,7 +28,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Adds the wiki's items and mobs to JEI, with their drops and recipes. */
+/** Adds the wiki's items and mobs to JEI, with drops, NPC shops and recipes. */
 @JeiPlugin
 public final class MineboundsJeiPlugin implements IModPlugin {
 	static final IRecipeType<DropPage<DropItem>> ITEM_PAGES = pages("item_drops");
@@ -76,7 +76,7 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 		registration.addRecipes(RECIPES, List.copyOf(DATA.recipes()));
 		registration.addRecipes(MOB_PAGES, DATA.mobs().stream()
 				.map(mob -> new DropPage<>(mob, DATA.dropsOf(mob))).toList());
-		MineboundsDropsClient.LOGGER.info("Added {} items, {} mobs and {} recipes to JEI", DATA.items().size(), DATA.mobs().size(),
+		MineboundsDropsClient.LOGGER.info("Added {} items, {} mobs and NPCs, and {} recipes to JEI", DATA.items().size(), DATA.mobs().size(),
 				DATA.recipes().size());
 	}
 
