@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "mineboundsdrops-gametest",
+  "version": "1.0.0",
+  "name": "MineBounds Drops game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["io.github.mineboundsdrops.jei.MineboundsDropsGameTest"]
+  },
+  "depends": { "mineboundsdrops": "*" }
+}

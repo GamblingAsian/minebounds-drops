@@ -1,0 +1,378 @@
+package io.github.mineboundsdrops.jei;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import io.github.mineboundsdrops.MineboundsDropsClient;
+import io.github.mineboundsdrops.core.Drop;
+import io.github.mineboundsdrops.core.DropItem;
+import io.github.mineboundsdrops.core.Mob;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.BooleanSupplier;
+import java.util.function.Function;
+import mezz.jei.api.gui.IRecipeLayoutDrawable;
+import mezz.jei.api.ingredients.IIngredientType;
+import mezz.jei.api.recipe.IFocus;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.api.runtime.IRecipesGui;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.multiplayer.chat.GuiMessage;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** Uses the mod in the real game with the real JEI, by mouse and keyboard. */
+public final class MineboundsDropsGameTest implements FabricClientGameTest {
+	private ClientGameTestContext context;
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		this.context = context;
+		context.runOnClient(client -> {
+			client.options.guiScale().set(2);
+			client.resizeGui();
+		});
+		context.getInput().resizeWindow(1400, 900);
+
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			until("JEI starts with the plugin", 30_000, () -> on(jei -> true) != null);
+			keyIsFree();
+			everyPageIsComplete();
+			clicking();
+			longLists();
+			lookupKey(world);
+			updateCommand();
+		}
+	}
+
+	private void keyIsFree() {
+		// Keys of Minecraft, JEI (without Ctrl) and Ryan's other mods. Debug keys only work while F3 is held.
+		List<String> taken = context.computeOnClient(client -> Arrays.stream(client.options.keyMappings)
+				.filter(key -> !key.getName().startsWith("key.mineboundsdrops.") && !key.getName().startsWith("key.debug."))
+				.map(key -> key.getDefaultKey().getName()).toList());
+		String ours = context.computeOnClient(client -> KeyMapping.get("key.mineboundsdrops.lookup").getDefaultKey().getName());
+		check("lookup key " + ours + " is free", !taken.contains(ours)
+				&& !List.of("b", "h", "i", "j", "k", "n").contains(ours.substring(ours.lastIndexOf('.') + 1)));
+	}
+
+	/** Looks up every item and mob the way a click does, and compares all rows on all pages with the data. */
+	private void everyPageIsComplete() {
+		String wrong = context.computeOnClient(client -> {
+			IJeiRuntime jei = MineboundsJeiPlugin.runtime;
+			StringBuilder problems = new StringBuilder();
+
+			for (RecipeIngredientRole role : List.of(RecipeIngredientRole.OUTPUT, RecipeIngredientRole.INPUT)) {
+				for (DropItem item : MineboundsJeiPlugin.DATA.items()) {
+					if (!rows(jei, MineboundsJeiPlugin.ITEM_PAGES, WikiIngredient.ITEM_TYPE, item, role)
+							.equals(MineboundsJeiPlugin.DATA.mobsThatDrop(item))) {
+						problems.append(item.name()).append(", ");
+					}
+				}
+
+				for (Mob mob : MineboundsJeiPlugin.DATA.mobs()) {
+					if (!rows(jei, MineboundsJeiPlugin.MOB_PAGES, WikiIngredient.MOB_TYPE, mob, role)
+							.equals(MineboundsJeiPlugin.DATA.dropsOf(mob))) {
+						problems.append(mob.name()).append(", ");
+					}
+				}
+			}
+
+			return problems.toString();
+		});
+		check("every item and mob opens its complete, sorted list" + wrong, wrong.isEmpty());
+	}
+
+	private static <T> List<Drop> rows(IJeiRuntime jei, IRecipeType<DropPage<T>> type, IIngredientType<T> ingredientType,
+			T ingredient, RecipeIngredientRole role) {
+		IFocus<T> focus = jei.getJeiHelpers().getFocusFactory().createFocus(role, ingredientType, ingredient);
+		return jei.getRecipeManager().createRecipeLookup(type).limitFocus(List.of(focus)).get()
+				.flatMap(page -> page.rows().stream()).toList();
+	}
+
+	private void clicking() {
+		openInventory();
+		search("mystic ash");
+		check("Mystic Ash is found by name", on(jei -> filtered(jei, WikiIngredient.ITEM_TYPE).contains(item("Mystic Ash"))));
+		context.takeScreenshot("search-item");
+
+		moveToListed(WikiIngredient.ITEM_TYPE, item("Mystic Ash"));
+		context.waitTicks(5);
+		context.takeScreenshot("item-tooltip");
+		click();
+		expectPage("left-click opens Mystic Ash", item("Mystic Ash"));
+		check("rows are Common by level, then Uncommon by level: " + visibleRows(), visibleRows().size() == DropPage.ROWS);
+		context.takeScreenshot("mystic-ash");
+
+		Drop first = visibleRows().getFirst();
+		moveToRow(0, 90);
+		context.waitTicks(5);
+		context.takeScreenshot("row-tooltip");
+		click();
+		expectPage("clicking a mob opens its drops", first.mob());
+		Drop back = visibleRows().getFirst();
+		moveToRow(0, 4);
+		click();
+		expectPage("clicking an item there opens its mobs", back.item());
+		closeAll();
+
+		openInventory();
+		search("mystic ash");
+		moveToListed(WikiIngredient.ITEM_TYPE, item("Mystic Ash"));
+		context.getInput().pressKey(InputConstants.KEY_R);
+		expectPage("R opens Mystic Ash", item("Mystic Ash"));
+		closeAll();
+
+		openInventory();
+		search("zombie miner");
+		check("Zombie Miner is found by name", on(jei -> filtered(jei, WikiIngredient.MOB_TYPE).contains(mob("Zombie Miner"))));
+		moveToListed(WikiIngredient.MOB_TYPE, mob("Zombie Miner"));
+		click();
+		expectPage("clicking a mob in the list opens its drops", mob("Zombie Miner"));
+		context.waitTicks(3);
+		context.takeScreenshot("zombie-miner");
+		closeAll();
+		search("");
+	}
+
+	private void longLists() {
+		DropItem longest = MineboundsJeiPlugin.DATA.items().stream()
+				.max(java.util.Comparator.comparingInt(item -> MineboundsJeiPlugin.DATA.mobsThatDrop(item).size())).orElseThrow();
+		int total = MineboundsJeiPlugin.DATA.mobsThatDrop(longest).size();
+		openInventory();
+		show(WikiIngredient.ITEM_TYPE, longest);
+		context.waitTicks(3);
+		context.takeScreenshot("longest-list");
+		int pages = on(jei -> gui(jei).getPageCount());
+		int seen = 0;
+
+		for (int i = 0; i < pages; i++) {
+			seen += visibleRows().size();
+			context.getInput().pressKey(InputConstants.KEY_PAGEDOWN);
+			context.waitTicks(3);
+		}
+
+		check(longest.name() + " shows all " + total + " mobs over " + pages + " pages, saw " + seen, seen == total);
+		closeAll();
+
+		Mob richest = MineboundsJeiPlugin.DATA.mobs().stream()
+				.max(java.util.Comparator.comparingInt(mob -> MineboundsJeiPlugin.DATA.dropsOf(mob).size())).orElseThrow();
+		openInventory();
+		show(WikiIngredient.MOB_TYPE, richest);
+		context.waitTicks(3);
+		context.takeScreenshot("longest-mob");
+		closeAll();
+
+		MineboundsJeiPlugin.DATA.mobs().stream().filter(mob -> MineboundsJeiPlugin.DATA.dropsOf(mob).isEmpty()).findFirst()
+				.ifPresent(mob -> {
+					openInventory();
+					show(WikiIngredient.MOB_TYPE, mob);
+					context.waitTicks(3);
+					context.takeScreenshot("no-drops-listed");
+					closeAll();
+				});
+	}
+
+	private void lookupKey(TestSingleplayerContext world) {
+		Component icon = Component.literal("\uE001").withStyle(style ->
+				style.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minebounds", "icons"))));
+		world.getServer().runOnServer(server -> {
+			var player = server.getPlayerList().getPlayers().getFirst();
+			player.getInventory().setItem(0, named(Component.empty().append(icon).append(Component.literal(" §dMystic Ash §7x16"))));
+			player.getInventory().setItem(1, named(Component.literal("Mystic Ashes")));
+			SimpleContainer chest = new SimpleContainer(27);
+			chest.setItem(4, named(Component.literal("Tattered Ore Bag")));
+			player.openMenu(new SimpleMenuProvider((id, inventory, who) -> ChestMenu.threeRows(id, inventory, chest),
+					Component.literal("Test chest")));
+		});
+		until("the chest opens", 10_000, () -> context.computeOnClient(client ->
+				client.gui.screen() instanceof AbstractContainerScreen<?> screen && screen.getMenu() instanceof ChestMenu
+						&& screen.getMenu().getSlot(4).hasItem()));
+		moveToSlot(4);
+		context.waitTicks(3);
+		context.takeScreenshot("chest");
+		context.getInput().pressKey(InputConstants.KEY_Y);
+		expectPage("the key works on an item in a chest", item("Tattered Ore Bag"));
+		closeAll();
+
+		openInventory();
+		moveToSlot(36);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_Y);
+		expectPage("the key sees through icons, colors and counts", item("Mystic Ash"));
+		closeAll();
+
+		openInventory();
+		moveToSlot(37);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_Y);
+		context.waitTicks(3);
+		check("an unknown name does nothing", !on(jei -> gui(jei).isOpen()));
+		moveToSlot(30);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_Y);
+		context.waitTicks(3);
+		check("an empty slot does nothing", !on(jei -> gui(jei).isOpen()));
+		closeAll();
+	}
+
+	private static ItemStack named(Component name) {
+		ItemStack stack = new ItemStack(Items.PAPER);
+		stack.set(DataComponents.CUSTOM_NAME, name);
+		return stack;
+	}
+
+	private void updateCommand() {
+		context.runOnClient(client -> client.player.connection.sendCommand("mbdrops update"));
+		until("/mbdrops update answers", 40_000, () -> chat().stream().anyMatch(line -> line.startsWith("[MineBounds Drops] ")
+				&& !line.contains("Checking")));
+		String answer = chat().getFirst();
+		check("/mbdrops update said: " + answer, !answer.contains("failed"));
+	}
+
+	/** Newest line first. The mod writes to chat directly, which no Fabric event reports. */
+	private List<String> chat() {
+		return context.computeOnClient(client -> {
+			try {
+				var chat = client.gui.hud.getChat();
+				var field = chat.getClass().getDeclaredField("allMessages");
+				field.setAccessible(true);
+				return ((List<?>) field.get(chat)).stream().map(line -> ((GuiMessage) line).content().getString()).toList();
+			} catch (ReflectiveOperationException e) {
+				throw new AssertionError(e);
+			}
+		});
+	}
+
+	private static DropItem item(String name) {
+		return MineboundsJeiPlugin.DATA.items().stream().filter(item -> item.name().equals(name)).findFirst().orElseThrow();
+	}
+
+	private static Mob mob(String name) {
+		return MineboundsJeiPlugin.DATA.mobs().stream().filter(mob -> mob.name().equals(name)).findFirst().orElseThrow();
+	}
+
+	/** Null while JEI is not running. */
+	private <T> T on(Function<IJeiRuntime, T> action) {
+		return context.computeOnClient(client -> MineboundsJeiPlugin.runtime == null ? null : action.apply(MineboundsJeiPlugin.runtime));
+	}
+
+	private static IRecipesGui gui(IJeiRuntime jei) {
+		return jei.getGuiRuntime().getRecipesGui();
+	}
+
+	private static <T> List<T> filtered(IJeiRuntime jei, IIngredientType<T> type) {
+		return jei.getGuiRuntime().getIngredientFilter().getFilteredIngredients(type);
+	}
+
+	private void openInventory() {
+		context.runOnClient(client -> client.gui.setScreen(new InventoryScreen(client.player)));
+		context.waitTicks(3);
+	}
+
+	private void closeAll() {
+		context.runOnClient(client -> client.player.closeContainer());
+		context.runOnClient(client -> client.gui.setScreen(null));
+		context.waitTicks(3);
+	}
+
+	private void search(String text) {
+		context.runOnClient(client -> MineboundsJeiPlugin.runtime.getGuiRuntime().getIngredientFilter().setFilterText(text));
+		context.waitTicks(10);
+	}
+
+	private <T> void show(IIngredientType<T> type, T ingredient) {
+		context.runOnClient(client -> gui(MineboundsJeiPlugin.runtime).show(MineboundsJeiPlugin.runtime.getJeiHelpers()
+				.getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT, type, ingredient)));
+	}
+
+	/** Finds an entry in JEI's list by moving the mouse over the grid. */
+	private <T> void moveToListed(IIngredientType<T> type, T wanted) {
+		var bounds = on(jei -> jei.getGuiRuntime().getIngredientListOverlay().getGridBounds());
+
+		for (int y = bounds.top() + 9; y < bounds.bottom(); y += 18) {
+			for (int x = bounds.left() + 9; x < bounds.right(); x += 18) {
+				move(x, y);
+
+				if (wanted.equals(on(jei -> jei.getGuiRuntime().getIngredientListOverlay().getIngredientUnderMouse(type)))) {
+					return;
+				}
+			}
+		}
+
+		throw new AssertionError("not in JEI's list: " + wanted);
+	}
+
+	private void moveToRow(int row, int x) {
+		var layout = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
+		move(layout.getX() + x, layout.getY() + 24 + row * 20 + 10);
+	}
+
+	private void moveToSlot(int index) {
+		double[] at = context.computeOnClient(client -> {
+			var screen = (AbstractContainerScreen<?>) client.gui.screen();
+			var place = MineboundsJeiPlugin.runtime.getScreenHelper().getGuiProperties(screen).orElseThrow();
+			var slot = screen.getMenu().getSlot(index);
+			return new double[] {place.guiLeft() + slot.x + 8, place.guiTop() + slot.y + 8};
+		});
+		move(at[0], at[1]);
+	}
+
+	private void move(double x, double y) {
+		double scale = context.computeOnClient(client -> (double) client.getWindow().getGuiScale());
+		context.getInput().setCursorPos(x * scale, y * scale);
+		context.runOnClient(client -> client.mouseHandler.handleAccumulatedMovement());
+		context.waitTick();
+	}
+
+	private void click() {
+		context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTick();
+		context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(3);
+	}
+
+	private void expectPage(String what, Object subject) {
+		context.waitTicks(3);
+		String shown = on(jei -> !gui(jei).isOpen() ? "nothing" : gui(jei).getVisibleRecipeLayouts().stream()
+				.map(IRecipeLayoutDrawable::getRecipe)
+				.map(recipe -> recipe instanceof DropPage<?> page ? page.subject().toString() : recipe.toString())
+				.distinct().toList().toString());
+		check(what + ": " + shown, shown.equals("[" + subject + "]"));
+	}
+
+	private List<Drop> visibleRows() {
+		return on(jei -> gui(jei).getVisibleRecipeLayouts().stream()
+				.map(layout -> (DropPage<?>) layout.getRecipe())
+				.flatMap(page -> page.rows().stream()).toList());
+	}
+
+	private void until(String what, long millis, BooleanSupplier done) {
+		long end = System.currentTimeMillis() + millis;
+
+		while (!done.getAsBoolean() && System.currentTimeMillis() < end) {
+			context.waitTick();
+		}
+
+		check(what, done.getAsBoolean());
+	}
+
+	private static void check(String what, boolean ok) {
+		if (!ok) {
+			throw new AssertionError(what);
+		}
+
+		MineboundsDropsClient.LOGGER.info("[test] {} OK", what);
+	}
+}

@@ -29,11 +29,11 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	static final IRecipeType<DropPage<DropItem>> ITEM_PAGES = pages("item_drops");
 	static final IRecipeType<DropPage<Mob>> MOB_PAGES = pages("mob_drops");
 
-	private static final DropData DATA = DropData.loadBundled(MineboundsDropsClient.LOGGER::warn);
+	static final DropData DATA = DropData.loadBundled(MineboundsDropsClient.LOGGER::warn);
 	private static final NameMatcher MATCHER = new NameMatcher(DATA.items());
 
 	/** Null while the player is not in a world. */
-	private static @Nullable IJeiRuntime runtime;
+	static @Nullable IJeiRuntime runtime;
 
 	@SuppressWarnings("unchecked")
 	private static <T> IRecipeType<DropPage<T>> pages(String path) {
@@ -120,13 +120,12 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 		Component name = stack.getHoverName();
 		StringBuilder normalFont = new StringBuilder();
 		// Servers draw icons and badges as text in their own fonts.
-		name.visit((style, text) -> {
-			if (style.getFont().equals(Style.EMPTY.getFont())) {
-				normalFont.append(text);
+		for (Component part : name.toFlatList()) {
+			if (part.getStyle().getFont().equals(Style.EMPTY.getFont())) {
+				normalFont.append(part.getString());
 			}
+		}
 
-			return Optional.empty();
-		}, Style.EMPTY);
 		return MATCHER.find(name.getString(), normalFont.toString());
 	}
 }

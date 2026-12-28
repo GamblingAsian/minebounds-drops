@@ -9,17 +9,5 @@ jobs:
         with: { java-version: '25', distribution: 'microsoft' }
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '9.9.4' }
-      - name: versions
-        run: |
-          m() { echo "== $1"; curl -fsSL "$1" | grep -E '<(latest|release|lastUpdated)>|<version>' | tail -${2:-6}; }
-          m https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml 9
-          m https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml 9
-          m https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml 9
-          for a in fabric fabric-api common-api; do m https://maven.blamejared.com/mezz/jei/jei-26.4.1-$a/maven-metadata.xml; done
-          curl -fsSL https://meta.fabricmc.net/v2/versions/loader/26.4.1 | head -c 1500; echo
-          curl -fsSL https://raw.githubusercontent.com/FabricMC/fabric-example-mod/26.4.1/gradle.properties
-          V=$(curl -fsSL https://maven.blamejared.com/mezz/jei/jei-26.4.1-fabric/maven-metadata.xml | sed -n 's:.*<release>\(.*\)</release>.*:\1:p')
-          echo "JEI $V"; curl -fsSL https://maven.blamejared.com/mezz/jei/jei-26.4.1-fabric/$V/jei-26.4.1-fabric-$V.pom
-          sed -i "s/JEI_VERSION/$V/" gradle.properties
       - name: compile
-        run: gradle compileJava --stacktrace 2>&1 | tail -150
+        run: gradle compileGametestJava --stacktrace 2>&1 | grep -v "^\sat " | tail -80
