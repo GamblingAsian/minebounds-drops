@@ -66,7 +66,7 @@ tasks.register('coreCheck', JavaExec) {
 	mainClass = 'io.github.mineboundsdrops.CoreCheck'
 }
 tasks.named('check') {
-	dependsOn 'coreCheck'
+	dependsOn 'coreCheck', 'gametestClasses'
 }
 
 // The checks run through coreCheck; there are no JUnit tests to discover.
