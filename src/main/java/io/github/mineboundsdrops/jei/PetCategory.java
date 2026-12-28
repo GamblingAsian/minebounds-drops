@@ -28,7 +28,8 @@ import net.minecraft.world.item.Items;
  * it, and the pet with the same ability and another look.
  */
 final class PetCategory implements IRecipeCategory<Pet> {
-	static final int WIDTH = 276;
+	/** Keeps the longest abilities to three lines. */
+	static final int WIDTH = 290;
 	/** The most that fits on JEI's smallest page. */
 	static final int HEIGHT = 126;
 	private static final int SLOT = 18;
@@ -138,7 +139,7 @@ final class PetCategory implements IRecipeCategory<Pet> {
 			centered(graphics, font, pet.values().get(i), left, top + LINE, DARK);
 		}
 
-		y += (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1) + 1;
+		y += (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1);
 		y = wrapped(graphics, font, "Full energy lasts: " + pet.lasts(), y, GRAY);
 		wrapped(graphics, font, pet.get(), y, GRAY);
 	}
@@ -147,7 +148,7 @@ final class PetCategory implements IRecipeCategory<Pet> {
 	static int textHeight(Font font, Pet pet) {
 		int lines = lines(font, pet.ability()).size() + lines(font, "Full energy lasts: " + pet.lasts()).size()
 				+ lines(font, pet.get()).size();
-		return HEADING + lines * LINE + 2 + LINE + 1 + (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1) + 1;
+		return HEADING + lines * LINE + 2 + LINE + 1 + (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1);
 	}
 
 	private static List<FormattedCharSequence> lines(Font font, String text) {

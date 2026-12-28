@@ -563,7 +563,8 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			return client.reloadResourcePacks();
 		});
 		until("the MineBounds pack loads", 120_000, reloaded::isDone);
-		context.waitTicks(20);
+		// The loading screen fades out over the game.
+		context.waitTicks(60);
 		List<DropItem> without = on(jei -> MineboundsJeiPlugin.DATA.items().stream().filter(item -> !Icons.inPack(item)).toList());
 		check("Mystic Ash has the pack's picture", !without.contains(item("Mystic Ash")));
 		MineboundsDropsClient.LOGGER.info("[test] {} of {} items have the pack's picture. Not: {}",
