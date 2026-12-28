@@ -31,8 +31,9 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 	static final IIngredientType<Mob> MOB_TYPE = type("mob", Mob.class);
 
 	static final WikiIngredient<DropItem> ITEM = new WikiIngredient<>(ITEM_TYPE, "item", DropItem::slug, DropItem::name,
-			item -> "MineBounds item", Icons::draw);
-	static final WikiIngredient<Mob> MOB = new WikiIngredient<>(MOB_TYPE, "mob", Mob::slug, Mob::name, Mob::place, Icons::draw);
+			item -> List.of("MineBounds item"), Icons::draw);
+	static final WikiIngredient<Mob> MOB = new WikiIngredient<>(MOB_TYPE, "mob", Mob::slug, Mob::name,
+			WikiIngredient::whereabouts, Icons::draw);
 
 	@FunctionalInterface
 	private interface Painter<T> {
@@ -43,11 +44,11 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 	private final String kind;
 	private final Function<T, String> slug;
 	private final Function<T, String> name;
-	private final Function<T, String> details;
+	private final Function<T, List<String>> details;
 	private final Painter<T> painter;
 
 	private WikiIngredient(IIngredientType<T> type, String kind, Function<T, String> slug, Function<T, String> name,
-			Function<T, String> details, Painter<T> painter) {
+			Function<T, List<String>> details, Painter<T> painter) {
 		this.type = type;
 		this.kind = kind;
 		this.slug = slug;
@@ -68,6 +69,14 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 				return type;
 			}
 		};
+	}
+
+	/** Level and region, then every place with its coordinates. */
+	private static List<String> whereabouts(Mob mob) {
+		List<String> lines = new ArrayList<>();
+		lines.add(mob.place());
+		mob.places().forEach(place -> lines.add(place.name() + ": " + place.coordinates()));
+		return lines;
 	}
 
 	/** Saves bookmarks by slug. A slug that a later version no longer has is dropped by JEI. */
@@ -123,7 +132,11 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 	public List<Component> getTooltip(T ingredient, Item.TooltipContext context, @Nullable Player player, TooltipFlag flag) {
 		List<Component> lines = new ArrayList<>();
 		lines.add(Component.literal(name.apply(ingredient)));
-		lines.add(Component.literal(details.apply(ingredient)).withStyle(ChatFormatting.GRAY));
+
+		for (String line : details.apply(ingredient)) {
+			lines.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
+		}
+
 		return lines;
 	}
 }

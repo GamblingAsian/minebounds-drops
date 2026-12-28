@@ -3,6 +3,7 @@ package io.github.mineboundsdrops.jei;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import io.github.mineboundsdrops.core.Place;
 import java.util.List;
 import java.util.function.Function;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -25,8 +26,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * A heading with one item or mob, and a scrolling list with a row for each drop. {@code S} is what the page is about and {@code R} is what
- * its rows link to.
+ * A heading with one item or mob, and a scrolling list with a row for each drop. {@code S} is what the page is about
+ * and {@code R} is what its rows link to.
  *
  * <p>Only the heading is registered for lookups. The rows are display-only, so a click on one opens that entry's own
  * page and not every page it appears on.
@@ -35,7 +36,6 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	/** Fits the longest mob name with its level and odds. */
 	private static final int WIDTH = 276;
 	private static final int TEXT_RIGHT = WIDTH - DropList.BAR - 2;
-	static final int HEADER = 24;
 	private static final int TEXT_X = 22;
 	private static final int DARK = 0xFF303030;
 	private static final int GRAY = 0xFF5A5A5A;
@@ -50,10 +50,13 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	/** What follows the name on a row's first line, and the left end of its second. */
 	private final Function<Drop, String> level;
 	private final Function<Drop, String> region;
+	/** Mobs have a line with coordinates, in the heading or in the rows. */
+	final int headerHeight;
+	final int rowHeight;
 
 	private DropCategory(IRecipeType<DropPage<S>> recipeType, String title, IDrawable icon, WikiIngredient<S> subject,
 			WikiIngredient<R> linked, Function<Drop, R> link, Function<DropPage<S>, String> summary,
-			Function<Drop, String> level, Function<Drop, String> region) {
+			Function<Drop, String> level, Function<Drop, String> region, int headerHeight, int rowHeight) {
 		this.recipeType = recipeType;
 		this.title = Component.translatable(title);
 		this.icon = icon;
@@ -63,6 +66,8 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		this.summary = summary;
 		this.level = level;
 		this.region = region;
+		this.headerHeight = headerHeight;
+		this.rowHeight = rowHeight;
 	}
 
 	/** "Mob Drops": every mob that drops one item. */
@@ -71,14 +76,14 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 				gui.createDrawableItemStack(new ItemStack(Items.ZOMBIE_HEAD)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
 				page -> "Dropped by " + page.rows().size() + (page.rows().size() == 1 ? " mob" : " mobs"),
 				drop -> drop.mob().level() > 0 ? "Lv " + drop.mob().level() : "",
-				drop -> drop.mob().region().isEmpty() && drop.mob().boss() ? "Boss" : drop.mob().region());
+				drop -> drop.mob().region().isEmpty() && drop.mob().boss() ? "Boss" : drop.mob().region(), 24, 30);
 	}
 
 	/** Everything that one mob drops. */
 	static DropCategory<Mob, DropItem> ofMob(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.MOB_PAGES, "mineboundsdrops.category.mob",
 				gui.createDrawableItemStack(new ItemStack(Items.CHEST)), WikiIngredient.MOB, WikiIngredient.ITEM, Drop::item,
-				page -> page.subject().place(), drop -> "", drop -> "");
+				page -> page.subject().place(), drop -> "", drop -> "", 34, 20);
 	}
 
 	@Override
@@ -98,16 +103,16 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 
 	@Override
 	public int getHeight() {
-		return HEADER + visibleRows() * DropList.ROW;
+		return headerHeight + visibleRows() * rowHeight;
 	}
 
 	/**
 	 * As many rows as fit in JEI's window, which is 76 pixels less than the screen and between 175 and 350 high. JEI uses
 	 * 48 of those for its buttons and borders.
 	 */
-	static int visibleRows() {
+	int visibleRows() {
 		int window = Math.clamp(Minecraft.getInstance().getWindow().getGuiScaledHeight() - 76, 175, 350);
-		return (window - 48 - HEADER) / DropList.ROW;
+		return (window - 48 - headerHeight) / rowHeight;
 	}
 
 	@Override
@@ -129,11 +134,12 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(subjectType, page.subject());
 
 		for (Drop drop : page.rows()) {
+			int above = DropList.iconOffset(rowHeight);
 			// DropList puts the slots in place.
 			builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 0, 0)
 					.add(linked.getIngredientType(), link.apply(drop))
 					// The whole row can be clicked, not only the icon.
-					.setHoverPadding(1, 1, 1, WIDTH - DropList.BAR - 20)
+					.setHoverPadding(above - 1, above, 1, WIDTH - DropList.BAR - 20)
 					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal("Drop rarity: "
 							+ drop.rarity().label() + (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
 		}
@@ -143,7 +149,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, DropPage<S> page, IFocusGroup focuses) {
 		List<IRecipeSlotDrawable> slots = builder.getRecipeSlots().getSlots(RecipeIngredientRole.RENDER_ONLY);
 		DropList list = new DropList(slots, (graphics, index, y) -> drawRow(graphics, page.rows().get(index), y),
-				HEADER, WIDTH, visibleRows());
+				headerHeight, rowHeight, WIDTH, visibleRows());
 		builder.addSlottedWidget(list, slots);
 		builder.addInputHandler(list);
 	}
@@ -154,12 +160,16 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		left(graphics, font, subject.getDisplayName(page.subject()), 2, DARK, 0);
 		left(graphics, font, summary.apply(page), 12, GRAY, 0);
 
+		if (page.subject() instanceof Mob mob) {
+			left(graphics, font, coordinates(font, mob), 22, GRAY, 0);
+		}
+
 		if (page.rows().isEmpty()) {
-			left(graphics, font, "The wiki lists no drops", HEADER + 6, GRAY, 0);
+			left(graphics, font, "The wiki lists no drops", headerHeight + 6, GRAY, 0);
 		}
 	}
 
-	/** First line: name, level and odds. Second line: region and rarity. */
+	/** First line: name, level and odds. Second line: region and rarity. Third line, for mobs: coordinates. */
 	private void drawRow(GuiGraphicsExtractor graphics, Drop drop, int y) {
 		Font font = Minecraft.getInstance().font;
 		String levelText = level.apply(drop);
@@ -171,6 +181,26 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		String rarity = drop.rarity().label();
 		left(graphics, font, region.apply(drop), y + 11, GRAY, font.width(rarity));
 		right(graphics, font, rarity, y + 11, drop.rarity().color());
+
+		if (link.apply(drop) instanceof Mob mob) {
+			left(graphics, font, coordinates(font, mob), y + 20, GRAY, 0);
+		}
+	}
+
+	/** As many places as fit on one line. The tooltip has all of them, with their names. */
+	static String coordinates(Font font, Mob mob) {
+		List<String> places = mob.places().stream().map(Place::coordinates).toList();
+
+		for (int shown = places.size(); shown > 0; shown--) {
+			String line = String.join(" · ", places.subList(0, shown))
+					+ (shown < places.size() ? " · +" + (places.size() - shown) + " more" : "");
+
+			if (font.width(line) <= TEXT_RIGHT - TEXT_X) {
+				return line;
+			}
+		}
+
+		return "Coordinates not on the wiki";
 	}
 
 	/**

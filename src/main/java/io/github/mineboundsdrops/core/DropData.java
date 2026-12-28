@@ -91,7 +91,7 @@ public final class DropData {
 		JsonElement level = json.get("level");
 		Mob mob = new Mob(slug(json, "slug"), text(json, "name"),
 				level == null || level.isJsonNull() ? 0 : level.getAsInt(), optional(json, "region"),
-				"boss".equals(optional(json, "kind")), optional(json, "fallback"));
+				"boss".equals(optional(json, "kind")), places(json, warn), optional(json, "fallback"));
 
 		if (mobs.putIfAbsent(mob.slug(), mob) != null) {
 			warn.accept("Skipped a second mob with the slug " + mob.slug());
@@ -111,6 +111,19 @@ public final class DropData {
 			byItem.computeIfAbsent(item.slug(), slug -> new ArrayList<>()).add(drop);
 			byMob.computeIfAbsent(mob.slug(), slug -> new ArrayList<>()).add(drop);
 		});
+	}
+
+	private static List<Place> places(JsonObject json, Consumer<String> warn) {
+		List<Place> places = new ArrayList<>();
+
+		if (json.has("places")) {
+			each(json, "places", warn, entry -> {
+				JsonArray at = entry.getAsJsonArray("at");
+				places.add(new Place(text(entry, "name"), at.get(0).getAsInt(), at.get(1).getAsInt(), at.get(2).getAsInt()));
+			});
+		}
+
+		return List.copyOf(places);
 	}
 
 	/** Slugs become part of texture and page ids, which allow only these characters. */

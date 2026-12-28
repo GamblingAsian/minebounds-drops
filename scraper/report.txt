@@ -7,6 +7,7 @@ Rows in the drops page's table: 270; in the table but dropped by no mob or boss 
 Mobs with no drops on their page (16): Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dune Moth, Fennec, Forest Critter, Forgelord, Forgewalker, Lily Paddle, Myre Butterfly, Ochre Butterfly, Tadpole, Viper Eel, Volcanic Salamander
 Bosses with no stated drops (missing data): none
 Drops without a stated rarity or odds: 0
+Mobs and bosses without coordinates on the wiki: Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dolphin, Dune Moth, Evil Ent, Fennec, Forest Critter, Forgelord, Forgewalker, Infested Creeper, Infested Evoker, Infested Skeleton, Infested Slime, Infested Warden, Infested Zombie, Lava Fly, Lich, Lily Paddle, Murk Wolf, Myre Butterfly, Ochre Butterfly, Reaver, Tadpole, Viper Eel, Volcanic Salamander
 Items left out because nothing drops them: none
 Mismatches between mob or boss pages and item pages: 0
 Other problems: 6

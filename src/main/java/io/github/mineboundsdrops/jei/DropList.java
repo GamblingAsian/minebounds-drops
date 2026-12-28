@@ -14,7 +14,6 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 
 /** The rows under a page's heading. They scroll by whole rows, with the mouse wheel or the bar on the right. */
 final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
-	static final int ROW = 20;
 	/** Room on the right for the scroll bar and the gap next to it. */
 	static final int BAR = 8;
 	private static final int BAR_WIDTH = 6;
@@ -27,17 +26,24 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 	private final List<IRecipeSlotDrawable> slots;
 	private final RowPainter painter;
 	private final int top;
+	private final int rowHeight;
 	private final int width;
 	private final int visible;
 	/** Rows above the first visible one. Touchpads scroll by fractions, so it isn't always whole. */
 	private double scrolled;
 
-	DropList(List<IRecipeSlotDrawable> slots, RowPainter painter, int top, int width, int visible) {
+	DropList(List<IRecipeSlotDrawable> slots, RowPainter painter, int top, int rowHeight, int width, int visible) {
 		this.slots = List.copyOf(slots);
 		this.painter = painter;
 		this.top = top;
+		this.rowHeight = rowHeight;
 		this.width = width;
 		this.visible = visible;
+	}
+
+	/** Where a row's 16 pixel icon starts. */
+	static int iconOffset(int rowHeight) {
+		return (rowHeight - 16) / 2;
 	}
 
 	private int hidden() {
@@ -59,7 +65,7 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 
 	@Override
 	public ScreenRectangle getArea() {
-		return new ScreenRectangle(0, top, width, visible * ROW);
+		return new ScreenRectangle(0, top, width, visible * rowHeight);
 	}
 
 	@Override
@@ -69,17 +75,17 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 
 	/** The row under the mouse, or -1. */
 	private int rowAt(double mouseX, double mouseY) {
-		if (mouseX < 0 || mouseX >= width - BAR || mouseY < 0 || mouseY >= visible * ROW) {
+		if (mouseX < 0 || mouseX >= width - BAR || mouseY < 0 || mouseY >= visible * rowHeight) {
 			return -1;
 		}
 
-		int row = first() + (int) (mouseY / ROW);
+		int row = first() + (int) (mouseY / rowHeight);
 		return row < slots.size() ? row : -1;
 	}
 
 	private IRecipeSlotDrawable place(int row) {
 		IRecipeSlotDrawable slot = slots.get(row);
-		slot.setPosition(2, (row - first()) * ROW + 2);
+		slot.setPosition(2, (row - first()) * rowHeight + iconOffset(rowHeight));
 		return slot;
 	}
 
@@ -95,11 +101,11 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 		int right = width - BAR;
 
 		for (int row = first(); row < Math.min(slots.size(), first() + visible); row++) {
-			int y = (row - first()) * ROW;
+			int y = (row - first()) * rowHeight;
 			graphics.fill(0, y, right, y + 1, 0x30000000);
 
 			if (row == hovered) {
-				graphics.fill(0, y + 1, right, y + ROW, 0x28FFFFFF);
+				graphics.fill(0, y + 1, right, y + rowHeight, 0x28FFFFFF);
 			}
 
 			painter.draw(graphics, row, y);
@@ -107,7 +113,7 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 		}
 
 		if (hidden() > 0) {
-			int height = visible * ROW;
+			int height = visible * rowHeight;
 			int thumb = thumbHeight();
 			int y = (int) Math.round((height - thumb) * scrolled / hidden());
 			graphics.fill(width - BAR_WIDTH, 0, width, height, 0x40000000);
@@ -117,7 +123,7 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 	}
 
 	private int thumbHeight() {
-		return Math.max(12, visible * ROW * visible / slots.size());
+		return Math.max(12, visible * rowHeight * visible / slots.size());
 	}
 
 	private boolean dragBar(double mouseX, double mouseY) {
@@ -126,7 +132,7 @@ final class DropList implements ISlottedRecipeWidget, IJeiInputHandler {
 		}
 
 		int thumb = thumbHeight();
-		scrollTo((mouseY - thumb / 2.0) / (visible * ROW - thumb) * hidden());
+		scrollTo((mouseY - thumb / 2.0) / (visible * rowHeight - thumb) * hidden());
 		return true;
 	}
 

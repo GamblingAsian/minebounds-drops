@@ -5,6 +5,7 @@ import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
+import io.github.mineboundsdrops.core.Place;
 import io.github.mineboundsdrops.core.Rarity;
 import io.github.mineboundsdrops.core.Versions;
 import java.io.StringReader;
@@ -39,6 +40,7 @@ public final class CoreCheck {
 
 		Mob miner = data.mobs().stream().filter(mob -> mob.name().equals("Zombie Miner")).findFirst().orElseThrow();
 		check("Zombie Miner is " + miner.place(), miner.level() == 3 && miner.region().equals("Amethyst Forest"));
+		check("Zombie Miner's first place", miner.places().getFirst().equals(new Place("Forest Camp", 394, 88, 335)));
 		check("Zombie Miner drops", has(data, miner, "Tattered Ore Bag", Rarity.COMMON)
 				&& has(data, miner, "Sewer Key", Rarity.VERY_RARE));
 
@@ -105,11 +107,12 @@ public final class CoreCheck {
 		List<String> warnings = new ArrayList<>();
 		DropData data = DropData.load(new StringReader("""
 				{"items":[{"slug":"ok","name":"Ok"},{"slug":"Bad Slug","name":"x"},7],
-				 "mobs":[{"slug":"m","name":"M","level":null,"region":null,"drops":[
+				 "mobs":[{"slug":"m","name":"M","level":null,"region":null,"places":[{"name":"P","at":[1,2]},{"name":"Q","at":[1,-2,3]}],"drops":[
 				   {"item":"ok","rarity":"rare"},{"item":"gone","rarity":"rare"},{"item":"ok","rarity":"mythic"}]}]}
 				"""), warnings::add);
-		check("good entries survive bad ones: " + warnings, warnings.size() == 4 && data.items().size() == 1
-				&& data.mobs().size() == 1 && data.mobsThatDrop(data.item("ok")).size() == 1);
+		check("good entries survive bad ones: " + warnings, warnings.size() == 5 && data.items().size() == 1
+				&& data.mobs().size() == 1 && data.mobsThatDrop(data.item("ok")).size() == 1
+				&& data.mob("m").places().equals(List.of(new Place("Q", 1, -2, 3))));
 	}
 
 	private static void check(String what, boolean ok) {
