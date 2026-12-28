@@ -510,7 +510,9 @@ def masterwork_recipes(site, crafted, problems):
 
 
 # Vanilla items drawn when MineBounds' resource pack has no picture. First match wins.
-ITEM_ICONS = [("bomb", "tnt"), ("fuse cord", "string"), ("plating", "iron_ingot"), ("bow string|sinew|thread", "string"), ("arrow", "arrow"), (r"\bbow", "bow"), ("mould", "brick"),
+ITEM_ICONS = [("wooden sword", "wooden_sword"), ("stone sword", "stone_sword"), ("gilded sword", "golden_sword"),
+              ("diamond sword", "diamond_sword"), ("netherite sword", "netherite_sword"), ("booster", "potion"),
+              ("accelerator", "clock"), ("bomb", "tnt"), ("fuse cord", "string"), ("plating", "iron_ingot"), ("bow string|sinew|thread", "string"), ("arrow", "arrow"), (r"\bbow", "bow"), ("mould", "brick"),
               ("ore bag|bag|purse|goods|trinkets", "bundle"), ("coin|treasure", "gold_nugget"), ("key", "tripwire_hook"),
               ("sword|blade|cutlass|dagger", "iron_sword"), ("club|mace|hammer", "mace"), ("axe", "iron_axe"),
               ("staff|wand|sceptre|twig|spellslinger", "blaze_rod"), ("trident|spear", "trident"),

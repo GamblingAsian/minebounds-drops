@@ -396,31 +396,31 @@
    "slug": "booster_combat_xp",
    "name": "Combat Experience Booster",
    "url": "https://minebounds.com/wiki/items/booster_combat_xp",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "booster_mutations",
    "name": "Mutation Booster",
    "url": "https://minebounds.com/wiki/items/booster_mutations",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "booster_sell",
    "name": "Sell Booster",
    "url": "https://minebounds.com/wiki/items/booster_sell",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "booster_shards",
    "name": "Shards Booster",
    "url": "https://minebounds.com/wiki/items/booster_shards",
-   "fallback": "minecraft:amethyst_shard"
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "booster_xp",
    "name": "Experience Booster",
    "url": "https://minebounds.com/wiki/items/booster_xp",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:potion"
   },
   {
    "slug": "bottled_bee",
@@ -1056,7 +1056,7 @@
    "slug": "diamond_sword",
    "name": "Diamond Sword",
    "url": "https://minebounds.com/wiki/items/diamond_sword",
-   "fallback": "minecraft:iron_sword"
+   "fallback": "minecraft:diamond_sword"
   },
   {
    "slug": "diamond_tipped_arrow",
@@ -1650,7 +1650,7 @@
    "slug": "gilded_sword",
    "name": "Gilded Sword",
    "url": "https://minebounds.com/wiki/items/gilded_sword",
-   "fallback": "minecraft:iron_sword"
+   "fallback": "minecraft:golden_sword"
   },
   {
    "slug": "glass_bottle",
@@ -2152,7 +2152,7 @@
    "slug": "netherite_sword",
    "name": "Netherite Sword",
    "url": "https://minebounds.com/wiki/items/netherite_sword",
-   "fallback": "minecraft:iron_sword"
+   "fallback": "minecraft:netherite_sword"
   },
   {
    "slug": "netherite_tipped_arrow",
@@ -2266,7 +2266,7 @@
    "slug": "pet_incubator_accelerator",
    "name": "Incubator Accelerator",
    "url": "https://minebounds.com/wiki/items/pet_incubator_accelerator",
-   "fallback": "minecraft:paper"
+   "fallback": "minecraft:clock"
   },
   {
    "slug": "pet_kibble",
@@ -3634,7 +3634,7 @@
    "slug": "stone_sword",
    "name": "Stone Sword",
    "url": "https://minebounds.com/wiki/items/stone_sword",
-   "fallback": "minecraft:iron_sword"
+   "fallback": "minecraft:stone_sword"
   },
   {
    "slug": "stonecutters_mining_contract",
@@ -4090,7 +4090,7 @@
    "slug": "wooden_sword",
    "name": "Wooden Sword",
    "url": "https://minebounds.com/wiki/items/wooden_sword",
-   "fallback": "minecraft:iron_sword"
+   "fallback": "minecraft:wooden_sword"
   },
   {
    "slug": "wyrm_tooth",

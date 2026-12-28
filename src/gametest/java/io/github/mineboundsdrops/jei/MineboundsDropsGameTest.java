@@ -509,6 +509,11 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.takeScreenshot("pack-recipe");
 		closeAll();
 		openInventory();
+		show(WikiIngredient.MOB_TYPE, mob("C-136"));
+		context.waitTicks(5);
+		context.takeScreenshot("pack-shop");
+		closeAll();
+		openInventory();
 		show(WikiIngredient.MOB_TYPE, mob("Zombie Miner"));
 		context.waitTicks(5);
 		context.takeScreenshot("pack-zombie-miner");

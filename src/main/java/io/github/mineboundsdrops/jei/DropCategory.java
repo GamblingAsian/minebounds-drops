@@ -74,7 +74,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	/** "Where to Get It": every mob that drops one item, and before them every NPC that sells it. */
 	static DropCategory<DropItem, Mob> ofItem(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.ITEM_PAGES, "mineboundsdrops.category.item",
-				gui.createDrawableItemStack(new ItemStack(Items.ZOMBIE_HEAD)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
+				gui.createDrawableItemStack(new ItemStack(Items.COMPASS)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
 				DropCategory::sources,
 				drop -> drop.mob().level() > 0 ? "Lv " + drop.mob().level() : "",
 				drop -> drop.mob().region().isEmpty() && drop.mob().kind() == Mob.Kind.BOSS ? "Boss" : drop.mob().region(), 24, 30);
@@ -84,7 +84,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	static DropCategory<Mob, DropItem> ofMob(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.MOB_PAGES, "mineboundsdrops.category.mob",
 				gui.createDrawableItemStack(new ItemStack(Items.CHEST)), WikiIngredient.MOB, WikiIngredient.ITEM, Drop::item,
-				page -> page.subject().place(), drop -> "", drop -> "", 34, 20);
+				page -> page.subject().place(), drop -> "", drop -> split(drop)[1], 34, 20);
 	}
 
 	/** Such as "Sold by Hela · Dropped by 8 mobs". */
@@ -189,14 +189,23 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		}
 	}
 
+	/** The odds or price, and what stands in brackets after it: "400 MineBucks (30 minutes)" is a price and a time. */
+	private static String[] split(Drop drop) {
+		int bracket = drop.odds().indexOf(" (");
+		return bracket < 0 ? new String[] {drop.odds(), ""}
+				: new String[] {drop.odds().substring(0, bracket), drop.odds().substring(bracket + 2, drop.odds().length() - 1)};
+	}
+
 	/** First line: name, level and odds. Second line: region and rarity. Third line, for mobs: coordinates. */
 	private void drawRow(GuiGraphicsExtractor graphics, Drop drop, int y) {
 		Font font = Minecraft.getInstance().font;
 		String levelText = level.apply(drop);
+		// A shop's rows have an empty second line, so long item names keep more room.
+		String odds = link.apply(drop) instanceof DropItem ? split(drop)[0] : drop.odds();
 		int levelWidth = levelText.isEmpty() ? 0 : font.width(levelText) + 4;
-		int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, levelWidth + font.width(drop.odds()));
+		int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, levelWidth + font.width(odds));
 		graphics.text(font, levelText, nameEnd + 4, y + 2, GRAY, false);
-		right(graphics, font, drop.odds(), y + 2, DARK);
+		right(graphics, font, odds, y + 2, DARK);
 
 		String rarity = drop.rarity().label();
 		left(graphics, font, region.apply(drop), y + 11, GRAY, font.width(rarity));
