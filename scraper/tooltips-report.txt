@@ -1,0 +1,3 @@
+Tooltips read: 679 of 679
+Pictures with older words than their page, corrected from the page: booster_combat_xp, booster_mutations, booster_sell, booster_shards, booster_xp
+Left out: 0

@@ -4,11 +4,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.DropItem;
+import io.github.mineboundsdrops.core.ItemTooltip;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.Pet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.ingredients.IIngredientType;
@@ -145,10 +147,27 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 		painter.draw(graphics, ingredient, x, y);
 	}
 
+	/** On the server an item looks as it does in the inventory. JEI searches the plain one below. */
+	@Override
+	public void getTooltip(ITooltipBuilder tooltip, T ingredient, Item.TooltipContext context, @Nullable Player player, TooltipFlag flag) {
+		if (ingredient instanceof DropItem item && MineboundsJeiPlugin.TOOLTIPS.get(item.slug()) instanceof ItemTooltip look && Icons.hasTooltips()) {
+			tooltip.add(new PackTooltip(item, look, tooltip.getLines()));
+			item.sources().forEach(line -> tooltip.add(Component.literal(line).withStyle(ChatFormatting.GRAY)));
+			return;
+		}
+
+		tooltip.addAll(getTooltip(ingredient, context, player, flag));
+	}
+
 	@Override
 	public List<Component> getTooltip(T ingredient, Item.TooltipContext context, @Nullable Player player, TooltipFlag flag) {
 		List<Component> lines = new ArrayList<>();
-		lines.add(Component.literal(name.apply(ingredient)));
+
+		if (ingredient instanceof DropItem item && MineboundsJeiPlugin.TOOLTIPS.get(item.slug()) instanceof ItemTooltip look) {
+			lines.addAll(PackTooltip.plain(item, look));
+		} else {
+			lines.add(Component.literal(name.apply(ingredient)));
+		}
 
 		for (String line : details.apply(ingredient)) {
 			lines.add(Component.literal(line).withStyle(ChatFormatting.GRAY));

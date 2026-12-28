@@ -3,12 +3,14 @@ package io.github.mineboundsdrops.jei;
 import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
+import io.github.mineboundsdrops.core.ItemTooltip;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
 import io.github.mineboundsdrops.core.Pet;
 import io.github.mineboundsdrops.core.Recipe;
 import io.github.mineboundsdrops.core.ServerAddress;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import mezz.jei.api.IModPlugin;
@@ -43,6 +45,7 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	static final IRecipeType<Pet> PETS = IRecipeType.create(MineboundsDropsClient.id("pets"), Pet.class);
 
 	static final DropData DATA = DropData.loadBundled(MineboundsDropsClient.LOGGER::warn);
+	static final Map<String, ItemTooltip> TOOLTIPS = ItemTooltip.loadBundled(MineboundsDropsClient.LOGGER::warn);
 	private static final NameMatcher MATCHER = new NameMatcher(DATA.items());
 
 	/** Null while the player is not in a world. */

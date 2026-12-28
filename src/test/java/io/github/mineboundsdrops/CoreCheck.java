@@ -3,6 +3,7 @@ package io.github.mineboundsdrops;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
+import io.github.mineboundsdrops.core.ItemTooltip;
 import io.github.mineboundsdrops.core.Mob;
 import io.github.mineboundsdrops.core.NameMatcher;
 import io.github.mineboundsdrops.core.Pet;
@@ -25,6 +26,7 @@ public final class CoreCheck {
 		bundled(data);
 		recipes(data);
 		pets(data);
+		tooltips(data);
 		names(data);
 		odds();
 		badData();
@@ -70,6 +72,27 @@ public final class CoreCheck {
 						&& (b.mob().level() == 0 || a.mob().level() > 0 && a.mob().level() <= b.mob().level()));
 			}
 		}
+	}
+
+	private static void tooltips(DropData data) {
+		List<String> warnings = new ArrayList<>();
+		var tooltips = ItemTooltip.loadBundled(warnings::add);
+		check("the tooltips load without warnings: " + warnings, warnings.isEmpty());
+		List<String> without = data.items().stream().map(DropItem::slug).filter(slug -> !tooltips.containsKey(slug)).toList();
+		check("every item has a tooltip, except " + without, without.isEmpty());
+
+		ItemTooltip flakes = tooltips.get("faint_crystalline_flakes");
+		List<String> lines = flakes.body().stream().map(ItemTooltip.Row::plain).filter(line -> !line.isEmpty()).toList();
+		check("Faint Crystalline Flakes: " + lines, lines.equals(List.of("Finding shards while mining has a 15%",
+				"chance to grant 1.1x shards.", "coɴsᴜᴍᴇᴅ ᴡʜᴇɴ ɪᴛ ᴛʀɪɢɢᴇʀs", "coʟʟᴇcᴛoʀ: 5")));
+		check("its name's colors", flakes.titleColor(0, 24) != flakes.titleColor(23, 24));
+		ItemTooltip sword = tooltips.get("alchemists_sword");
+		check("Alchemist's Sword has a box: " + sword.frame(), sword.rarity() == 2 && sword.frame().equals(new ItemTooltip.Frame(6, 7, 153, 2)));
+		check("an icon becomes a word", sword.body().stream().anyMatch(row -> row.plain().equals("40 Melee ʙᴀsᴇ sᴛʀᴇɴɢᴛʜ")));
+
+		warnings.clear();
+		check("bad tooltips are skipped", ItemTooltip.load(new StringReader("{\"a\": {\"rarity\": 9}, \"b\": 3}"), warnings::add).isEmpty()
+				&& ItemTooltip.load(new StringReader("nonsense"), warnings::add).isEmpty() && warnings.size() == 3);
 	}
 
 	private static void recipes(DropData data) {
