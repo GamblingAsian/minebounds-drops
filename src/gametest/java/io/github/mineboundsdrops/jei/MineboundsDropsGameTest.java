@@ -462,9 +462,14 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.runOnClient(client -> MineboundsJeiPlugin.hideMinecraft(MineboundsJeiPlugin.runtime));
 		context.waitTicks(20);
 		check("no normal items are listed: " + normalItems(), normalItems() == 0);
-		check("only this mod's entries are left", listed().stream().allMatch(entry -> entry instanceof DropItem
-				|| entry instanceof Mob || entry instanceof Pet) && listed().size() == MineboundsJeiPlugin.DATA.items().size()
-				+ MineboundsJeiPlugin.DATA.mobs().size() + MineboundsJeiPlugin.DATA.pets().size());
+		var data = MineboundsJeiPlugin.DATA;
+		List<String> foreign = listed().stream().filter(entry -> !(entry instanceof DropItem || entry instanceof Mob
+				|| entry instanceof Pet)).map(Object::toString).toList();
+		String counts = listed().stream().filter(entry -> !foreign.contains(entry.toString())).collect(
+				java.util.stream.Collectors.groupingBy(entry -> entry.getClass().getSimpleName(), java.util.TreeMap::new,
+						java.util.stream.Collectors.counting())).toString();
+		check("only this mod's entries are left: " + counts + ", others: " + foreign, foreign.isEmpty()
+				&& counts.equals("{DropItem=" + data.items().size() + ", Mob=" + data.mobs().size() + ", Pet=" + data.pets().size() + "}"));
 		openInventory();
 		context.waitTicks(5);
 		context.takeScreenshot("normal-items-hidden");
