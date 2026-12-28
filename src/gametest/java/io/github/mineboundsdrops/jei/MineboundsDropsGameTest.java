@@ -42,6 +42,7 @@ import net.minecraft.world.item.Items;
 
 /** Uses the mod in the real game with the real JEI, by mouse and keyboard. */
 public final class MineboundsDropsGameTest implements FabricClientGameTest {
+	private final List<String> failures = new ArrayList<>();
 	private ClientGameTestContext context;
 
 	@Override
@@ -55,13 +56,29 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			until("JEI starts with the plugin", 30_000, () -> on(jei -> true) != null);
-			keyIsFree();
-			everyPageIsComplete();
-			clicking();
-			longLists();
-			lookupKey(world);
-			updateCommand();
-			packIcons();
+			part("free key", this::keyIsFree);
+			part("complete pages", this::everyPageIsComplete);
+			part("clicking", this::clicking);
+			part("long lists", this::longLists);
+			part("lookup key", () -> lookupKey(world));
+			part("update command", this::updateCommand);
+			part("pack icons", this::packIcons);
+		}
+
+		if (!failures.isEmpty()) {
+			throw new AssertionError("Failed: " + failures);
+		}
+	}
+
+	/** Goes on to the next part after a failure, so that one run finds every problem. */
+	private void part(String name, Runnable test) {
+		try {
+			test.run();
+		} catch (RuntimeException | AssertionError e) {
+			failures.add(name + ": " + e.getMessage());
+			MineboundsDropsClient.LOGGER.error("[test] {} FAILED", name, e);
+			context.takeScreenshot("failed-" + name.replace(' ', '-'));
+			closeAll();
 		}
 	}
 
@@ -120,7 +137,10 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.takeScreenshot("item-tooltip");
 		click();
 		expectPage("left-click opens Mystic Ash", item("Mystic Ash"));
-		check("rows are Common by level, then Uncommon by level: " + visibleRows(), visibleRows().size() == DropPage.ROWS);
+		// JEI shows as many parts of a list at once as fit in the window.
+		List<Drop> rows = visibleRows();
+		check("rows are Common by level, then Uncommon by level: " + rows, rows.size() >= DropPage.ROWS
+				&& rows.equals(MineboundsJeiPlugin.DATA.mobsThatDrop(item("Mystic Ash")).subList(0, rows.size())));
 		context.takeScreenshot("mystic-ash");
 
 		Drop first = visibleRows().getFirst();
