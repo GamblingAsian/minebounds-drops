@@ -1,6 +1,6 @@
 package io.github.mineboundsdrops.core;
 
-/** The wiki's drop rarities, most common first. The wiki gives no percentages. */
+/** The wiki's drop rarities, most common first. */
 public enum Rarity {
 	COMMON("common", "Common", 0xFF4A4A4A),
 	UNCOMMON("uncommon", "Uncommon", 0xFF1F6F1F),

@@ -63,9 +63,9 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
 		registration.addRecipes(ITEM_PAGES, DATA.items().stream()
-				.flatMap(item -> DropPage.split(item, DATA.mobsThatDrop(item)).stream()).toList());
+				.map(item -> new DropPage<>(item, DATA.mobsThatDrop(item))).toList());
 		registration.addRecipes(MOB_PAGES, DATA.mobs().stream()
-				.flatMap(mob -> DropPage.split(mob, DATA.dropsOf(mob)).stream()).toList());
+				.map(mob -> new DropPage<>(mob, DATA.dropsOf(mob))).toList());
 		MineboundsDropsClient.LOGGER.info("Added {} items and {} mobs to JEI", DATA.items().size(), DATA.mobs().size());
 	}
 

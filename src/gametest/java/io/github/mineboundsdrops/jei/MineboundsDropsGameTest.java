@@ -141,19 +141,17 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.takeScreenshot("item-tooltip");
 		click();
 		expectPage("left-click opens Mystic Ash", item("Mystic Ash"));
-		// JEI shows as many parts of a list at once as fit in the window.
-		List<Drop> rows = visibleRows();
-		check("rows are Common by level, then Uncommon by level: " + rows, rows.size() >= DropPage.ROWS
-				&& rows.equals(MineboundsJeiPlugin.DATA.mobsThatDrop(item("Mystic Ash")).subList(0, rows.size())));
+		check("Mystic Ash is shown once, best odds first: " + rows(), on(jei -> gui(jei).getVisibleRecipeLayouts().size()) == 1
+				&& rows().equals(MineboundsJeiPlugin.DATA.mobsThatDrop(item("Mystic Ash"))));
 		context.takeScreenshot("mystic-ash");
 
-		Drop first = visibleRows().getFirst();
+		Drop first = rows().getFirst();
 		moveToRow(0, 90);
 		context.waitTicks(5);
 		context.takeScreenshot("row-tooltip");
 		click();
 		expectPage("clicking a mob opens its drops", first.mob());
-		Drop back = visibleRows().getFirst();
+		Drop back = rows().getFirst();
 		moveToRow(0, 4);
 		click();
 		expectPage("clicking an item there opens its mobs", back.item());
@@ -186,14 +184,35 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		show(WikiIngredient.ITEM_TYPE, longest);
 		context.waitTicks(3);
 		context.takeScreenshot("longest-list");
-		int pages = on(jei -> gui(jei).getPageCount());
-		int seen = 0;
+		int visible = on(jei -> DropCategory.visibleRows());
+		List<Mob> seen = new ArrayList<>();
 
-		for (int i = 0; i < pages; i++) {
-			seen += visibleRows().size();
-			context.getInput().pressKey(InputConstants.KEY_PAGEDOWN);
-			context.waitTicks(3);
+		for (int row = 0; row < visible; row++) {
+			seen.add(mobInRow(row));
 		}
+
+		// One notch of the wheel brings one more row into view at the bottom.
+		for (int row = visible; row < total; row++) {
+			context.getInput().scroll(-1);
+			context.waitTicks(2);
+			seen.add(mobInRow(visible - 1));
+		}
+
+		check(longest.name() + " shows all " + total + " mobs in order by scrolling, " + visible + " at a time",
+				seen.equals(MineboundsJeiPlugin.DATA.mobsThatDrop(longest).stream().map(Drop::mob).toList()));
+		context.takeScreenshot("longest-list-end");
+		click();
+		expectPage("a row can be clicked after scrolling", seen.getLast());
+		closeAll();
+
+		openInventory();
+		show(WikiIngredient.ITEM_TYPE, longest);
+		context.waitTicks(3);
+		var bar = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
+		move(bar.getX() + bar.getWidth() - 3, bar.getY() + bar.getHeight() - 3);
+		click();
+		check("clicking the bottom of the scroll bar goes to the end", seen.getLast().equals(mobInRow(visible - 1)));
+		closeAll();
 
 		scale(4);
 		openInventory();
@@ -202,8 +221,6 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.takeScreenshot("longest-list-small-screen");
 		closeAll();
 		scale(2);
-		check(longest.name() + " shows all " + total + " mobs over " + pages + " pages, saw " + seen, seen == total);
-		closeAll();
 
 		Mob richest = MineboundsJeiPlugin.DATA.mobs().stream()
 				.max(java.util.Comparator.comparingInt(mob -> MineboundsJeiPlugin.DATA.dropsOf(mob).size())).orElseThrow();
@@ -413,7 +430,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 
 	private void moveToRow(int row, int x) {
 		var layout = on(jei -> gui(jei).getVisibleRecipeLayouts().getFirst().getRect());
-		move(layout.getX() + x, layout.getY() + 24 + row * 20 + 10);
+		move(layout.getX() + x, layout.getY() + DropCategory.HEADER + row * DropList.ROW + 10);
 	}
 
 	private void moveToSlot(int index) {
@@ -449,7 +466,12 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		check(what + ": " + shown, shown.equals("[" + subject + "]"));
 	}
 
-	private List<Drop> visibleRows() {
+	private Mob mobInRow(int row) {
+		moveToRow(row, 90);
+		return on(jei -> gui(jei).getIngredientUnderMouse(WikiIngredient.MOB_TYPE)).orElse(null);
+	}
+
+	private List<Drop> rows() {
 		return on(jei -> gui(jei).getVisibleRecipeLayouts().stream()
 				.map(layout -> (DropPage<?>) layout.getRecipe())
 				.flatMap(page -> page.rows().stream()).toList());

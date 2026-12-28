@@ -20,6 +20,7 @@ public final class CoreCheck {
 		check("the bundled data loads without warnings: " + warnings, warnings.isEmpty());
 		bundled(data);
 		names(data);
+		odds();
 		badData();
 		check("versions", Versions.isNewer("1.10.0", "1.9.2") && !Versions.isNewer("1.0.0", "1.0.0")
 				&& !Versions.isNewer("junk", "1.0.0"));
@@ -34,6 +35,7 @@ public final class CoreCheck {
 				List.of("Illusioner", "Skeletal Acolyte", "Skeletal Magus", "Skeletal Sorcerer", "Vex")));
 		check("Mystic Ash Uncommon", mobs(data, ash, Rarity.UNCOMMON).equals(List.of("Evoker", "Lich", "Witch")));
 		check("Mystic Ash has no other mobs", data.mobsThatDrop(ash).size() == 8);
+		check("Mystic Ash is best from Vex", data.mobsThatDrop(ash).getFirst().mob().name().equals("Vex"));
 
 		Mob miner = data.mobs().stream().filter(mob -> mob.name().equals("Zombie Miner")).findFirst().orElseThrow();
 		check("Zombie Miner is " + miner.place(), miner.level() == 3 && miner.region().equals("Amethyst Forest"));
@@ -43,12 +45,12 @@ public final class CoreCheck {
 		for (DropItem item : data.items()) {
 			List<Drop> drops = data.mobsThatDrop(item);
 			check("someone drops " + item.name(), !drops.isEmpty());
+			check(item.name() + " has odds for every mob", drops.stream().allMatch(drop -> Double.isFinite(drop.oneIn())));
 
 			for (int i = 1; i < drops.size(); i++) {
 				Drop a = drops.get(i - 1);
 				Drop b = drops.get(i);
-				int order = a.rarity().compareTo(b.rarity());
-				check(item.name() + " is sorted", order < 0 || order == 0
+				check(item.name() + " is sorted", a.oneIn() < b.oneIn() || a.oneIn() == b.oneIn()
 						&& (b.mob().level() == 0 || a.mob().level() > 0 && a.mob().level() <= b.mob().level()));
 			}
 		}
@@ -61,6 +63,16 @@ public final class CoreCheck {
 
 	private static boolean has(DropData data, Mob mob, String item, Rarity rarity) {
 		return data.dropsOf(mob).stream().anyMatch(drop -> drop.item().name().equals(item) && drop.rarity() == rarity);
+	}
+
+	private static void odds() {
+		double before = 0;
+
+		for (String odds : List.of("Always", "Almost Always", "1 in 1.2", "1 in 12", "1 in 40 to 100", "1 in 1,218", "", "often")) {
+			double oneIn = new Drop(null, null, Rarity.COMMON, odds).oneIn();
+			check("'" + odds + "' sorts in its place", oneIn > before || odds.equals("often") && oneIn == before);
+			before = oneIn;
+		}
 	}
 
 	private static void names(DropData data) {

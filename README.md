@@ -14,14 +14,16 @@ An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop eac
 ## Use
 
 - Type an item or mob name in JEI's search box. `@minebounds` lists everything from this mod.
-- Click an item, or press **R** on it, to see every mob that drops it: most common first, then lowest level.
-- Click a mob to see its full drop list. Click an item there to go back to that item's mobs.
+- Click an item, or press **R** on it, to see every mob that drops it, best odds first. Scroll the list with the mouse wheel or the bar.
+- Click a mob to see its full drop list, also best odds first. Click an item there to go back to that item's mobs.
 - Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't a known drop, nothing happens.
 - `/mbdrops update` checks this repository for a newer release and gives you the link. It doesn't download anything.
 
 Item pictures come from the resource pack that MineBounds sends you when you join. Before you join, and for mobs, you see vanilla items instead.
 
 ## Data
+
+The odds are the ones that the wiki gives, such as "1 in 16". For a range such as "1 in 40 to 100", the list is sorted by the better end.
 
 Everything comes from the [MineBounds wiki](https://minebounds.com/wiki), saved in `src/main/resources/mineboundsdrops/drops.json`. The mod never reads the wiki while you play. `scraper/report.txt` has the counts, what the wiki doesn't state, and where its pages disagree. When they do, the mob's page is used.
 

@@ -3,10 +3,13 @@ package io.github.mineboundsdrops.jei;
 import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.Mob;
+import java.util.List;
 import java.util.function.Function;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -22,16 +25,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * A heading with one item or mob, and a row for each drop. {@code S} is what the page is about and {@code R} is what
+ * A heading with one item or mob, and a scrolling list with a row for each drop. {@code S} is what the page is about and {@code R} is what
  * its rows link to.
  *
  * <p>Only the heading is registered for lookups. The rows are display-only, so a click on one opens that entry's own
  * page and not every page it appears on.
  */
 final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
-	private static final int WIDTH = 222;
-	private static final int HEADER = 24;
-	private static final int ROW = 20;
+	/** Fits the longest mob name with its level and odds. */
+	private static final int WIDTH = 276;
+	private static final int TEXT_RIGHT = WIDTH - DropList.BAR - 2;
+	static final int HEADER = 24;
 	private static final int TEXT_X = 22;
 	private static final int DARK = 0xFF303030;
 	private static final int GRAY = 0xFF5A5A5A;
@@ -65,7 +69,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	static DropCategory<DropItem, Mob> ofItem(IGuiHelper gui) {
 		return new DropCategory<>(MineboundsJeiPlugin.ITEM_PAGES, "mineboundsdrops.category.item",
 				gui.createDrawableItemStack(new ItemStack(Items.ZOMBIE_HEAD)), WikiIngredient.ITEM, WikiIngredient.MOB, Drop::mob,
-				page -> "Dropped by " + page.total() + (page.total() == 1 ? " mob" : " mobs"),
+				page -> "Dropped by " + page.rows().size() + (page.rows().size() == 1 ? " mob" : " mobs"),
 				drop -> drop.mob().level() > 0 ? "Lv " + drop.mob().level() : "",
 				drop -> drop.mob().region().isEmpty() && drop.mob().boss() ? "Boss" : drop.mob().region());
 	}
@@ -94,7 +98,16 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 
 	@Override
 	public int getHeight() {
-		return HEADER + DropPage.ROWS * ROW;
+		return HEADER + visibleRows() * DropList.ROW;
+	}
+
+	/**
+	 * As many rows as fit in JEI's window, which is 76 pixels less than the screen and between 175 and 350 high. JEI uses
+	 * 48 of those for its buttons and borders.
+	 */
+	static int visibleRows() {
+		int window = Math.clamp(Minecraft.getInstance().getWindow().getGuiScaledHeight() - 76, 175, 350);
+		return (window - 48 - HEADER) / DropList.ROW;
 	}
 
 	@Override
@@ -105,7 +118,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	/** Starts with a slash because JEI uses that to mark pages that are not real recipes. */
 	@Override
 	public Identifier getIdentifier(DropPage<S> page) {
-		return subject.getIdentifier(page.subject()).withPrefix("/").withSuffix("/" + page.number());
+		return subject.getIdentifier(page.subject()).withPrefix("/");
 	}
 
 	@Override
@@ -115,49 +128,49 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		// Lets U and right-click open the same page as R and left-click.
 		builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).add(subjectType, page.subject());
 
-		for (int i = 0; i < page.rows().size(); i++) {
-			Drop drop = page.rows().get(i);
-			builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 2, HEADER + i * ROW + 2)
+		for (Drop drop : page.rows()) {
+			// DropList puts the slots in place.
+			builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 0, 0)
 					.add(linked.getIngredientType(), link.apply(drop))
 					// The whole row can be clicked, not only the icon.
-					.setHoverPadding(1, 1, 1, WIDTH - 20)
-					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(
-							Component.literal("Drop rarity: " + drop.rarity().label())));
+					.setHoverPadding(1, 1, 1, WIDTH - DropList.BAR - 20)
+					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal("Drop rarity: "
+							+ drop.rarity().label() + (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
 		}
+	}
+
+	@Override
+	public void createRecipeExtras(IRecipeExtrasBuilder builder, DropPage<S> page, IFocusGroup focuses) {
+		List<IRecipeSlotDrawable> slots = builder.getRecipeSlots().getSlots(RecipeIngredientRole.RENDER_ONLY);
+		DropList list = new DropList(slots, (graphics, index, y) -> drawRow(graphics, page.rows().get(index), y),
+				HEADER, WIDTH, visibleRows());
+		builder.addSlottedWidget(list, slots);
+		builder.addInputHandler(list);
 	}
 
 	@Override
 	public void draw(DropPage<S> page, IRecipeSlotsView slots, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
 		Font font = Minecraft.getInstance().font;
-		String part = page.count() > 1 ? page.number() + " of " + page.count() : "";
 		left(graphics, font, subject.getDisplayName(page.subject()), 2, DARK, 0);
-		left(graphics, font, summary.apply(page), 12, GRAY, font.width(part));
-		right(graphics, font, part, 12, GRAY);
+		left(graphics, font, summary.apply(page), 12, GRAY, 0);
 
 		if (page.rows().isEmpty()) {
 			left(graphics, font, "The wiki lists no drops", HEADER + 6, GRAY, 0);
 		}
+	}
 
-		for (int i = 0; i < page.rows().size(); i++) {
-			Drop drop = page.rows().get(i);
-			int y = HEADER + i * ROW;
-			graphics.fill(0, y, WIDTH, y + 1, 0x30000000);
+	/** First line: name, level and odds. Second line: region and rarity. */
+	private void drawRow(GuiGraphicsExtractor graphics, Drop drop, int y) {
+		Font font = Minecraft.getInstance().font;
+		String levelText = level.apply(drop);
+		int levelWidth = levelText.isEmpty() ? 0 : font.width(levelText) + 4;
+		int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, levelWidth + font.width(drop.odds()));
+		graphics.text(font, levelText, nameEnd + 4, y + 2, GRAY, false);
+		right(graphics, font, drop.odds(), y + 2, DARK);
 
-			if (mouseX >= 1 && mouseX < WIDTH && mouseY >= y + 1 && mouseY < y + ROW) {
-				graphics.fill(0, y + 1, WIDTH, y + ROW, 0x28FFFFFF);
-			}
-
-			String rarity = drop.rarity().label();
-			int nameEnd = left(graphics, font, linked.getDisplayName(link.apply(drop)), y + 2, DARK, font.width(level.apply(drop)));
-			graphics.text(font, level.apply(drop), nameEnd + 4, y + 2, GRAY, false);
-
-			if (region.apply(drop).isEmpty()) {
-				left(graphics, font, rarity, y + 11, drop.rarity().color(), 0);
-			} else {
-				left(graphics, font, region.apply(drop), y + 11, GRAY, font.width(rarity));
-				right(graphics, font, rarity, y + 11, drop.rarity().color());
-			}
-		}
+		String rarity = drop.rarity().label();
+		left(graphics, font, region.apply(drop), y + 11, GRAY, font.width(rarity));
+		right(graphics, font, rarity, y + 11, drop.rarity().color());
 	}
 
 	/**
@@ -166,7 +179,7 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	 * @return where the text ends
 	 */
 	private static int left(GuiGraphicsExtractor graphics, Font font, String text, int y, int color, int reserved) {
-		int room = WIDTH - TEXT_X - 2 - (reserved > 0 ? reserved + 4 : 0);
+		int room = TEXT_RIGHT - TEXT_X - (reserved > 0 ? reserved + 4 : 0);
 
 		if (font.width(text) > room) {
 			text = font.plainSubstrByWidth(text, room - font.width("...")) + "...";
@@ -177,6 +190,6 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 	}
 
 	private static void right(GuiGraphicsExtractor graphics, Font font, String text, int y, int color) {
-		graphics.text(font, text, WIDTH - 2 - font.width(text), y, color, false);
+		graphics.text(font, text, TEXT_RIGHT - font.width(text), y, color, false);
 	}
 }

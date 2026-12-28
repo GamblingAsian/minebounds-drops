@@ -21,10 +21,10 @@ import java.util.function.Consumer;
 public final class DropData {
 	public static final String FILE = "/mineboundsdrops/drops.json";
 
-	private static final Comparator<Drop> MOB_ORDER = Comparator.comparing(Drop::rarity)
+	private static final Comparator<Drop> MOB_ORDER = Comparator.comparingDouble(Drop::oneIn).thenComparing(Drop::rarity)
 			.thenComparingInt(drop -> drop.mob().level() > 0 ? drop.mob().level() : Integer.MAX_VALUE)
 			.thenComparing(drop -> drop.mob().name());
-	private static final Comparator<Drop> ITEM_ORDER = Comparator.comparing(Drop::rarity)
+	private static final Comparator<Drop> ITEM_ORDER = Comparator.comparingDouble(Drop::oneIn).thenComparing(Drop::rarity)
 			.thenComparing(drop -> drop.item().name());
 
 	private final Map<String, DropItem> items = new LinkedHashMap<>();
@@ -107,7 +107,7 @@ public final class DropData {
 				return;
 			}
 
-			Drop drop = new Drop(mob, item, rarity);
+			Drop drop = new Drop(mob, item, rarity, optional(entry, "odds"));
 			byItem.computeIfAbsent(item.slug(), slug -> new ArrayList<>()).add(drop);
 			byMob.computeIfAbsent(mob.slug(), slug -> new ArrayList<>()).add(drop);
 		});
@@ -157,12 +157,12 @@ public final class DropData {
 		return mobs.get(slug);
 	}
 
-	/** Most common first, then lowest level. */
+	/** Best odds first, then lowest level. */
 	public List<Drop> mobsThatDrop(DropItem item) {
 		return Collections.unmodifiableList(byItem.getOrDefault(item.slug(), List.of()));
 	}
 
-	/** Most common first, then by name. */
+	/** Best odds first, then by name. */
 	public List<Drop> dropsOf(Mob mob) {
 		return Collections.unmodifiableList(byMob.getOrDefault(mob.slug(), List.of()));
 	}

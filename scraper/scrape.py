@@ -175,6 +175,15 @@ def color_rarity(node, colors):
     return next((colors[name] for name in node.classes() if name in colors), None)
 
 
+ODDS = re.compile(r"1 in [\d.,]+( to [\d.,]+)?|Always|Almost Always")
+
+
+def check_odds(odds, where):
+    if not ODDS.fullmatch(odds):
+        raise SystemExit(f"{where}: unknown odds {odds!r}. Nothing was written.")
+    return odds
+
+
 def mob_page(site, link, colors, problems):
     page = site.page(link)
     head = page.content().find("header", "wiki-head")[0]
@@ -193,8 +202,9 @@ def mob_page(site, link, colors, problems):
                 continue
             if color_rarity(a, colors) != RARITIES[word]:
                 problems.append(f"{page.title()}: {href} is under {word} but has the color of another rarity")
-            if drops.setdefault(href, RARITIES[word]) != RARITIES[word]:
-                problems.append(f"{page.title()}: {href} is listed under two rarities")
+            drop = (RARITIES[word], check_odds(a.find("b")[0].text(), page.url))
+            if drops.setdefault(href, drop) != drop:
+                problems.append(f"{page.title()}: {href} is listed twice, with different odds")
     if level is None:
         problems.append(f"{page.title()}: no level on its page")
     if not regions:
@@ -204,7 +214,7 @@ def mob_page(site, link, colors, problems):
 
 
 def item_page(site, link, colors):
-    """The item's name and everything its page says drops it: link -> (name, rarity)."""
+    """The item's name and everything its page says drops it: link -> (name, (rarity, odds))."""
     content = site.page(link).content()
     sources, reading = {}, False
     for node in content.walk():
@@ -213,13 +223,15 @@ def item_page(site, link, colors):
         elif node.tag == "h2":
             reading = False
         elif reading and node.tag == "a" and "wiki-tile" in node.classes():
-            sources[node.attrs["href"]] = (node.find("b")[0].text(), color_rarity(node, colors))
+            name = node.find("b")[0].text()
+            odds = node.text().removeprefix(name).split(" · ")[0].strip()
+            sources[node.attrs["href"]] = (name, (color_rarity(node, colors), check_odds(odds, SITE + link)))
     # The page shows 12 mobs. The rest, behind "Show All", are only in its data, as mob id, odds and rarity number.
     data = site.page(link).data()
     entry = next((x for x in data if isinstance(x, dict) and {"name", "type", "drops"} <= x.keys()), None)
     for row in (data[entry["drops"]] if entry else None) or []:
-        mob, _, rarity = (data[i] for i in data[row])
-        sources.setdefault(f"/wiki/mobs/{mob}", (mob, list(RARITIES.values())[rarity]))
+        mob, odds, rarity = (data[i] for i in data[row])
+        sources.setdefault(f"/wiki/mobs/{mob}", (mob, (list(RARITIES.values())[rarity], check_odds(odds, SITE + link))))
     return site.page(link).title(), sources
 
 
@@ -337,30 +349,31 @@ def main():
 
     # Mob pages against item pages, both ways. The mob page is used.
     for link, mob in mobs.items():
-        for item, rarity in mob["drops"].items():
+        for item, drop in mob["drops"].items():
             other = sources[item].get(link)
             if other is None:
                 mismatches.append(f"{mob['name']} lists {items[item]}, but the item page doesn't list the mob")
-            elif other[1] != rarity:
-                mismatches.append(f"{items[item]} from {mob['name']}: {rarity} on the mob page, {other[1]} on the item page")
+            elif other[1] != drop:
+                mismatches.append(f"{items[item]} from {mob['name']}: {', '.join(drop)} on the mob page, "
+                                  f"{', '.join(map(str, other[1]))} on the item page")
     for item, found in sources.items():
-        for link, (name, rarity) in found.items():
+        for link, (name, _) in found.items():
             if link in mobs and item not in mobs[link]["drops"]:
                 mismatches.append(f"{items[item]} says {name} drops it, but the mob page doesn't list it")
             elif link not in mobs and link not in boss_info:
                 mismatches.append(f"{items[item]} is dropped by {name} ({link}), which is on neither the mobs nor the bosses page")
 
-    # Bosses: the item page gives the rarity word and must name the boss. The boss page's table is the cross-check.
+    # Bosses: the item page gives the rarity word and the odds, and must name the boss. The boss page's table is the cross-check.
     missing = []
     for link, (name, where) in boss_info.items():
-        drops = {item: found[link][1] or "not_listed" for item, found in sources.items() if link in found}
+        drops = {item: (found[link][1][0] or "not_listed", found[link][1][1]) for item, found in sources.items() if link in found}
         page_items = boss_items[link]
         for item in page_items:
             if item not in drops:
                 shared = [n for other, (n, _) in boss_info.items() if other != link and other.split("#")[0] == link.split("#")[0]
                           and other in sources[item]]
                 if not shared:
-                    drops[item] = "not_listed"
+                    drops[item] = ("not_listed", "")
                     mismatches.append(f"{name}'s page lists {items[item]}, but the item page doesn't list the boss")
         mismatches += [f"{items[item]} says {name} drops it, but the boss page doesn't list it"
                        for item in drops if item not in page_items]
@@ -378,8 +391,8 @@ def main():
         "items": sorted(({"slug": slug(i), "name": items[i], "url": SITE + i,
                           "fallback": fallback(items[i], ITEM_ICONS, "paper")} for i in dropped), key=lambda x: x["slug"]),
         "mobs": [dict(mob, fallback=fallback(mob["name"], MOB_ICONS, "name_tag"),
-                      drops=[{"item": slug(i), "rarity": r}
-                             for i, r in sorted(mob["drops"].items(), key=lambda d: (order.index(d[1]), slug(d[0])))])
+                      drops=[{"item": slug(i), "rarity": r, "odds": o}
+                             for i, (r, o) in sorted(mob["drops"].items(), key=lambda d: (order.index(d[1][0]), slug(d[0])))])
                  for mob in sorted(mobs.values(), key=lambda m: m["slug"])],
         "bossesWithoutDrops": missing,
     }
@@ -403,7 +416,7 @@ def main():
         f"Mobs with no drops on their page ({sum(not m['drops'] for m in normal)}): "
         + (", ".join(sorted(m["name"] for m in normal if not m["drops"])) or "none"),
         f"Bosses with no stated drops (missing data): {', '.join(missing) or 'none'}",
-        f"Drops without a stated rarity: {sum(r == 'not_listed' for m in mobs.values() for r in m['drops'].values())}",
+        f"Drops without a stated rarity or odds: {sum(r == 'not_listed' or not o for m in mobs.values() for r, o in m['drops'].values())}",
         f"Items left out because nothing drops them: {', '.join(unused) or 'none'}",
         f"Mismatches between mob or boss pages and item pages: {len(mismatches)}",
         *("  " + m for m in mismatches),
