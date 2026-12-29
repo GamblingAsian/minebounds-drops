@@ -23,6 +23,7 @@ An add-on for [JEI](https://modrinth.com/mod/jei) that shows which mobs drop eac
 - Right-click a material, or press **U** on it, to see everything it makes. A material that is neither dropped, sold nor made, such as raw meat, says where the wiki says to get it.
 - Type a pet's name to find it, and click it to see what it does at every level, how long its energy lasts and how to get it. The pictures at the top right open its egg, the NPC that sells it, and the pet with the same ability and another look. Clicking an egg shows its pet on the second tab.
 - Point at an item in your inventory or a chest and press **Y** to open its page. Change the key in Options > Controls > MineBounds Drops. If the name isn't in the mod's data, nothing happens.
+- On MineBounds, press **U** on an item in your inventory or a chest to see everything it makes. If it makes nothing, U shows where to get it, and does nothing for an item that can only be made. This is JEI's own key for uses, so if you change that one in Controls, this changes too.
 - While you are on MineBounds, JEI hides normal Minecraft items and recipes, because crafting grids, furnaces and the like make nothing there. They are back in other worlds and servers.
 - The mod updates itself. When the game starts it checks this repository's releases, downloads a newer one, tells you in chat, and swaps it in when you close Minecraft. `/mbdrops update` checks right away. An update that needs another version of Minecraft, Fabric or JEI is not installed. Version 1.0.0 can't do this yet, so replace that one by hand.
 

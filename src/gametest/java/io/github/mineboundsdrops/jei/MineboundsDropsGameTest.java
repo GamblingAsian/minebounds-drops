@@ -545,6 +545,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			var player = server.getPlayerList().getPlayers().getFirst();
 			player.getInventory().setItem(0, named(Component.empty().append(icon).append(Component.literal(" §dMystic Ash §7x16"))));
 			player.getInventory().setItem(1, named(Component.literal("Mystic Ashes")));
+			player.getInventory().setItem(2, named(Component.empty().append(icon).append(Component.literal(" Copper Plating"))));
 			SimpleContainer chest = new SimpleContainer(27);
 			chest.setItem(4, named(Component.literal("Tattered Ore Bag")));
 			player.openMenu(new SimpleMenuProvider((id, inventory, who) -> ChestMenu.threeRows(id, inventory, chest),
@@ -578,6 +579,37 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 		context.getInput().pressKey(InputConstants.KEY_Y);
 		context.waitTicks(3);
 		check("an empty slot does nothing", !on(jei -> gui(jei).isOpen()));
+		closeAll();
+
+		// JEI's own key for uses, on real items.
+		openInventory();
+		moveToSlot(38);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_U);
+		expectRecipes("U on a real item shows what it makes", "Masterwork Copper Plating");
+		context.takeScreenshot("real-item-uses");
+		closeAll();
+
+		openInventory();
+		moveToSlot(36);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_U);
+		expectPage("U on a real item that makes nothing shows where to get it", item("Mystic Ash"));
+		closeAll();
+
+		openInventory();
+		moveToSlot(37);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_U);
+		context.waitTicks(3);
+		check("U on an unknown name does nothing", !on(jei -> gui(jei).isOpen()));
+		context.runOnClient(client -> MineboundsJeiPlugin.minecraftHidden = false);
+		moveToSlot(38);
+		context.waitTicks(3);
+		context.getInput().pressKey(InputConstants.KEY_U);
+		context.waitTicks(3);
+		check("U is left to JEI when not on MineBounds", !on(jei -> gui(jei).isOpen()));
+		context.runOnClient(client -> MineboundsJeiPlugin.minecraftHidden = true);
 		closeAll();
 	}
 
