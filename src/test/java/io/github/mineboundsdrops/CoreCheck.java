@@ -124,7 +124,10 @@ public final class CoreCheck {
 				&& sword.about().equals("Melee Weapon · Level 80 to use") && sword.where().equals("Runed Crafting Table"));
 		Recipe bomb = recipe(data, "Shard Bomb");
 		check("Shard Bomb: " + bomb, needs(bomb).equals("1 Fuse Cord, 2 Saltpeter, 2 Charcoal")
-				&& bomb.where().equals("Boomer, Wardenfall · 30 minutes"));
+				&& bomb.about().equals("Mine Bomb · 30 minutes") && bomb.where().equals("Boomer, Wardenfall · -42, 118, 333"));
+		check("Bjorn, who has no shop, has a place", recipe(data, "Masterwork Copper Plating").where().equals("Bjorn, Wardenfall · 76, 117, 252"));
+		check("every NPC that makes something has a place, and no other station has one", data.recipes().stream()
+				.allMatch(recipe -> (recipe.place() != null) == recipe.station().endsWith(", Wardenfall")));
 		check("a cooked food", needs(recipe(data, "Salmon")).equals("1 Raw Salmon"));
 		check("a Masterwork plating", needs(recipe(data, "Masterwork Copper Plating")).equals("1 Copper Plating"));
 		check("a trap", needs(recipe(data, "Bug Net")).equals("2 Coarse Hair, 1 Trampled Branch"));

@@ -506,6 +506,26 @@ def offer(price, amount="1", needs="–"):
     return (f"{amount} for " if amount != "1" else "") + price + (" + materials" if needs != "–" else "")
 
 
+def npc_entry(site, link):
+    """What the wiki's data says about one NPC, with every place where it stands."""
+    data = site.page(link).data()
+    return unpack(data, next(i for i, x in enumerate(data) if isinstance(x, dict) and {"name", "quote"} <= x.keys()))
+
+
+def add_npc_places(site, recipes, problems):
+    """Coordinates for the recipes whose station is an NPC, such as "Boomer, Wardenfall"."""
+    pages = {site.page(link).title(): link for link in links(site.page("/wiki/npcs").content(), "/wiki/npcs/")}
+    for station in dict.fromkeys(r["station"] for r in recipes if ", " in r["station"]):
+        name, region = station.split(", ")
+        at = [x["at"] for x in npc_entry(site, pages[name])["at"] if x["region"] == region] if name in pages else []
+        if len(at) != 1:
+            problems.append(f"{station}: {len(at)} places on the wiki, so its recipes have no coordinates")
+            continue
+        for made in recipes:
+            if made["station"] == station:
+                made["at"] = at[0]
+
+
 def shops(site, problems):
     """NPCs with a shop: who and where they are, and what they sell as (item link, price)."""
     found = []
@@ -532,8 +552,7 @@ def shops(site, problems):
                       for s in item_entry(site, item).get("shops") or [] if s["npc"] == link.split("/")[-1]]
             if stated and sorted(stated) != sorted(price for i, price in sells if i == item):
                 problems.append(f"{page.title()} and the page of {item} give different prices")
-        data = page.data()
-        npc = unpack(data, next(i for i, x in enumerate(data) if isinstance(x, dict) and {"name", "quote"} <= x.keys()))
+        npc = npc_entry(site, link)
         regions = list(dict.fromkeys(at["region"] for at in npc["at"]))
         where = " and ".join(regions) if len(regions) < 3 else f"{len(npc['at'])} places"
         found.append({"slug": link.split("/")[-1], "name": page.title(), "level": None,
@@ -716,6 +735,7 @@ def main():
     bombs, no_bomb = bomb_recipes(site, problems)
     cooked, not_cooked = cooking_recipes(site, problems, mismatches)
     recipes += bombs + cooked + masterwork_recipes(site, recipes, problems) + seller_recipes(site, problems)
+    add_npc_places(site, recipes, problems)
     used = list(dict.fromkeys(i for r in recipes for i in [r["makes"], *(m for m, _ in r["from"])]))
     npcs = shops(site, problems)
     sold = {item for npc in npcs for item, _ in npc["drops"]}
