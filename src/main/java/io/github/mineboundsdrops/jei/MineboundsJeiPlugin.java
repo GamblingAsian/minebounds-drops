@@ -1,5 +1,6 @@
 package io.github.mineboundsdrops.jei;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.mineboundsdrops.MineboundsDropsClient;
 import io.github.mineboundsdrops.core.DropData;
 import io.github.mineboundsdrops.core.DropItem;
@@ -28,6 +29,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -157,12 +159,24 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 		runtime = null;
 	}
 
-	/**
-	 * Opens the drops and the recipe of the real item under the mouse.
-	 *
-	 * @return false if nothing was opened, because no item is there or its name is not on the wiki
-	 */
+	/** Opens the drops and the recipe of the real item under the mouse. False if there is none that the wiki knows. */
 	public static boolean showHovered(Screen screen) {
+		return showHovered(screen, RecipeIngredientRole.OUTPUT);
+	}
+
+	/**
+	 * Opens what the real item under the mouse makes, if the key is JEI's own for uses. JEI only knows the Minecraft item
+	 * that the server's item is based on. Elsewhere than on MineBounds, a normal item with the same name is left to JEI.
+	 *
+	 * @return false if JEI should handle the key
+	 */
+	public static boolean showHoveredUses(Screen screen, KeyEvent event) {
+		return runtime != null && minecraftHidden
+				&& runtime.getKeyMappings().getShowUses().isActiveAndMatches(InputConstants.getKey(event))
+				&& showHovered(screen, RecipeIngredientRole.INPUT);
+	}
+
+	private static boolean showHovered(Screen screen, RecipeIngredientRole role) {
 		IJeiRuntime jei = runtime;
 
 		if (jei == null || jei.getGuiRuntime().getIngredientListOverlay().hasKeyboardFocus()) {
@@ -184,7 +198,7 @@ public final class MineboundsJeiPlugin implements IModPlugin {
 		}
 
 		jei.getGuiRuntime().getRecipesGui().show(jei.getJeiHelpers().getFocusFactory()
-				.createFocus(RecipeIngredientRole.OUTPUT, WikiIngredient.ITEM_TYPE, item));
+				.createFocus(role, WikiIngredient.ITEM_TYPE, item));
 		return true;
 	}
 

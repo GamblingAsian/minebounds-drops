@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
+import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -43,9 +44,15 @@ public final class MineboundsDropsClient implements ClientModInitializer {
 				new KeyMapping("key.mineboundsdrops.lookup", InputConstants.KEY_Y, category));
 
 		// A key mapping does not fire while a screen is open, so the key is read from the screen.
-		ScreenEvents.AFTER_INIT.register((client, screen, width, height) ->
-				ScreenKeyboardEvents.allowKeyPress(screen).register((current, event) ->
-						!lookup.matches(event) || isTyping(current) || !MineboundsJeiPlugin.showHovered(current)));
+		Identifier beforeJei = id("before_jei");
+		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+			var keyPress = ScreenKeyboardEvents.allowKeyPress(screen);
+			keyPress.register((current, event) ->
+					!lookup.matches(event) || isTyping(current) || !MineboundsJeiPlugin.showHovered(current));
+			// JEI takes its own keys on every item, also when it has nothing to show.
+			keyPress.addPhaseOrdering(beforeJei, Event.DEFAULT_PHASE);
+			keyPress.register(beforeJei, (current, event) -> isTyping(current) || !MineboundsJeiPlugin.showHoveredUses(current, event));
+		});
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
 				dispatcher.register(ClientCommands.literal("mbdrops")
