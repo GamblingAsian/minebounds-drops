@@ -22221,6 +22221,11 @@
      "item": "charcoal",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22247,6 +22252,11 @@
      "item": "saltpeter",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22269,6 +22279,11 @@
      "item": "charcoal",
      "count": 2
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22295,6 +22310,11 @@
      "item": "phosphor",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22317,6 +22337,11 @@
      "item": "phosphor",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22343,6 +22368,11 @@
      "item": "flint",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22365,6 +22395,11 @@
      "item": "pyrite",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22391,6 +22426,11 @@
      "item": "magnesite",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22417,6 +22457,11 @@
      "item": "phosphor",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22439,6 +22484,11 @@
      "item": "pyrite",
      "count": 1
     }
+   ],
+   "at": [
+    -42,
+    118,
+    333
    ]
   },
   {
@@ -22845,6 +22895,11 @@
      "item": "reinforcement_copper_plating",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22859,6 +22914,11 @@
      "item": "reinforcement_leather_hide",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22873,6 +22933,11 @@
      "item": "reinforcement_gemplate_amethyst",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22887,6 +22952,11 @@
      "item": "reinforcement_golden_plating",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22901,6 +22971,11 @@
      "item": "reinforcement_leather_reinforced",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22915,6 +22990,11 @@
      "item": "reinforcement_gemplate_topaz",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22929,6 +23009,11 @@
      "item": "reinforcement_chainmail_plating",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22943,6 +23028,11 @@
      "item": "reinforcement_leather_studded",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22957,6 +23047,11 @@
      "item": "reinforcement_gemplate_sapphire",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22971,6 +23066,11 @@
      "item": "reinforcement_iron_plating",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22985,6 +23085,11 @@
      "item": "reinforcement_leather_dire",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -22999,6 +23104,11 @@
      "item": "reinforcement_gemplate_diamond",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23013,6 +23123,11 @@
      "item": "reinforcement_netherite_plating",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23027,6 +23142,11 @@
      "item": "reinforcement_leather_scaled",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23041,6 +23161,11 @@
      "item": "reinforcement_gemplate_emerald",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23055,6 +23180,11 @@
      "item": "reinforcement_obsidian_plating",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23069,6 +23199,11 @@
      "item": "reinforcement_leather_radiant",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23083,6 +23218,11 @@
      "item": "reinforcement_gemplate_ruby",
      "count": 1
     }
+   ],
+   "at": [
+    76,
+    117,
+    252
    ]
   },
   {
@@ -23097,6 +23237,11 @@
      "item": "stabilized_core_1",
      "count": 5
     }
+   ],
+   "at": [
+    -47,
+    119,
+    255
    ]
   },
   {
@@ -23111,6 +23256,11 @@
      "item": "stabilized_core_1",
      "count": 5
     }
+   ],
+   "at": [
+    -47,
+    119,
+    255
    ]
   },
   {
@@ -23125,6 +23275,11 @@
      "item": "stabilized_core_2",
      "count": 5
     }
+   ],
+   "at": [
+    -47,
+    119,
+    255
    ]
   },
   {
@@ -23139,6 +23294,11 @@
      "item": "stabilized_core_3",
      "count": 5
     }
+   ],
+   "at": [
+    -47,
+    119,
+    255
    ]
   },
   {
@@ -23153,6 +23313,11 @@
      "item": "stabilized_core_3",
      "count": 5
     }
+   ],
+   "at": [
+    -47,
+    119,
+    255
    ]
   },
   {
@@ -23171,6 +23336,11 @@
      "item": "trampled_branch",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   },
   {
@@ -23185,6 +23355,11 @@
      "item": "primitive_metal",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   },
   {
@@ -23203,6 +23378,11 @@
      "item": "coarse_hair",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   },
   {
@@ -23221,6 +23401,11 @@
      "item": "coiled_fur",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   },
   {
@@ -23239,6 +23424,11 @@
      "item": "jagged_bone",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   },
   {
@@ -23261,6 +23451,11 @@
      "item": "coiled_fur",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   },
   {
@@ -23279,6 +23474,11 @@
      "item": "jagged_bone",
      "count": 1
     }
+   ],
+   "at": [
+    -9,
+    120,
+    195
    ]
   }
  ],

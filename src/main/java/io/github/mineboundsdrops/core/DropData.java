@@ -138,7 +138,8 @@ public final class DropData {
 		}
 
 		JsonElement level = json.get("level");
-		Recipe recipe = new Recipe(known(json, "makes"), count(json), text(json, "station"), optional(json, "kind"),
+		Recipe recipe = new Recipe(known(json, "makes"), count(json), text(json, "station"),
+				json.has("at") ? place(text(json, "station"), json) : null, optional(json, "kind"),
 				level == null || level.isJsonNull() ? 0 : level.getAsInt(), optional(json, "note"), List.copyOf(needs));
 
 		if (recipes.putIfAbsent(recipe.makes().slug(), recipe) != null) {
@@ -216,13 +217,15 @@ public final class DropData {
 		List<Place> places = new ArrayList<>();
 
 		if (json.has("places")) {
-			each(json, "places", warn, entry -> {
-				JsonArray at = entry.getAsJsonArray("at");
-				places.add(new Place(text(entry, "name"), at.get(0).getAsInt(), at.get(1).getAsInt(), at.get(2).getAsInt()));
-			});
+			each(json, "places", warn, entry -> places.add(place(text(entry, "name"), entry)));
 		}
 
 		return List.copyOf(places);
+	}
+
+	private static Place place(String name, JsonObject json) {
+		JsonArray at = json.getAsJsonArray("at");
+		return new Place(name, at.get(0).getAsInt(), at.get(1).getAsInt(), at.get(2).getAsInt());
 	}
 
 	/** Null if the data has none. */
