@@ -318,9 +318,10 @@ def odds_by_place(site, link, mob, mismatches):
         heads = [th.text() for th in table.find("th")]
         rows = [row.find("td") for row in table.find("tr") if row.find("td")]
         if heads[:1] == ["Drop"]:
-            names = {i: f"{head} Door" if f"{head} Door" in doors else re.sub(r"^Odds at ", "Strength ", head)
-                     for i, head in enumerate(heads) if i and head != "At Strength"}
-            for cells in rows:
+            # Other tables have one column with the odds, or one for each boss on the page, which are the mob's odds anyway.
+            names = {i: f"{head} Door" if f"{head} Door" in doors else head.replace("Odds at ", "Strength ")
+                     for i, head in enumerate(heads) if f"{head} Door" in doors or head.startswith("Odds at ")}
+            for cells in rows if names else []:
                 for item in links(cells[0], ITEM):
                     found[item] = [(name, cells[i].text()) for i, name in names.items()]
         elif heads[:1] == ["Delve Level"]:
