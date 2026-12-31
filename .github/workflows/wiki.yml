@@ -27,7 +27,7 @@ jobs:
 
       # GitHub turns a schedule off when a repository is quiet for 60 days. This starts that count again.
       - name: Keep the schedule on
-        run: gh workflow enable wiki.yml
+        run: gh api -X PUT repos/$GITHUB_REPOSITORY/actions/workflows/wiki.yml/enable || echo '::warning::Could not renew the schedule'
 
       - name: Read the wiki
         id: wiki

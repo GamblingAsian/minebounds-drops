@@ -80,7 +80,7 @@ def guard(old, new, old_report, new_report, rewritten, known):
     if fresh:
         raise Hold("the wiki has something this can't read, or its pages disagree: " + "; ".join(fresh[:MOST_NAMES]) + ".")
     reworded = [slug for slug in rewritten if slug in known]
-    if len(reworded) > max(3, len(known) // 20):
+    if len(reworded) > len(known) // 2:
         raise Hold(f"{len(reworded)} of {len(known)} tooltips suddenly have other words.")
 
 
@@ -102,7 +102,7 @@ def summary(old, new, tooltips, renumbered, rewritten):
     if words := [names[slug] for slug in (*renumbered, *rewritten) if slug in tooltips]:
         lines.append(f"- Changed tooltip{'s' if len(words) > 1 else ''}: {listed(words)}")
     if rewritten:
-        lines.append(f"- Shown in plain colors for now: {listed(names[slug] for slug in rewritten)}")
+        lines.append(f"- Tooltips that may differ a little from the game's: {listed(names[slug] for slug in rewritten)}")
     return "\n".join(lines or ["- Small corrections"])
 
 

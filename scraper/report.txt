@@ -1,16 +1,16 @@
-MineBounds wiki, read 2026-12-28
+MineBounds wiki, read 2026-12-31
 Mobs: 117 (expected 117)
-Bosses: 6 (Giant Sludge, Gemstone Scorpion, The Basilisk, The Infested One, The Devourer, The Ascended Basilisk)
-Unique items: 679 (300 dropped, 379 only made, sold or hatched)
-Mob and item pairs: 1773 (1710 from mobs, 63 from bosses)
+Bosses: 8 (Giant Sludge, Gemstone Scorpion, The Basilisk, The Animator, The Infested One, The Devourer, The Ascended Basilisk, The Ascended Animator)
+Unique items: 690 (305 dropped, 385 only made, sold or hatched)
+Mob and item pairs: 1809 (1710 from mobs, 99 from bosses)
 Rows in the drops page's table: 270; in the table but dropped by no mob or boss page: none; dropped by a mob but not in the table: none
 Mobs with no drops on their page (16): Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dune Moth, Fennec, Forest Critter, Forgelord, Forgewalker, Lily Paddle, Myre Butterfly, Ochre Butterfly, Tadpole, Viper Eel, Volcanic Salamander
 Bosses with no stated drops (missing data): none
 Drops without a stated rarity or odds: 0
 Mobs and bosses without coordinates on the wiki: Amethyst Beetle, Amethyst Butterfly, Axolotl, Bloodwing Butterfly, Cinderwing Butterfly, Dolphin, Dune Moth, Evil Ent, Fennec, Forest Critter, Forgelord, Forgewalker, Infested Creeper, Infested Evoker, Infested Skeleton, Infested Slime, Infested Warden, Infested Zombie, Lava Fly, Lich, Lily Paddle, Murk Wolf, Myre Butterfly, Ochre Butterfly, Reaver, Tadpole, Viper Eel, Volcanic Salamander
 Mobs and bosses without Defense on the wiki: Amethyst Beetle, Fennec, Forest Critter, Lily Paddle, Volcanic Salamander
-Recipes: 246 (178 Runed Crafting Table, 10 Boomer, Wardenfall, 28 Runed Campfire or Pocket Flame, 18 Bjorn, Wardenfall, 5 Ol'dur, Wardenfall, 7 Ruth, Wardenfall)
-NPC shops: 8 (C-136 30, Hubert 5, Boomer 1, Hela 6, Ol'dur 16, Ruth 9, Jasper 6, Melanie 36), 109 items
+Recipes: 248 (180 Runed Crafting Table, 10 Boomer, Wardenfall, 28 Runed Campfire or Pocket Flame, 18 Bjorn, Wardenfall, 5 Ol'dur, Wardenfall, 7 Ruth, Wardenfall)
+NPC shops: 9 (C-136 31, Hubert 5, Boomer 1, Hela 6, Ol'dur 16, Ruth 9, Sawyer 3, Jasper 6, Melanie 36), 113 items
 Pets: 19 (11 from eggs, 7 sold by an NPC, 1 from the Battle Pass)
 Bombs without a recipe: Stock Bomb (Boomer can't build it)
 Food that isn't cooked from raw food: Pillager Rations, Smoldering Steak
