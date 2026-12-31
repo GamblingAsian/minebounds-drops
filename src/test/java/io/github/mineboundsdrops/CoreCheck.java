@@ -64,6 +64,7 @@ public final class CoreCheck {
 		check("mobs with Defense", data.mobs().stream().filter(mob -> mob.defense() != null).count() >= 100
 				&& data.mobs().stream().allMatch(mob -> mob.kind() != Mob.Kind.NPC || mob.defense() == null));
 		check("recipes: " + data.recipes().size(), data.recipes().size() >= 200);
+		check("every recipe's materials fit on its page", data.recipes().stream().allMatch(recipe -> recipe.materials().size() <= 9));
 		check("every NPC that makes something has a place, and no other station has one", data.recipes().stream()
 				.allMatch(recipe -> (recipe.place() != null) == recipe.station().contains(", ")));
 		check("every shop has a place and sells something", data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.NPC)
