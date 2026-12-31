@@ -1,0 +1,72 @@
+name: wiki
+
+# Reads the wiki once a day. If something on it changed, commits the new data to main and has build.yml release it.
+on:
+  schedule:
+    # 3:41 or 4:41 in the morning in Chicago. GitHub can start it some minutes late.
+    - cron: '41 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: wiki
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      # GitHub turns a schedule off when a repository is quiet for 60 days. This starts that count again.
+      - name: Keep the schedule on
+        run: gh workflow enable wiki.yml
+
+      - name: Read the wiki
+        id: wiki
+        run: python3 scraper/update.py
+
+      - name: Set up JDK 25
+        if: steps.wiki.outputs.changed == 'true'
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: Set up Gradle
+        if: steps.wiki.outputs.changed == 'true'
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+
+      - name: Build and check the data
+        if: steps.wiki.outputs.changed == 'true'
+        run: gradle build --stacktrace
+
+      # If main got other work in the meantime, the push fails and tomorrow's check tries again.
+      - name: Save the new data
+        if: steps.wiki.outputs.changed == 'true'
+        run: |
+          version=$(grep '^version=' gradle.properties | cut -d= -f2)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add gradle.properties scraper/report.txt src/main/resources/mineboundsdrops
+          { echo "Wiki update ($version)"; echo; cat scraper/.cache/summary.md; } | git commit -F -
+          git push origin HEAD:${{ github.event.repository.default_branch }}
+
+      # A push from here doesn't start build.yml. This also catches up if a release failed on an earlier day.
+      - name: Release
+        run: |
+          version=$(grep '^version=' gradle.properties | cut -d= -f2)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is the newest version and is released"
+          else
+            gh workflow run build.yml --ref ${{ github.event.repository.default_branch }}
+          fi

@@ -1,0 +1,1143 @@
+{
+ "source": "https://minebounds.com/wiki",
+ "read": "2026-12-28",
+ "items": [
+  {
+   "slug": "advanced_forging_steel",
+   "name": "Advanced Forging Steel",
+   "url": "https://minebounds.com/wiki/items/advanced_forging_steel",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "alchemists_sword",
+   "name": "Alchemist's Sword",
+   "url": "https://minebounds.com/wiki/items/alchemists_sword",
+   "fallback": "minecraft:iron_sword"
+  },
+  {
+   "slug": "basic_thread",
+   "name": "Basic Thread",
+   "url": "https://minebounds.com/wiki/items/basic_thread",
+   "fallback": "minecraft:string"
+  },
+  {
+   "slug": "bomb_shard_bomb",
+   "name": "Shard Bomb",
+   "url": "https://minebounds.com/wiki/items/bomb_shard_bomb",
+   "fallback": "minecraft:tnt"
+  },
+  {
+   "slug": "bug_net",
+   "name": "Bug Net",
+   "url": "https://minebounds.com/wiki/items/bug_net",
+   "fallback": "minecraft:iron_trapdoor"
+  },
+  {
+   "slug": "charcoal",
+   "name": "Charcoal",
+   "url": "https://minebounds.com/wiki/items/charcoal",
+   "fallback": "minecraft:charcoal"
+  },
+  {
+   "slug": "coarse_hair",
+   "name": "Coarse Hair",
+   "url": "https://minebounds.com/wiki/items/coarse_hair",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "faint_crystalline_flakes",
+   "name": "Faint Crystalline Flakes",
+   "url": "https://minebounds.com/wiki/items/faint_crystalline_flakes",
+   "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "fuse_cord",
+   "name": "Fuse Cord",
+   "url": "https://minebounds.com/wiki/items/fuse_cord",
+   "fallback": "minecraft:string"
+  },
+  {
+   "slug": "mystic_ash",
+   "name": "Mystic Ash",
+   "url": "https://minebounds.com/wiki/items/mystic_ash",
+   "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "pet_egg_fire_dragon",
+   "name": "Fire Dragon Egg",
+   "url": "https://minebounds.com/wiki/items/pet_egg_fire_dragon",
+   "fallback": "minecraft:egg",
+   "sources": [
+    "Can be in a Luxury Treasure Map"
+   ]
+  },
+  {
+   "slug": "pet_egg_lava_golem",
+   "name": "Lava Golem Egg",
+   "url": "https://minebounds.com/wiki/items/pet_egg_lava_golem",
+   "fallback": "minecraft:egg",
+   "sources": [
+    "Can be in an Elder Treasure Map"
+   ]
+  },
+  {
+   "slug": "raw_salmon",
+   "name": "Raw Salmon",
+   "url": "https://minebounds.com/wiki/items/raw_salmon",
+   "fallback": "minecraft:salmon",
+   "sources": [
+    "Caught with a trap: Salmon"
+   ]
+  },
+  {
+   "slug": "reinforcement_copper_plating",
+   "name": "Copper Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_copper_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "reinforcement_masterwork_copper_plating",
+   "name": "Masterwork Copper Plating",
+   "url": "https://minebounds.com/wiki/items/reinforcement_masterwork_copper_plating",
+   "fallback": "minecraft:iron_ingot"
+  },
+  {
+   "slug": "salmon",
+   "name": "Salmon",
+   "url": "https://minebounds.com/wiki/items/salmon",
+   "fallback": "minecraft:salmon"
+  },
+  {
+   "slug": "saltpeter",
+   "name": "Saltpeter",
+   "url": "https://minebounds.com/wiki/items/saltpeter",
+   "fallback": "minecraft:gunpowder"
+  },
+  {
+   "slug": "sewer_key",
+   "name": "Sewer Key",
+   "url": "https://minebounds.com/wiki/items/sewer_key",
+   "fallback": "minecraft:tripwire_hook"
+  },
+  {
+   "slug": "tattered_ore_bag",
+   "name": "Tattered Ore Bag",
+   "url": "https://minebounds.com/wiki/items/tattered_ore_bag",
+   "fallback": "minecraft:bundle"
+  },
+  {
+   "slug": "trampled_branch",
+   "name": "Trampled Branch",
+   "url": "https://minebounds.com/wiki/items/trampled_branch",
+   "fallback": "minecraft:stick"
+  },
+  {
+   "slug": "witchs_compound",
+   "name": "Witch's Compound",
+   "url": "https://minebounds.com/wiki/items/witchs_compound",
+   "fallback": "minecraft:paper"
+  }
+ ],
+ "mobs": [
+  {
+   "slug": "evoker",
+   "name": "Evoker",
+   "level": 112,
+   "region": "Amethyst Forest",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/evoker",
+   "places": [
+    {
+     "name": "Magic Ruins",
+     "at": [
+      -176,
+      90,
+      539
+     ]
+    },
+    {
+     "name": "Magic Ruins",
+     "at": [
+      192,
+      135,
+      885
+     ]
+    },
+    {
+     "name": "Magic Ruins",
+     "at": [
+      -236,
+      84,
+      401
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "107",
+    "ranged": "107",
+    "magic": "Immune"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "uncommon",
+     "odds": "1 in 10"
+    },
+    {
+     "item": "saltpeter",
+     "rarity": "uncommon",
+     "odds": "1 in 13"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "giant_amethyst_beetle",
+   "name": "Giant Amethyst Beetle",
+   "level": 110,
+   "region": "Amethyst Forest",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/giant_amethyst_beetle",
+   "places": [
+    {
+     "name": "Giant Amethyst Beetles",
+     "at": [
+      113,
+      114,
+      758
+     ]
+    },
+    {
+     "name": "Giant Amethyst Beetles",
+     "at": [
+      128,
+      117,
+      718
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "Immune",
+    "ranged": "Immune",
+    "magic": "105"
+   },
+   "drops": [],
+   "fallback": "minecraft:spider_eye"
+  },
+  {
+   "slug": "hoglin",
+   "name": "Hoglin",
+   "level": 42,
+   "region": "Badlands",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/hoglin",
+   "places": [
+    {
+     "name": "Hoglins",
+     "at": [
+      -291,
+      73,
+      313
+     ]
+    },
+    {
+     "name": "Hoglins",
+     "at": [
+      -283,
+      77,
+      291
+     ]
+    },
+    {
+     "name": "Hoglins",
+     "at": [
+      -263,
+      69,
+      307
+     ]
+    },
+    {
+     "name": "Hoglins",
+     "at": [
+      -222,
+      127,
+      165
+     ]
+    },
+    {
+     "name": "Hoglins",
+     "at": [
+      -196,
+      131,
+      172
+     ]
+    },
+    {
+     "name": "Hoglins",
+     "at": [
+      -175,
+      134,
+      164
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "50",
+    "ranged": "64",
+    "magic": "50"
+   },
+   "drops": [
+    {
+     "item": "trampled_branch",
+     "rarity": "common",
+     "odds": "1 in 4.1"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "illusioner",
+   "name": "Illusioner",
+   "level": 119,
+   "region": "Wetlands",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/illusioner",
+   "places": [
+    {
+     "name": "Illusioner",
+     "at": [
+      -499,
+      52,
+      740
+     ]
+    },
+    {
+     "name": "Illusioner",
+     "at": [
+      -542,
+      52,
+      760
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "159",
+    "ranged": "114",
+    "magic": "132"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "common",
+     "odds": "1 in 9.6"
+    },
+    {
+     "item": "charcoal",
+     "rarity": "uncommon",
+     "odds": "1 in 24"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "lich",
+   "name": "Lich",
+   "level": 76,
+   "region": "Deadlands",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/lich",
+   "places": [],
+   "defense": {
+    "melee": "77",
+    "ranged": "77",
+    "magic": "92"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "uncommon",
+     "odds": "1 in 11"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "skeletal_acolyte",
+   "name": "Skeletal Acolyte",
+   "level": 28,
+   "region": "Amethyst Forest",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/skeletal_acolyte",
+   "places": [
+    {
+     "name": "Magic Circle",
+     "at": [
+      -122,
+      72,
+      489
+     ]
+    },
+    {
+     "name": "Magic Circle",
+     "at": [
+      -42,
+      71,
+      415
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "37",
+    "ranged": "37",
+    "magic": "37"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "common",
+     "odds": "1 in 2.8"
+    },
+    {
+     "item": "saltpeter",
+     "rarity": "rare",
+     "odds": "1 in 40"
+    },
+    {
+     "item": "sewer_key",
+     "rarity": "rare",
+     "odds": "1 in 76"
+    }
+   ],
+   "fallback": "minecraft:skeleton_skull"
+  },
+  {
+   "slug": "skeletal_magus",
+   "name": "Skeletal Magus",
+   "level": 107,
+   "region": "Volcano",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/skeletal_magus",
+   "places": [
+    {
+     "name": "Burning Isle",
+     "at": [
+      804,
+      107,
+      -815
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "103",
+    "ranged": "103",
+    "magic": "121"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "common",
+     "odds": "1 in 6.2"
+    }
+   ],
+   "fallback": "minecraft:skeleton_skull"
+  },
+  {
+   "slug": "skeletal_sorcerer",
+   "name": "Skeletal Sorcerer",
+   "level": 54,
+   "region": "Desert",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/skeletal_sorcerer",
+   "places": [
+    {
+     "name": "Magic Temple",
+     "at": [
+      -353,
+      82,
+      5
+     ]
+    },
+    {
+     "name": "Magic Temple",
+     "at": [
+      -350,
+      82,
+      -38
+     ]
+    },
+    {
+     "name": "Magic Temple",
+     "at": [
+      -349,
+      82,
+      50
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "89",
+    "ranged": "59",
+    "magic": "59"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "common",
+     "odds": "1 in 2.6"
+    }
+   ],
+   "fallback": "minecraft:skeleton_skull"
+  },
+  {
+   "slug": "vex",
+   "name": "Vex",
+   "level": 24,
+   "region": "Amethyst Forest",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/vex",
+   "places": [
+    {
+     "name": "Soul Shrine",
+     "at": [
+      -5,
+      77,
+      418
+     ]
+    },
+    {
+     "name": "Soul Shrine",
+     "at": [
+      228,
+      99,
+      170
+     ]
+    },
+    {
+     "name": "Soul Shrine",
+     "at": [
+      -152,
+      109,
+      288
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "34",
+    "ranged": "57",
+    "magic": "34"
+   },
+   "drops": [
+    {
+     "item": "mystic_ash",
+     "rarity": "common",
+     "odds": "1 in 1.4"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "witch",
+   "name": "Witch",
+   "level": 73,
+   "region": "Wetlands",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/witch",
+   "places": [
+    {
+     "name": "Witch Hut",
+     "at": [
+      -506,
+      59,
+      525
+     ]
+    },
+    {
+     "name": "Witch Hut",
+     "at": [
+      -433,
+      67,
+      792
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "74",
+    "ranged": "74",
+    "magic": "74"
+   },
+   "drops": [
+    {
+     "item": "charcoal",
+     "rarity": "uncommon",
+     "odds": "1 in 21"
+    },
+    {
+     "item": "mystic_ash",
+     "rarity": "uncommon",
+     "odds": "1 in 16"
+    },
+    {
+     "item": "witchs_compound",
+     "rarity": "very_rare",
+     "odds": "1 in 247"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "zombie_miner",
+   "name": "Zombie Miner",
+   "level": 3,
+   "region": "Amethyst Forest",
+   "kind": "mob",
+   "url": "https://minebounds.com/wiki/mobs/zombie_miner",
+   "places": [
+    {
+     "name": "Forest Camp",
+     "at": [
+      394,
+      88,
+      335
+     ]
+    },
+    {
+     "name": "Cave Camp",
+     "at": [
+      161,
+      58,
+      462
+     ]
+    },
+    {
+     "name": "Cave Camp",
+     "at": [
+      78,
+      63,
+      418
+     ]
+    },
+    {
+     "name": "Cave Camp",
+     "at": [
+      288,
+      64,
+      458
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "16",
+    "ranged": "16",
+    "magic": "16"
+   },
+   "drops": [
+    {
+     "item": "tattered_ore_bag",
+     "rarity": "common",
+     "odds": "1 in 1.2"
+    },
+    {
+     "item": "sewer_key",
+     "rarity": "very_rare",
+     "odds": "1 in 167"
+    }
+   ],
+   "fallback": "minecraft:zombie_head"
+  }
+ ],
+ "npcs": [
+  {
+   "slug": "hela",
+   "name": "Hela",
+   "level": null,
+   "region": "Tailor · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/hela",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      -46,
+      117,
+      287
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "basic_thread",
+     "rarity": "sold",
+     "odds": "1,000 Gems"
+    }
+   ]
+  },
+  {
+   "slug": "jasper",
+   "name": "Jasper",
+   "level": null,
+   "region": "Pets · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/jasper",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      113,
+      118,
+      175
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": []
+  }
+ ],
+ "recipes": [
+  {
+   "station": "Runed Crafting Table",
+   "makes": "alchemists_sword",
+   "count": 1,
+   "kind": "Melee Weapon",
+   "level": 80,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_forging_steel",
+     "count": 2
+    },
+    {
+     "item": "witchs_compound",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Boomer, Wardenfall",
+   "makes": "bomb_shard_bomb",
+   "count": 1,
+   "kind": "Mine Bomb",
+   "level": null,
+   "note": "30 minutes",
+   "from": [
+    {
+     "item": "fuse_cord",
+     "count": 1
+    },
+    {
+     "item": "saltpeter",
+     "count": 2
+    },
+    {
+     "item": "charcoal",
+     "count": 2
+    }
+   ],
+   "at": [
+    -42,
+    118,
+    333
+   ]
+  },
+  {
+   "station": "Runed Campfire or Pocket Flame",
+   "makes": "salmon",
+   "count": 1,
+   "kind": "Food",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "raw_salmon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Bjorn, Wardenfall",
+   "makes": "reinforcement_masterwork_copper_plating",
+   "count": 1,
+   "kind": "Plating",
+   "level": 20,
+   "note": "1,000 Gems",
+   "from": [
+    {
+     "item": "reinforcement_copper_plating",
+     "count": 1
+    }
+   ],
+   "at": [
+    76,
+    117,
+    252
+   ]
+  },
+  {
+   "station": "Ruth, Wardenfall",
+   "makes": "bug_net",
+   "count": 1,
+   "kind": "",
+   "level": null,
+   "note": "250 Gems",
+   "from": [
+    {
+     "item": "coarse_hair",
+     "count": 2
+    },
+    {
+     "item": "trampled_branch",
+     "count": 1
+    }
+   ],
+   "at": [
+    -9,
+    120,
+    195
+   ]
+  }
+ ],
+ "pets": [
+  {
+   "slug": "blackstone_armadillo",
+   "name": "Blackstone Armadillo",
+   "url": "https://minebounds.com/wiki/pets/blackstone_armadillo",
+   "rarity": "Ultra Rare",
+   "ability": "Every find of shards by hand gives more shards. The percentage is added to the other shard boosts you have.",
+   "stat": "Shard Find Amount",
+   "unit": "%",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lasts": "100 shard finds",
+   "get": "Animal Trainer shop (Jasper), 2,200 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "armadillo"
+   ],
+   "fallback": "minecraft:armadillo_scute"
+  },
+  {
+   "slug": "black_hedgehog",
+   "name": "Black Hedgehog",
+   "url": "https://minebounds.com/wiki/pets/black_hedgehog",
+   "rarity": "Ultra Rare",
+   "ability": "Each block you mine yourself has a chance to give double mining XP. Blocks broken by enchants do not count.",
+   "stat": "Double Mining XP Chance",
+   "unit": "%",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lasts": "3,500 blocks mined by hand",
+   "get": "Animal Trainer shop (Jasper), 2,200 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "hedgehog"
+   ],
+   "fallback": "minecraft:sweet_berries"
+  },
+  {
+   "slug": "mystical_tortoise",
+   "name": "Mystical Tortoise",
+   "url": "https://minebounds.com/wiki/pets/mystical_tortoise",
+   "rarity": "Ultra Rare",
+   "ability": "Blocks and items you sell pay more Gems. The percentage is added to your other sell bonuses.",
+   "stat": "Sell Value Boost",
+   "unit": "%",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lasts": "3,500 items sold",
+   "get": "Animal Trainer shop (Jasper), 2,200 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "tortoise"
+   ],
+   "fallback": "minecraft:turtle_scute"
+  },
+  {
+   "slug": "fire_dragon",
+   "name": "Fire Dragon",
+   "url": "https://minebounds.com/wiki/pets/fire_dragon",
+   "rarity": "Ultra Rare",
+   "ability": "Raises the chance of your pickaxe enchants to proc. The percentage is added to your other proc chance bonuses and multiplies the chance of the enchant itself.",
+   "stat": "Enchant Proc Boost",
+   "unit": "%",
+   "values": [
+    "0.75",
+    "1.5",
+    "2.25",
+    "3",
+    "3.75",
+    "4.5",
+    "5.25",
+    "6",
+    "6.75",
+    "7.5",
+    "8.25",
+    "9",
+    "9.75",
+    "10.5",
+    "11.25",
+    "12",
+    "12.75",
+    "13.5",
+    "14.25",
+    "15"
+   ],
+   "lasts": "200 enchant procs",
+   "get": "Hatch a Fire Dragon Egg: Ultra Rare reward of the Luxury Treasure Map.",
+   "hatch": 48,
+   "egg": "pet_egg_fire_dragon",
+   "same": [
+    "purple_fire_dragon"
+   ],
+   "fallback": "minecraft:dragon_head"
+  },
+  {
+   "slug": "purple_fire_dragon",
+   "name": "Purple Fire Dragon",
+   "url": "https://minebounds.com/wiki/pets/purple_fire_dragon",
+   "rarity": "Ultra Rare",
+   "ability": "Raises the chance of your pickaxe enchants to proc. The percentage is added to your other proc chance bonuses and multiplies the chance of the enchant itself.",
+   "stat": "Enchant Proc Boost",
+   "unit": "%",
+   "values": [
+    "0.75",
+    "1.5",
+    "2.25",
+    "3",
+    "3.75",
+    "4.5",
+    "5.25",
+    "6",
+    "6.75",
+    "7.5",
+    "8.25",
+    "9",
+    "9.75",
+    "10.5",
+    "11.25",
+    "12",
+    "12.75",
+    "13.5",
+    "14.25",
+    "15"
+   ],
+   "lasts": "200 enchant procs",
+   "get": "Animal Trainer shop (Jasper), 2,900 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "fire_dragon"
+   ],
+   "fallback": "minecraft:dragon_head"
+  },
+  {
+   "slug": "lava_golem",
+   "name": "Lava Golem",
+   "url": "https://minebounds.com/wiki/pets/lava_golem",
+   "rarity": "Hyper Rare",
+   "ability": "Lets you mine in the next mines above your rank while it is out.",
+   "stat": "Mines Opened Above Your Rank",
+   "unit": "mines above your rank",
+   "values": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "3",
+    "3",
+    "3",
+    "3",
+    "3",
+    "4",
+    "4",
+    "4",
+    "4",
+    "4",
+    "5"
+   ],
+   "lasts": "about 8 minutes inside a mine above your rank (drains every 2 seconds)",
+   "get": "Hatch a Lava Golem Egg: Ultra Rare reward of the Elder Treasure Map.",
+   "hatch": 72,
+   "egg": "pet_egg_lava_golem",
+   "same": [],
+   "fallback": "minecraft:magma_cream"
+  },
+  {
+   "slug": "flame_fox",
+   "name": "Flame Fox",
+   "url": "https://minebounds.com/wiki/pets/flame_fox",
+   "rarity": "Ultra Rare",
+   "ability": "Each melee hit that gives combat XP has a chance to give double Melee XP.",
+   "stat": "Double Melee XP Chance",
+   "unit": "%",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lasts": "600 melee hits",
+   "get": "Animal Trainer shop (Jasper), 2,900 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "winter_wolf"
+   ],
+   "fallback": "minecraft:bone"
+  },
+  {
+   "slug": "monarch_moth",
+   "name": "Monarch Moth",
+   "url": "https://minebounds.com/wiki/pets/monarch_moth",
+   "rarity": "Ultra Rare",
+   "ability": "Each ranged hit that gives combat XP has a chance to give double Ranged XP.",
+   "stat": "Double Ranged XP Chance",
+   "unit": "%",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lasts": "600 ranged hits",
+   "get": "Animal Trainer shop (Jasper), 2,900 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "silk_moth"
+   ],
+   "fallback": "minecraft:feather"
+  },
+  {
+   "slug": "gloomsday_wizard",
+   "name": "Gloomsday Wizard",
+   "url": "https://minebounds.com/wiki/pets/gloomsday_wizard",
+   "rarity": "Ultra Rare",
+   "ability": "Each magic hit that gives combat XP has a chance to give double Magic XP.",
+   "stat": "Double Magic XP Chance",
+   "unit": "%",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "lasts": "600 magic hits",
+   "get": "Animal Trainer shop (Jasper), 2,900 MineBucks, comes with 3 Lesser Pet Candy.",
+   "seller": "jasper",
+   "same": [
+    "hex_wizard"
+   ],
+   "fallback": "minecraft:blaze_rod"
+  }
+ ]
+}

@@ -16,7 +16,6 @@ import json
 import multiprocessing
 import re
 import struct
-import unicodedata
 import zipfile
 import zlib
 
@@ -24,16 +23,15 @@ import numpy
 from PIL import Image
 
 import scrape
+from tooltip_text import ACCENTS, SMALL_CAPS, says
 
 OUTPUT = scrape.OUTPUT.with_name("tooltips.json")
 REPORT = scrape.HERE / "tooltips-report.txt"
 
 # The pictures are twice the game's size. Everything named "double" below counts those smaller pixels.
 MARGIN, LINE = 24, 20
-SMALL_CAPS = dict(zip("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫꞯʀᴛᴜᴠᴡʏᴢ", "abcdefghijklmnopqqrtuvwyz"))
 SYMBOLS = "∞☠→•·"
-# The colors of the shapes that the pack's shader draws, in the shader's order, which is also that of the rarities.
-ACCENTS = [(168, 168, 168), (75, 210, 75), (56, 168, 240), (199, 125, 255), (95, 208, 255)]
+# The shader draws its shapes in the colors of ACCENTS, in the same order.
 TITLE_FONTS = ["item_name_raised", "item_name_thin_raised"]
 TITLE_SPACE = 4
 TYPE_ICONS = range(0xA50F, 0xA525)
@@ -405,17 +403,6 @@ def squeeze(colors):
     else:
         chosen = [first if c is None else c for c in colors]
     return ["%02x%02x%02x" % tuple(int(v) for v in c) for c in chosen]
-
-
-def plain(text):
-    text = "".join(SMALL_CAPS.get(c, c) for c in unicodedata.normalize("NFKC", text)).lower()
-    return re.sub("melee|ranged|magic|combat", "", re.sub("[^a-z0-9]", "", text))
-
-
-def says(lines, rows):
-    """Whether the words are those of the page's text, except for the words and mine letters that the picture has icons for."""
-    seen = plain("".join(run[3] for row in rows for run in row.get("text", []) if run[2]))
-    return seen == plain("".join(re.sub(r"[A-Z]- [A-Z] (?=mines)", "", line) for line in lines))
 
 
 def correct(lines, rows):
