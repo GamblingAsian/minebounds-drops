@@ -64,6 +64,7 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			part("complete pages", this::everyPageIsComplete);
 			part("coordinates", this::coordinates);
 			part("defense", this::defense);
+			part("odds by door", this::oddsByDoor);
 			part("clicking", this::clicking);
 			part("long lists", this::longLists);
 			part("recipes", this::recipes);
@@ -119,6 +120,28 @@ public final class MineboundsDropsGameTest implements FabricClientGameTest {
 			show(WikiIngredient.MOB_TYPE, mob(name));
 			context.waitTicks(3);
 			context.takeScreenshot("defense-" + name.toLowerCase(java.util.Locale.ROOT).replace(' ', '-'));
+			closeAll();
+		}
+	}
+
+	/** Pictures of the tooltips whose odds depend on the door, strength or Delve level, from the item's side and the mob's. */
+	private void oddsByDoor() {
+		for (String name : List.of("Lucky Heart", "Arc of Crysterium", "Delve Treasure")) {
+			DropItem item = item(name);
+			Drop drop = MineboundsJeiPlugin.DATA.mobsThatDrop(item).stream().filter(any -> !any.by().isEmpty()).findFirst().orElseThrow();
+			openInventory();
+			show(WikiIngredient.ITEM_TYPE, item);
+			context.waitTicks(3);
+			moveToRow(rows().indexOf(drop), 90);
+			context.waitTicks(5);
+			context.takeScreenshot("odds-" + item.slug() + "-from-mob");
+			check(name + "'s row is " + drop.mob().name(), drop.mob().equals(on(jei -> gui(jei).getIngredientUnderMouse(WikiIngredient.MOB_TYPE)).orElse(null)));
+			click();
+			expectPage("that row can still be clicked", drop.mob());
+			context.waitTicks(3);
+			moveToRow(rows().indexOf(drop), 90);
+			context.waitTicks(5);
+			context.takeScreenshot("odds-" + item.slug() + "-on-mob-page");
 			closeAll();
 		}
 	}

@@ -9037,47 +9037,209 @@
     {
      "item": "bejewelled_husk",
      "rarity": "common",
-     "odds": "1 in 6 to 12"
+     "odds": "1 in 6 to 12",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": ""
+      },
+      {
+       "name": "Strength 5",
+       "odds": ""
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 6.4"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 6"
+      }
+     ]
     },
     {
      "item": "cracked_gems",
      "rarity": "common",
-     "odds": "1 in 1.5 to 53"
+     "odds": "1 in 1.5 to 53",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": "1 in 1.5"
+      },
+      {
+       "name": "Strength 5",
+       "odds": "1 in 5.5"
+      },
+      {
+       "name": "Strength 10",
+       "odds": ""
+      },
+      {
+       "name": "Strength 15",
+       "odds": ""
+      }
+     ]
     },
     {
      "item": "encrusted_husk",
      "rarity": "common",
-     "odds": "1 in 4 to 18"
+     "odds": "1 in 4 to 18",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": "1 in 4"
+      },
+      {
+       "name": "Strength 5",
+       "odds": "1 in 4.1"
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 13"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 18"
+      }
+     ]
     },
     {
      "item": "flawless_gems",
      "rarity": "common",
-     "odds": "1 in 2.1 to 4.3"
+     "odds": "1 in 2.1 to 4.3",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": ""
+      },
+      {
+       "name": "Strength 5",
+       "odds": ""
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 2.9"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 2.1"
+      }
+     ]
     },
     {
      "item": "polished_gems",
      "rarity": "common",
-     "odds": "1 in 2.2 to 11"
+     "odds": "1 in 2.2 to 11",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": ""
+      },
+      {
+       "name": "Strength 5",
+       "odds": "1 in 2.3"
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 4.7"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 11"
+      }
+     ]
     },
     {
      "item": "prism_shard",
      "rarity": "common",
-     "odds": "1 in 4.1 to 10"
+     "odds": "1 in 4.1 to 10",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": "1 in 10"
+      },
+      {
+       "name": "Strength 5",
+       "odds": "1 in 7.3"
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 5.2"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 5.7"
+      }
+     ]
     },
     {
      "item": "crystal_mould",
      "rarity": "uncommon",
-     "odds": "1 in 30"
+     "odds": "1 in 30",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": ""
+      },
+      {
+       "name": "Strength 5",
+       "odds": ""
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 30"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 30"
+      }
+     ]
     },
     {
      "item": "arc_of_crysterium",
      "rarity": "rare",
-     "odds": "1 in 50 to 150"
+     "odds": "1 in 50 to 150",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": ""
+      },
+      {
+       "name": "Strength 5",
+       "odds": "1 in 150"
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 66"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 50"
+      }
+     ]
     },
     {
      "item": "crystal_convertor",
      "rarity": "very_rare",
-     "odds": "1 in 100 to 301"
+     "odds": "1 in 100 to 301",
+     "by": [
+      {
+       "name": "Strength 1",
+       "odds": ""
+      },
+      {
+       "name": "Strength 5",
+       "odds": ""
+      },
+      {
+       "name": "Strength 10",
+       "odds": "1 in 301"
+      },
+      {
+       "name": "Strength 15",
+       "odds": "1 in 100"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:spider_eye"
@@ -11061,42 +11223,154 @@
     {
      "item": "gem_bag",
      "rarity": "common",
-     "odds": "1 in 1.1 to 2.5"
+     "odds": "1 in 1.1 to 2.5",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": "1 in 1.1"
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 1.3"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 2.5"
+      }
+     ]
     },
     {
      "item": "heart_vessel",
      "rarity": "common",
-     "odds": "1 in 2.9 to 12"
+     "odds": "1 in 2.9 to 12",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": "1 in 12"
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 12"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 2.9"
+      }
+     ]
     },
     {
      "item": "resin_mould",
      "rarity": "common",
-     "odds": "1 in 10 to 30"
+     "odds": "1 in 10 to 30",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": ""
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 30"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 10"
+      }
+     ]
     },
     {
      "item": "eye_of_corruption",
      "rarity": "uncommon",
-     "odds": "1 in 12 to 30"
+     "odds": "1 in 12 to 30",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": "1 in 30"
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 16"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 12"
+      }
+     ]
     },
     {
      "item": "eye_of_destruction",
      "rarity": "uncommon",
-     "odds": "1 in 18 to 30"
+     "odds": "1 in 18 to 30",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": ""
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 30"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 18"
+      }
+     ]
     },
     {
      "item": "eye_of_revengeance",
      "rarity": "uncommon",
-     "odds": "1 in 18 to 30"
+     "odds": "1 in 18 to 30",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": ""
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 30"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 18"
+      }
+     ]
     },
     {
      "item": "lucky_heart",
      "rarity": "rare",
-     "odds": "1 in 50 to 100"
+     "odds": "1 in 50 to 100",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": ""
+      },
+      {
+       "name": "D3 Door",
+       "odds": "1 in 100"
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 50"
+      }
+     ]
     },
     {
      "item": "reverberance",
      "rarity": "rare",
-     "odds": "1 in 35"
+     "odds": "1 in 35",
+     "by": [
+      {
+       "name": "D1 Door",
+       "odds": ""
+      },
+      {
+       "name": "D3 Door",
+       "odds": ""
+      },
+      {
+       "name": "D5 Door",
+       "odds": "1 in 35"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:name_tag"
@@ -11118,12 +11392,56 @@
     {
      "item": "delve_treasure",
      "rarity": "rare",
-     "odds": "1 in 40 to 80"
+     "odds": "1 in 40 to 80",
+     "by": [
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 80"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 70"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 60"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 50"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 40"
+      }
+     ]
     },
     {
      "item": "infested_key",
      "rarity": "extremely_rare",
-     "odds": "1 in 349 to 553"
+     "odds": "1 in 349 to 553",
+     "by": [
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 553"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 495"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 447"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 400"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 349"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:creeper_head"
@@ -11145,12 +11463,48 @@
     {
      "item": "delve_treasure",
      "rarity": "rare",
-     "odds": "1 in 40 to 70"
+     "odds": "1 in 40 to 70",
+     "by": [
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 70"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 60"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 50"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 40"
+      }
+     ]
     },
     {
      "item": "infested_key",
      "rarity": "extremely_rare",
-     "odds": "1 in 349 to 495"
+     "odds": "1 in 349 to 495",
+     "by": [
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 495"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 447"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 400"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 349"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:name_tag"
@@ -11172,12 +11526,64 @@
     {
      "item": "delve_treasure",
      "rarity": "rare",
-     "odds": "1 in 40 to 90"
+     "odds": "1 in 40 to 90",
+     "by": [
+      {
+       "name": "Delve Level 2",
+       "odds": "1 in 90"
+      },
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 80"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 70"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 60"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 50"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 40"
+      }
+     ]
     },
     {
      "item": "infested_key",
      "rarity": "extremely_rare",
-     "odds": "1 in 349 to 608"
+     "odds": "1 in 349 to 608",
+     "by": [
+      {
+       "name": "Delve Level 2",
+       "odds": "1 in 608"
+      },
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 553"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 495"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 447"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 400"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 349"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:skeleton_skull"
@@ -11199,12 +11605,72 @@
     {
      "item": "delve_treasure",
      "rarity": "rare",
-     "odds": "1 in 40 to 100"
+     "odds": "1 in 40 to 100",
+     "by": [
+      {
+       "name": "Delve Level 1",
+       "odds": "1 in 100"
+      },
+      {
+       "name": "Delve Level 2",
+       "odds": "1 in 90"
+      },
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 80"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 70"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 60"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 50"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 40"
+      }
+     ]
     },
     {
      "item": "infested_key",
      "rarity": "extremely_rare",
-     "odds": "1 in 352 to 602"
+     "odds": "1 in 352 to 602",
+     "by": [
+      {
+       "name": "Delve Level 1",
+       "odds": "1 in 602"
+      },
+      {
+       "name": "Delve Level 2",
+       "odds": "1 in 602"
+      },
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 551"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 502"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 453"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 401"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 352"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:slime_ball"
@@ -11226,12 +11692,40 @@
     {
      "item": "delve_treasure",
      "rarity": "rare",
-     "odds": "1 in 40 to 60"
+     "odds": "1 in 40 to 60",
+     "by": [
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 60"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 50"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 40"
+      }
+     ]
     },
     {
      "item": "infested_key",
      "rarity": "extremely_rare",
-     "odds": "1 in 349 to 447"
+     "odds": "1 in 349 to 447",
+     "by": [
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 447"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 400"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 349"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:name_tag"
@@ -11253,12 +11747,72 @@
     {
      "item": "delve_treasure",
      "rarity": "rare",
-     "odds": "1 in 40 to 100"
+     "odds": "1 in 40 to 100",
+     "by": [
+      {
+       "name": "Delve Level 1",
+       "odds": "1 in 100"
+      },
+      {
+       "name": "Delve Level 2",
+       "odds": "1 in 90"
+      },
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 80"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 70"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 60"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 50"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 40"
+      }
+     ]
     },
     {
      "item": "infested_key",
      "rarity": "extremely_rare",
-     "odds": "1 in 349 to 608"
+     "odds": "1 in 349 to 608",
+     "by": [
+      {
+       "name": "Delve Level 1",
+       "odds": "1 in 607"
+      },
+      {
+       "name": "Delve Level 2",
+       "odds": "1 in 608"
+      },
+      {
+       "name": "Delve Level 3",
+       "odds": "1 in 553"
+      },
+      {
+       "name": "Delve Level 4",
+       "odds": "1 in 495"
+      },
+      {
+       "name": "Delve Level 5",
+       "odds": "1 in 447"
+      },
+      {
+       "name": "Delve Level 6",
+       "odds": "1 in 400"
+      },
+      {
+       "name": "Delve Level 7",
+       "odds": "1 in 349"
+      }
+     ]
     }
    ],
    "fallback": "minecraft:zombie_head"

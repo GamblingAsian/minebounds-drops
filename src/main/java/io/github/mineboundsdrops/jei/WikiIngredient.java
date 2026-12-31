@@ -3,6 +3,7 @@ package io.github.mineboundsdrops.jei;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import io.github.mineboundsdrops.MineboundsDropsClient;
+import io.github.mineboundsdrops.core.Drop;
 import io.github.mineboundsdrops.core.DropItem;
 import io.github.mineboundsdrops.core.ItemTooltip;
 import io.github.mineboundsdrops.core.Mob;
@@ -89,6 +90,15 @@ final class WikiIngredient<T> implements IIngredientHelper<T>, IIngredientRender
 		lines.add(mob.place());
 		mob.places().forEach(place -> lines.add(place.name() + ": " + place.coordinates()));
 		return lines;
+	}
+
+	/** A mob in the list of one item: its places have that item's odds next to them. */
+	static IIngredientRenderer<Mob> mobOf(Drop drop) {
+		return new WikiIngredient<>(MOB_TYPE, "mob", Mob::slug, Mob::name, mob -> {
+			List<String> lines = new ArrayList<>(List.of(mob.place()));
+			lines.addAll(drop.placeLines());
+			return lines;
+		}, Icons::draw);
 	}
 
 	private static List<String> ability(Pet pet) {

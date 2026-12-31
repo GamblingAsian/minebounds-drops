@@ -39,6 +39,7 @@ public final class CoreCheck {
 		packGlyphs();
 		names(known);
 		odds();
+		oddsByPlace();
 		badData();
 
 		for (String address : List.of("play.minebounds.com", "minebounds.com", "PLAY.MineBounds.com:25565", " play.minebounds.com. ")) {
@@ -70,6 +71,9 @@ public final class CoreCheck {
 		check("every shop has a place and sells something", data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.NPC)
 				.allMatch(npc -> !npc.places().isEmpty() && !data.dropsOf(npc).isEmpty()));
 		check("pets: " + data.pets().size(), data.pets().size() >= 15);
+		List<Drop> varying = data.items().stream().flatMap(item -> data.mobsThatDrop(item).stream()).filter(drop -> !drop.by().isEmpty()).toList();
+		check("drops with their odds by door, strength or level: " + varying.size(), varying.size() >= 10);
+		check("every one of those drops somewhere", varying.stream().allMatch(drop -> drop.by().stream().anyMatch(at -> !at.odds().isEmpty())));
 
 		for (Pet pet : data.pets()) {
 			check(pet.name() + " links to pets that exist", pet.same().stream().allMatch(slug -> data.pet(slug) != null));
@@ -188,11 +192,22 @@ public final class CoreCheck {
 		return data.dropsOf(mob).stream().anyMatch(drop -> drop.item().name().equals(item) && drop.rarity() == rarity);
 	}
 
+	private static void oddsByPlace() {
+		Mob boss = new Mob("boss", "Boss", 0, "", Mob.Kind.BOSS, List.of(new Place("D1 Door", 39, 52, -651), new Place("D3 Door", -70, 25, -680)), null, "");
+		Drop doors = new Drop(boss, null, Rarity.RARE, "1 in 100", List.of(new Drop.At("D1 Door", ""), new Drop.At("D3 Door", "1 in 100")));
+		check("each door has its odds: " + doors.placeLines(), doors.oddsAreByPlace() && doors.placeLines().equals(
+				List.of("D1 Door: 39, 52, -651 (doesn't drop)", "D3 Door: -70, 25, -680 (1 in 100)")));
+		Drop strengths = new Drop(boss, null, Rarity.RARE, "1 in 50 to 150", List.of(new Drop.At("Strength 5", "1 in 150")));
+		check("odds that aren't by door get their own lines", !strengths.oddsAreByPlace()
+				&& strengths.oddsLines().equals(List.of("Strength 5: 1 in 150"))
+				&& strengths.placeLines().getFirst().equals("D1 Door: 39, 52, -651"));
+	}
+
 	private static void odds() {
 		double before = 0;
 
 		for (String odds : List.of("Always", "Almost Always", "1 in 1.2", "1 in 12", "1 in 40 to 100", "1 in 1,218", "", "often")) {
-			double oneIn = new Drop(null, null, Rarity.COMMON, odds).oneIn();
+			double oneIn = new Drop(null, null, Rarity.COMMON, odds, List.of()).oneIn();
 			check("'" + odds + "' sorts in its place", oneIn > before || odds.equals("often") && oneIn == before);
 			before = oneIn;
 		}
