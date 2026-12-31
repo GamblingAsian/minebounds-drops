@@ -43,7 +43,7 @@ Everything comes from the [MineBounds wiki](https://minebounds.com/wiki), saved 
 
 GitHub reads the wiki every morning (`.github/workflows/wiki.yml`). If nothing changed, nothing happens. If something did, it reads the wiki again to be sure, checks the data, raises the last number of the version and releases it, with a list of what changed. If the reading looks wrong, for example because many items are suddenly gone, the run fails and nothing is released. That is `scraper/update.py`.
 
-A tooltip whose numbers changed gets the new ones. A new item, or a tooltip with other words, has the wiki's words in one color until the tooltips are read again from their pictures, as below.
+A tooltip whose numbers changed gets the new ones. A new item, or a tooltip with other words, is built from the wiki's words and from the look of the same lines on other items. Its colors can differ a little from the game's until the tooltips are read again from their pictures, as below.
 
 To refresh everything by hand, run this with Python 3.10 or newer, then raise `version` in `gradle.properties`. It takes about 20 minutes, because it waits between pages:
 
