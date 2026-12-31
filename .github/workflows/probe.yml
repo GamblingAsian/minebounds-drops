@@ -1,0 +1,13 @@
+name: probe
+on:
+  push:
+    branches: [claude/project-thread-5jfaby]
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          for p in /robots.txt /wiki/mobs /wiki/items/mystic_ash /wiki/pets /assets/wiki/tips/mystic_ash.webp; do
+            curl -s -o /tmp/out -w "[probe] $p %{http_code} %{size_download}\n" -A "minebounds-drops-scraper/1.0" "https://minebounds.com$p"; sleep 2
+          done
+          curl -s -A "minebounds-drops-scraper/1.0" https://minebounds.com/wiki/items/mystic_ash | grep -c __NUXT_DATA__
