@@ -1,6 +1,6 @@
 {
  "source": "https://minebounds.com/wiki",
- "read": "2026-12-28",
+ "read": "2026-12-31",
  "items": [
   {
    "slug": "acid_gland",
@@ -489,6 +489,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "cannonballs",
+   "name": "Cannonball",
+   "url": "https://minebounds.com/wiki/items/cannonballs",
+   "fallback": "minecraft:crossbow"
+  },
+  {
    "slug": "captains_cutlass",
    "name": "Captain's Cutlass",
    "url": "https://minebounds.com/wiki/items/captains_cutlass",
@@ -505,6 +511,12 @@
    "name": "Carbonite",
    "url": "https://minebounds.com/wiki/items/carbonite",
    "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "carnelian_mould",
+   "name": "Carnelian Mould",
+   "url": "https://minebounds.com/wiki/items/carnelian_mould",
+   "fallback": "minecraft:brick"
   },
   {
    "slug": "casters_silk",
@@ -1107,6 +1119,12 @@
    "fallback": "minecraft:blaze_rod"
   },
   {
+   "slug": "elder_kiln",
+   "name": "Elder Kiln",
+   "url": "https://minebounds.com/wiki/items/elder_kiln",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "elder_scroll",
    "name": "Elder Scroll",
    "url": "https://minebounds.com/wiki/items/elder_scroll",
@@ -1332,6 +1350,12 @@
    "slug": "fish_pot",
    "name": "Fish Pot",
    "url": "https://minebounds.com/wiki/items/fish_pot",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "flamespitter_mask",
+   "name": "Flamespitter Mask",
+   "url": "https://minebounds.com/wiki/items/flamespitter_mask",
    "fallback": "minecraft:paper"
   },
   {
@@ -2035,6 +2059,12 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "milestone_display",
+   "name": "Milestone Display",
+   "url": "https://minebounds.com/wiki/items/milestone_display",
+   "fallback": "minecraft:stone"
+  },
+  {
    "slug": "miners_permit",
    "name": "Miner's Permit",
    "url": "https://minebounds.com/wiki/items/miners_permit",
@@ -2044,6 +2074,12 @@
    "slug": "miners_seal",
    "name": "Miner's Seal",
    "url": "https://minebounds.com/wiki/items/miners_seal",
+   "fallback": "minecraft:paper"
+  },
+  {
+   "slug": "mixcoatl",
+   "name": "Mixcoatl",
+   "url": "https://minebounds.com/wiki/items/mixcoatl",
    "fallback": "minecraft:paper"
   },
   {
@@ -3046,6 +3082,12 @@
    "fallback": "minecraft:leather"
   },
   {
+   "slug": "reinforcement_basilisk_weave",
+   "name": "Basilisk Weave",
+   "url": "https://minebounds.com/wiki/items/reinforcement_basilisk_weave",
+   "fallback": "minecraft:leather"
+  },
+  {
    "slug": "reinforcement_bejewelled_weave",
    "name": "Bejewelled Weave",
    "url": "https://minebounds.com/wiki/items/reinforcement_bejewelled_weave",
@@ -3436,10 +3478,22 @@
    "fallback": "minecraft:paper"
   },
   {
+   "slug": "ritual_flame",
+   "name": "Ritual Flame",
+   "url": "https://minebounds.com/wiki/items/ritual_flame",
+   "fallback": "minecraft:paper"
+  },
+  {
    "slug": "rugged_ore_bag",
    "name": "Rugged Ore Bag",
    "url": "https://minebounds.com/wiki/items/rugged_ore_bag",
    "fallback": "minecraft:bundle"
+  },
+  {
+   "slug": "runed_crafting_table",
+   "name": "Runed Crafting Table",
+   "url": "https://minebounds.com/wiki/items/runed_crafting_table",
+   "fallback": "minecraft:paper"
   },
   {
    "slug": "saddle_leather",
@@ -3638,6 +3692,12 @@
    "name": "Soulborn Zombie Club",
    "url": "https://minebounds.com/wiki/items/soulborn_zombie_club",
    "fallback": "minecraft:mace"
+  },
+  {
+   "slug": "spear_of_corruption",
+   "name": "Spear of Corruption",
+   "url": "https://minebounds.com/wiki/items/spear_of_corruption",
+   "fallback": "minecraft:trident"
   },
   {
    "slug": "specimen_case",
@@ -3902,6 +3962,12 @@
    "name": "Trader's Charm",
    "url": "https://minebounds.com/wiki/items/traders_charm",
    "fallback": "minecraft:ender_pearl"
+  },
+  {
+   "slug": "trading_card_display",
+   "name": "Trading Card Display",
+   "url": "https://minebounds.com/wiki/items/trading_card_display",
+   "fallback": "minecraft:paper"
   },
   {
    "slug": "trainers_ash",
@@ -4301,7 +4367,7 @@
   {
    "slug": "albino_rat",
    "name": "Albino Rat",
-   "level": 87,
+   "level": 88,
    "region": "Desert",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/albino_rat",
@@ -4485,9 +4551,241 @@
    "fallback": "minecraft:honeycomb"
   },
   {
+   "slug": "animator",
+   "name": "The Animator",
+   "level": null,
+   "region": "Under the Amethyst Forest",
+   "kind": "boss",
+   "url": "https://minebounds.com/wiki/animator",
+   "places": [
+    {
+     "name": "Door",
+     "at": [
+      -156,
+      55,
+      886
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "100",
+    "ranged": "100",
+    "magic": "100"
+   },
+   "drops": [
+    {
+     "item": "enchanted_ash",
+     "rarity": "common",
+     "odds": "1 in 2.5"
+    },
+    {
+     "item": "glass_bottle",
+     "rarity": "common",
+     "odds": "1 in 5.2"
+    },
+    {
+     "item": "mystic_ash",
+     "rarity": "common",
+     "odds": "1 in 5.4"
+    },
+    {
+     "item": "orb_of_ascension",
+     "rarity": "common",
+     "odds": "1 in 10"
+    },
+    {
+     "item": "pocket_flame",
+     "rarity": "common",
+     "odds": "1 in 7.9"
+    },
+    {
+     "item": "refined_brewing_reagent",
+     "rarity": "common",
+     "odds": "1 in 4.6"
+    },
+    {
+     "item": "sigil_of_fortune",
+     "rarity": "common",
+     "odds": "1 in 3.6"
+    },
+    {
+     "item": "sigil_of_power",
+     "rarity": "common",
+     "odds": "1 in 3.6"
+    },
+    {
+     "item": "unstable_core_1",
+     "rarity": "common",
+     "odds": "1 in 4"
+    },
+    {
+     "item": "unstable_core_2",
+     "rarity": "common",
+     "odds": "1 in 7"
+    },
+    {
+     "item": "vial_of_embers",
+     "rarity": "common",
+     "odds": "1 in 9.4"
+    },
+    {
+     "item": "arcane_kindling",
+     "rarity": "uncommon",
+     "odds": "1 in 12"
+    },
+    {
+     "item": "flamespitter_mask",
+     "rarity": "uncommon",
+     "odds": "1 in 30"
+    },
+    {
+     "item": "lesser_pet_tonic",
+     "rarity": "uncommon",
+     "odds": "1 in 19"
+    },
+    {
+     "item": "arcanite",
+     "rarity": "rare",
+     "odds": "1 in 36"
+    },
+    {
+     "item": "elder_scroll",
+     "rarity": "rare",
+     "odds": "1 in 54"
+    },
+    {
+     "item": "time_capsule",
+     "rarity": "rare",
+     "odds": "1 in 54"
+    },
+    {
+     "item": "infinite_teleportation_crystal",
+     "rarity": "extremely_rare",
+     "odds": "1 in 515"
+    },
+    {
+     "item": "reset_stone",
+     "rarity": "extremely_rare",
+     "odds": "1 in 351"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
+   "slug": "animator.meeting-the-ascended-animator",
+   "name": "The Ascended Animator",
+   "level": null,
+   "region": "Same door as the Animator",
+   "kind": "boss",
+   "url": "https://minebounds.com/wiki/animator#meeting-the-ascended-animator",
+   "places": [
+    {
+     "name": "Door",
+     "at": [
+      -156,
+      55,
+      886
+     ]
+    }
+   ],
+   "defense": {
+    "melee": "170",
+    "ranged": "170",
+    "magic": "170"
+   },
+   "drops": [
+    {
+     "item": "arcane_ash",
+     "rarity": "common",
+     "odds": "1 in 2.7"
+    },
+    {
+     "item": "carnelian_mould",
+     "rarity": "common",
+     "odds": "1 in 10"
+    },
+    {
+     "item": "concentrated_brewing_reagent",
+     "rarity": "common",
+     "odds": "1 in 5.2"
+    },
+    {
+     "item": "enchanted_ash",
+     "rarity": "common",
+     "odds": "1 in 6.2"
+    },
+    {
+     "item": "mixcoatl",
+     "rarity": "common",
+     "odds": "1 in 10"
+    },
+    {
+     "item": "talisman_of_fortune",
+     "rarity": "common",
+     "odds": "1 in 3.9"
+    },
+    {
+     "item": "talisman_of_power",
+     "rarity": "common",
+     "odds": "1 in 3.9"
+    },
+    {
+     "item": "unstable_core_4",
+     "rarity": "common",
+     "odds": "1 in 3"
+    },
+    {
+     "item": "arcane_pyre",
+     "rarity": "uncommon",
+     "odds": "1 in 20"
+    },
+    {
+     "item": "catalyst_shard",
+     "rarity": "uncommon",
+     "odds": "1 in 15"
+    },
+    {
+     "item": "elder_kiln",
+     "rarity": "uncommon",
+     "odds": "1 in 25"
+    },
+    {
+     "item": "greater_pet_tonic",
+     "rarity": "uncommon",
+     "odds": "1 in 30"
+    },
+    {
+     "item": "spear_of_corruption",
+     "rarity": "uncommon",
+     "odds": "1 in 15"
+    },
+    {
+     "item": "vial_of_flares",
+     "rarity": "uncommon",
+     "odds": "1 in 15"
+    },
+    {
+     "item": "arcanite",
+     "rarity": "rare",
+     "odds": "1 in 40"
+    },
+    {
+     "item": "orb_of_ascension",
+     "rarity": "rare",
+     "odds": "1 in 73"
+    },
+    {
+     "item": "infinite_teleportation_crystal",
+     "rarity": "very_rare",
+     "odds": "1 in 171"
+    }
+   ],
+   "fallback": "minecraft:name_tag"
+  },
+  {
    "slug": "aquamancer",
    "name": "Aquamancer",
-   "level": 151,
+   "level": 152,
    "region": "Ocean",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/aquamancer",
@@ -6015,7 +6313,7 @@
   {
    "slug": "cinderwing_butterfly",
    "name": "Cinderwing Butterfly",
-   "level": 16,
+   "level": 15,
    "region": "Volcano",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/cinderwing_butterfly",
@@ -6569,7 +6867,7 @@
   {
    "slug": "creaking",
    "name": "Creaking",
-   "level": 96,
+   "level": 97,
    "region": "Wetlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/creaking",
@@ -6666,7 +6964,7 @@
   {
    "slug": "crocodile",
    "name": "Crocodile",
-   "level": 80,
+   "level": 81,
    "region": "Badlands, Wetlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/crocodile",
@@ -6809,7 +7107,7 @@
   {
    "slug": "crystal_elk",
    "name": "Crystal Elk",
-   "level": 17,
+   "level": 18,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/crystal_elk",
@@ -6975,7 +7273,7 @@
   {
    "slug": "dire_bear",
    "name": "Dire Bear",
-   "level": 100,
+   "level": 101,
    "region": "Volcano",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/dire_bear",
@@ -7129,7 +7427,7 @@
   {
    "slug": "dolphin",
    "name": "Dolphin",
-   "level": 29,
+   "level": 30,
    "region": "Ocean",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/dolphin",
@@ -7265,7 +7563,7 @@
   {
    "slug": "drowned_miner",
    "name": "Drowned Miner",
-   "level": 32,
+   "level": 33,
    "region": "Wetlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/drowned_miner",
@@ -7546,7 +7844,7 @@
   {
    "slug": "elder_mummified_warrior",
    "name": "Elder Mummified Warrior",
-   "level": 173,
+   "level": 172,
    "region": "Desert",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/elder_mummified_warrior",
@@ -7950,7 +8248,7 @@
   {
    "slug": "evoker",
    "name": "Evoker",
-   "level": 112,
+   "level": 113,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/evoker",
@@ -8516,7 +8814,7 @@
   {
    "slug": "firecrest",
    "name": "Firecrest",
-   "level": 107,
+   "level": 108,
    "region": "Volcano",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/firecrest",
@@ -8706,7 +9004,15 @@
    "url": "https://minebounds.com/wiki/gemstone-scorpion",
    "places": [
     {
-     "name": "Pit 1",
+     "name": "Strength 1 to 5",
+     "at": [
+      246,
+      81,
+      561
+     ]
+    },
+    {
+     "name": "Strength 6 to 10",
      "at": [
       423,
       82,
@@ -8714,19 +9020,11 @@
      ]
     },
     {
-     "name": "Pit 2",
+     "name": "Strength 11 to 15",
      "at": [
       153,
       117,
       789
-     ]
-    },
-    {
-     "name": "Pit 3",
-     "at": [
-      246,
-      81,
-      561
      ]
     }
    ],
@@ -8787,7 +9085,7 @@
   {
    "slug": "ghost_canoneer",
    "name": "Ghost Canoneer",
-   "level": 130,
+   "level": 131,
    "region": "Deadlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/ghost_canoneer",
@@ -8921,7 +9219,7 @@
   {
    "slug": "ghost_pirate",
    "name": "Ghost Pirate",
-   "level": 112,
+   "level": 113,
    "region": "Deadlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/ghost_pirate",
@@ -9161,7 +9459,7 @@
   {
    "slug": "giant_amethyst_beetle",
    "name": "Giant Amethyst Beetle",
-   "level": 110,
+   "level": 111,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/giant_amethyst_beetle",
@@ -9356,7 +9654,7 @@
   {
    "slug": "giant_ent",
    "name": "Giant Ent",
-   "level": 124,
+   "level": 125,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/giant_ent",
@@ -9473,7 +9771,7 @@
   {
    "slug": "glimmerbug",
    "name": "Glimmerbug",
-   "level": 20,
+   "level": 21,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/glimmerbug",
@@ -9550,7 +9848,7 @@
   {
    "slug": "gloomtail",
    "name": "Gloomtail",
-   "level": 118,
+   "level": 119,
    "region": "Deadlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/gloomtail",
@@ -9692,7 +9990,7 @@
   {
    "slug": "glowing_animalation",
    "name": "Glowing Animalation",
-   "level": 116,
+   "level": 117,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/glowing_animalation",
@@ -10806,7 +11104,7 @@
   {
    "slug": "infested_creeper",
    "name": "Infested Creeper",
-   "level": 69,
+   "level": 70,
    "region": null,
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_creeper",
@@ -10860,7 +11158,7 @@
   {
    "slug": "infested_skeleton",
    "name": "Infested Skeleton",
-   "level": 81,
+   "level": 82,
    "region": null,
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/infested_skeleton",
@@ -11070,7 +11368,7 @@
   {
    "slug": "kobold_hoarder",
    "name": "Kobold Hoarder",
-   "level": 30,
+   "level": 31,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/kobold_hoarder",
@@ -11397,7 +11695,7 @@
   {
    "slug": "lava_crawler",
    "name": "Lava Crawler",
-   "level": 131,
+   "level": 132,
    "region": "Volcano",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/lava_crawler",
@@ -11923,7 +12221,7 @@
   {
    "slug": "lost_miner",
    "name": "Lost Miner",
-   "level": 125,
+   "level": 126,
    "region": "Deadlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/lost_miner",
@@ -12187,7 +12485,7 @@
   {
    "slug": "mossbill",
    "name": "Mossbill",
-   "level": 53,
+   "level": 54,
    "region": "Wetlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/mossbill",
@@ -13115,7 +13413,7 @@
   {
    "slug": "pillager_vindicator",
    "name": "Pillager Vindicator",
-   "level": 14,
+   "level": 15,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/pillager_vindicator",
@@ -13248,7 +13546,7 @@
   {
    "slug": "pirate_captain",
    "name": "Pirate Captain",
-   "level": 150,
+   "level": 151,
    "region": "Ocean, Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/pirate_captain",
@@ -13594,7 +13892,7 @@
   {
    "slug": "radiant_animalation",
    "name": "Radiant Animalation",
-   "level": 154,
+   "level": 155,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/radiant_animalation",
@@ -14011,7 +14309,7 @@
   {
    "slug": "sand_shark",
    "name": "Sand Shark",
-   "level": 121,
+   "level": 120,
    "region": "Desert",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/sand_shark",
@@ -14130,7 +14428,7 @@
   {
    "slug": "sand_wyrm",
    "name": "Sand Wyrm",
-   "level": 140,
+   "level": 141,
    "region": "Desert",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/sand_wyrm",
@@ -14138,25 +14436,25 @@
     {
      "name": "Sand Wyrm",
      "at": [
-      -419,
+      -418,
       88,
-      -22
+      -21
      ]
     },
     {
      "name": "Sand Wyrm",
      "at": [
-      -501,
+      -500,
       86,
-      75
+      76
      ]
     },
     {
      "name": "Sand Wyrm",
      "at": [
-      -436,
+      -435,
       92,
-      -142
+      -141
      ]
     }
    ],
@@ -14618,7 +14916,7 @@
   {
    "slug": "skeletal_archmage",
    "name": "Skeletal Archmage",
-   "level": 146,
+   "level": 147,
    "region": "Sculk City",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/skeletal_archmage",
@@ -15123,7 +15421,7 @@
   {
    "slug": "skeletal_sorcerer",
    "name": "Skeletal Sorcerer",
-   "level": 54,
+   "level": 55,
    "region": "Desert",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/skeletal_sorcerer",
@@ -15786,7 +16084,7 @@
   {
    "slug": "thornbeak",
    "name": "Thornbeak",
-   "level": 91,
+   "level": 92,
    "region": "Badlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/thornbeak",
@@ -16550,7 +16848,7 @@
   {
    "slug": "vampire_rat",
    "name": "Vampire Rat",
-   "level": 127,
+   "level": 128,
    "region": "Deadlands",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/vampire_rat",
@@ -16731,7 +17029,7 @@
   {
    "slug": "verdant_animalation",
    "name": "Verdant Animalation",
-   "level": 137,
+   "level": 138,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/verdant_animalation",
@@ -16777,7 +17075,7 @@
   {
    "slug": "vex",
    "name": "Vex",
-   "level": 24,
+   "level": 25,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/vex",
@@ -16859,7 +17157,7 @@
   {
    "slug": "viper_eel",
    "name": "Viper Eel",
-   "level": 445,
+   "level": 444,
    "region": "Ocean",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/viper_eel",
@@ -17363,7 +17661,7 @@
   {
    "slug": "zombie_miner",
    "name": "Zombie Miner",
-   "level": 3,
+   "level": 4,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/zombie_miner",
@@ -17543,6 +17841,11 @@
      "item": "ballista_bolts",
      "rarity": "sold",
      "odds": "16 for 800 Gems"
+    },
+    {
+     "item": "cannonballs",
+     "rarity": "sold",
+     "odds": "16 for 1,000 Gems"
     },
     {
      "item": "stone_sword",
@@ -17988,6 +18291,52 @@
      "item": "wall_spike_plate",
      "rarity": "sold",
      "odds": "10,000 Gems + materials"
+    }
+   ]
+  },
+  {
+   "slug": "sawyer",
+   "name": "Sawyer",
+   "level": null,
+   "region": "Furnisher · Wardenfall",
+   "kind": "npc",
+   "url": "https://minebounds.com/wiki/npcs/sawyer",
+   "places": [
+    {
+     "name": "Wardenfall",
+     "at": [
+      50,
+      118,
+      200
+     ]
+    }
+   ],
+   "fallback": "minecraft:emerald",
+   "drops": [
+    {
+     "item": "runed_crafting_table",
+     "rarity": "sold",
+     "odds": "25,000 Gems"
+    },
+    {
+     "item": "milestone_display",
+     "rarity": "sold",
+     "odds": "500,000 Gems"
+    },
+    {
+     "item": "trading_card_display",
+     "rarity": "sold",
+     "odds": "500,000 Gems"
+    },
+    {
+     "item": "milestone_display",
+     "rarity": "sold",
+     "odds": "500 MineBucks"
+    },
+    {
+     "item": "trading_card_display",
+     "rarity": "sold",
+     "odds": "500 MineBucks"
     }
    ]
   },
@@ -20203,6 +20552,24 @@
   },
   {
    "station": "Runed Crafting Table",
+   "makes": "reinforcement_basilisk_weave",
+   "count": 1,
+   "kind": "Weave",
+   "level": 60,
+   "note": "",
+   "from": [
+    {
+     "item": "advanced_thread",
+     "count": 1
+    },
+    {
+     "item": "basilisk_skin",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
    "makes": "reinforcement_bejewelled_weave",
    "count": 1,
    "kind": "Weave",
@@ -21995,7 +22362,7 @@
     },
     {
      "item": "cinder_jelly",
-     "count": 12
+     "count": 6
     }
    ]
   },
@@ -22013,7 +22380,7 @@
     },
     {
      "item": "raw_nectar",
-     "count": 3
+     "count": 2
     }
    ]
   },
@@ -22031,7 +22398,7 @@
     },
     {
      "item": "mystic_jelly",
-     "count": 12
+     "count": 4
     }
    ]
   },
@@ -22049,7 +22416,7 @@
     },
     {
      "item": "swamp_jelly",
-     "count": 12
+     "count": 6
     }
    ]
   },
@@ -22194,6 +22561,28 @@
     {
      "item": "coarse_hair",
      "count": 1
+    }
+   ]
+  },
+  {
+   "station": "Runed Crafting Table",
+   "makes": "ritual_flame",
+   "count": 1,
+   "kind": "Single Use",
+   "level": null,
+   "note": "",
+   "from": [
+    {
+     "item": "driftwood",
+     "count": 1
+    },
+    {
+     "item": "trampled_branch",
+     "count": 1
+    },
+    {
+     "item": "cinder_jelly",
+     "count": 8
     }
    ]
   },
@@ -23600,7 +23989,7 @@
    "name": "Hedgehog",
    "url": "https://minebounds.com/wiki/pets/hedgehog",
    "rarity": "Ultra Rare",
-   "ability": "Each block you mine yourself has a chance to give double mining XP. Blocks broken by enchants do not count.",
+   "ability": "Each block you mine yourself has a chance to give double mining XP. Blocks broken by enchants do not count. On Echo Sculk a double gives 30 XP instead of 20, because its extra XP is not doubled.",
    "stat": "Double Mining XP Chance",
    "unit": "%",
    "values": [
@@ -23639,7 +24028,7 @@
    "name": "Black Hedgehog",
    "url": "https://minebounds.com/wiki/pets/black_hedgehog",
    "rarity": "Ultra Rare",
-   "ability": "Each block you mine yourself has a chance to give double mining XP. Blocks broken by enchants do not count.",
+   "ability": "Each block you mine yourself has a chance to give double mining XP. Blocks broken by enchants do not count. On Echo Sculk a double gives 30 XP instead of 20, because its extra XP is not doubled.",
    "stat": "Double Mining XP Chance",
    "unit": "%",
    "values": [
@@ -23665,7 +24054,7 @@
     "20"
    ],
    "lasts": "3,500 blocks mined by hand",
-   "get": "Animal Trainer shop (Jasper), 2,200 MineBucks, comes with 3 Lesser Pet Candy.",
+   "get": "Animal Trainer shop (Jasper), 2,200 MineBucks, comes with 3 Lesser Pet Candy. Also part of the Starter Kit and, until January 17, 2027, of the Adventurer Kit.",
    "seller": "jasper",
    "same": [
     "hedgehog"
@@ -23868,7 +24257,7 @@
    "name": "Lava Golem",
    "url": "https://minebounds.com/wiki/pets/lava_golem",
    "rarity": "Hyper Rare",
-   "ability": "Lets you mine in the next mines above your rank while it is out.",
+   "ability": "Lets you mine in the next mines above your rank while it is out. Blocks there give you 10% more mining XP.",
    "stat": "Mines Opened Above Your Rank",
    "unit": "mines above your rank",
    "values": [
@@ -23970,7 +24359,7 @@
     "20"
    ],
    "lasts": "600 melee hits",
-   "get": "Animal Trainer shop (Jasper), 2,900 MineBucks, comes with 3 Lesser Pet Candy.",
+   "get": "Animal Trainer shop (Jasper), 2,900 MineBucks, comes with 3 Lesser Pet Candy. Also part of the Adventurer Kit until January 17, 2027.",
    "seller": "jasper",
    "same": [
     "winter_wolf"
