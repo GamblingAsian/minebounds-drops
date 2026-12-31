@@ -46,5 +46,10 @@ jobs:
           if gh release view "v$version" >/dev/null 2>&1; then
             echo "::warning::v$version is already released, so nothing new was published. Raise version in gradle.properties."
           else
-            gh release create "v$version" build/libs/*.jar --title "v$version" --notes "Built from $GITHUB_SHA" --target "$GITHUB_SHA"
+            notes="Built from $GITHUB_SHA"
+            # The daily check of the wiki lists what changed in its commit message.
+            if git log -1 --format=%s | grep -q '^Wiki update'; then
+              notes="$(git log -1 --format=%b)"$'\n\n'"$notes"
+            fi
+            gh release create "v$version" build/libs/*.jar --title "v$version" --notes "$notes" --target "$GITHUB_SHA"
           fi

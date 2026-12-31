@@ -14,7 +14,10 @@ import io.github.mineboundsdrops.core.Rarity;
 import io.github.mineboundsdrops.core.Recipe;
 import io.github.mineboundsdrops.core.ServerAddress;
 import io.github.mineboundsdrops.core.Versions;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,11 +29,15 @@ public final class CoreCheck {
 		DropData data = DropData.loadBundled(warnings::add);
 		check("the bundled data loads without warnings: " + warnings, warnings.isEmpty());
 		bundled(data);
-		recipes(data);
-		pets(data);
+		// The daily check changes the bundled data, so known facts are checked in a small part of it from one day.
+		DropData known = DropData.load(sample("drops"), warnings::add);
+		check("the sample loads without warnings: " + warnings, warnings.isEmpty());
+		knownDrops(known);
+		recipes(known);
+		pets(known);
 		tooltips(data);
 		packGlyphs();
-		names(data);
+		names(known);
 		odds();
 		badData();
 
@@ -46,28 +53,28 @@ public final class CoreCheck {
 				&& !Versions.isNewer("junk", "1.0.0"));
 	}
 
+	private static Reader sample(String name) {
+		return new InputStreamReader(CoreCheck.class.getResourceAsStream("/" + name + "-2026-12-28.json"), StandardCharsets.UTF_8);
+	}
+
+	/** What must be true of any reading of the wiki. */
 	private static void bundled(DropData data) {
-		// 117 mobs on the wiki when this was written, plus bosses.
-		check("mobs: " + data.mobs().size(), data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.MOB).count() >= 117);
+		// 117 mobs, 246 recipes and 19 pets on the wiki when this was written. Far fewer means that a page wasn't read.
+		check("mobs: " + data.mobs().size(), data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.MOB).count() >= 100);
+		check("mobs with Defense", data.mobs().stream().filter(mob -> mob.defense() != null).count() >= 100
+				&& data.mobs().stream().allMatch(mob -> mob.kind() != Mob.Kind.NPC || mob.defense() == null));
+		check("recipes: " + data.recipes().size(), data.recipes().size() >= 200);
+		check("every recipe's materials fit on its page", data.recipes().stream().allMatch(recipe -> recipe.materials().size() <= 9));
+		check("every NPC that makes something has a place, and no other station has one", data.recipes().stream()
+				.allMatch(recipe -> (recipe.place() != null) == recipe.station().contains(", ")));
+		check("every shop has a place and sells something", data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.NPC)
+				.allMatch(npc -> !npc.places().isEmpty() && !data.dropsOf(npc).isEmpty()));
+		check("pets: " + data.pets().size(), data.pets().size() >= 15);
 
-		DropItem ash = data.items().stream().filter(item -> item.name().equals("Mystic Ash")).findFirst().orElseThrow();
-		check("Mystic Ash Common", mobs(data, ash, Rarity.COMMON).equals(
-				List.of("Illusioner", "Skeletal Acolyte", "Skeletal Magus", "Skeletal Sorcerer", "Vex")));
-		check("Mystic Ash Uncommon", mobs(data, ash, Rarity.UNCOMMON).equals(List.of("Evoker", "Lich", "Witch")));
-		check("Mystic Ash has no other mobs", data.mobsThatDrop(ash).size() == 8);
-		check("Mystic Ash is best from Vex", data.mobsThatDrop(ash).getFirst().mob().name().equals("Vex"));
-
-		Mob miner = data.mobs().stream().filter(mob -> mob.name().equals("Zombie Miner")).findFirst().orElseThrow();
-		check("Zombie Miner is " + miner.place(), miner.level() == 3 && miner.region().equals("Amethyst Forest"));
-		check("Zombie Miner's first place", miner.places().getFirst().equals(new Place("Forest Camp", 394, 88, 335)));
-		check("Hoglin's Defense", data.mob("hoglin").defense().equals(new Defense("50", "64", "50")));
-		check("only magic hurts a Giant Amethyst Beetle",
-				data.mob("giant_amethyst_beetle").defense().equals(new Defense("Immune", "Immune", "105")));
-		// The wiki shows none for five small animals.
-		check("mobs with Defense", data.mobs().stream().filter(mob -> mob.defense() != null).count() >= 118
-				&& data.mobs().stream().allMatch(mob -> mob.kind() == Mob.Kind.MOB || (mob.defense() == null) == (mob.kind() == Mob.Kind.NPC)));
-		check("Zombie Miner drops", has(data, miner, "Tattered Ore Bag", Rarity.COMMON)
-				&& has(data, miner, "Sewer Key", Rarity.VERY_RARE));
+		for (Pet pet : data.pets()) {
+			check(pet.name() + " links to pets that exist", pet.same().stream().allMatch(slug -> data.pet(slug) != null));
+			check(pet.name() + " has the whole ability in its tooltip", String.join(" ", pet.shortLines()).equals(pet.ability()));
+		}
 
 		for (DropItem item : data.items()) {
 			List<Drop> drops = data.mobsThatDrop(item);
@@ -83,6 +90,24 @@ public final class CoreCheck {
 		}
 	}
 
+	private static void knownDrops(DropData data) {
+		DropItem ash = data.items().stream().filter(item -> item.name().equals("Mystic Ash")).findFirst().orElseThrow();
+		check("Mystic Ash Common", mobs(data, ash, Rarity.COMMON).equals(
+				List.of("Illusioner", "Skeletal Acolyte", "Skeletal Magus", "Skeletal Sorcerer", "Vex")));
+		check("Mystic Ash Uncommon", mobs(data, ash, Rarity.UNCOMMON).equals(List.of("Evoker", "Lich", "Witch")));
+		check("Mystic Ash has no other mobs", data.mobsThatDrop(ash).size() == 8);
+		check("Mystic Ash is best from Vex", data.mobsThatDrop(ash).getFirst().mob().name().equals("Vex"));
+
+		Mob miner = data.mobs().stream().filter(mob -> mob.name().equals("Zombie Miner")).findFirst().orElseThrow();
+		check("Zombie Miner is " + miner.place(), miner.level() == 3 && miner.region().equals("Amethyst Forest"));
+		check("Zombie Miner's first place", miner.places().getFirst().equals(new Place("Forest Camp", 394, 88, 335)));
+		check("Hoglin's Defense", data.mob("hoglin").defense().equals(new Defense("50", "64", "50")));
+		check("only magic hurts a Giant Amethyst Beetle",
+				data.mob("giant_amethyst_beetle").defense().equals(new Defense("Immune", "Immune", "105")));
+		check("Zombie Miner drops", has(data, miner, "Tattered Ore Bag", Rarity.COMMON)
+				&& has(data, miner, "Sewer Key", Rarity.VERY_RARE));
+	}
+
 	private static void tooltips(DropData data) {
 		List<String> warnings = new ArrayList<>();
 		var tooltips = ItemTooltip.loadBundled(warnings::add);
@@ -90,12 +115,13 @@ public final class CoreCheck {
 		List<String> without = data.items().stream().map(DropItem::slug).filter(slug -> !tooltips.containsKey(slug)).toList();
 		check("every item has a tooltip, except " + without, without.isEmpty());
 
-		ItemTooltip flakes = tooltips.get("faint_crystalline_flakes");
+		var known = ItemTooltip.load(sample("tooltips"), warnings::add);
+		ItemTooltip flakes = known.get("faint_crystalline_flakes");
 		List<String> lines = flakes.body().stream().map(ItemTooltip.Row::plain).filter(line -> !line.isEmpty()).toList();
 		check("Faint Crystalline Flakes: " + lines, lines.equals(List.of("Finding shards while mining has a 15%",
 				"chance to grant 1.1x shards.", "coɴsᴜᴍᴇᴅ ᴡʜᴇɴ ɪᴛ ᴛʀɪɢɢᴇʀs", "coʟʟᴇcᴛoʀ: 5")));
 		check("its name's colors", flakes.titleColor(0, 24) != flakes.titleColor(23, 24));
-		ItemTooltip sword = tooltips.get("alchemists_sword");
+		ItemTooltip sword = known.get("alchemists_sword");
 		check("Alchemist's Sword has a box: " + sword.frame(), sword.rarity() == 2 && sword.frame().equals(new ItemTooltip.Frame(6, 7, 153, 2)));
 		check("an icon becomes a word", sword.body().stream().anyMatch(row -> row.plain().equals("40 Melee ʙᴀsᴇ sᴛʀᴇɴɢᴛʜ")));
 
@@ -115,10 +141,6 @@ public final class CoreCheck {
 	}
 
 	private static void recipes(DropData data) {
-		// The crafting page says 178. The rest are mine bombs, cooked food, Masterwork platings, traps and utility items.
-		check("recipes: " + data.recipes().size(), data.recipes().stream()
-				.filter(recipe -> recipe.station().equals("Runed Crafting Table")).count() >= 178 && data.recipes().size() >= 246);
-
 		Recipe sword = recipe(data, "Alchemist's Sword");
 		check("Alchemist's Sword: " + sword, needs(sword).equals("2 Advanced Forging Steel, 1 Witch's Compound")
 				&& sword.about().equals("Melee Weapon · Level 80 to use") && sword.where().equals("Runed Crafting Table"));
@@ -126,8 +148,6 @@ public final class CoreCheck {
 		check("Shard Bomb: " + bomb, needs(bomb).equals("1 Fuse Cord, 2 Saltpeter, 2 Charcoal")
 				&& bomb.about().equals("Mine Bomb · 30 minutes") && bomb.where().equals("Boomer, Wardenfall · -42, 118, 333"));
 		check("Bjorn, who has no shop, has a place", recipe(data, "Masterwork Copper Plating").where().equals("Bjorn, Wardenfall · 76, 117, 252"));
-		check("every NPC that makes something has a place, and no other station has one", data.recipes().stream()
-				.allMatch(recipe -> (recipe.place() != null) == recipe.station().endsWith(", Wardenfall")));
 		check("a cooked food", needs(recipe(data, "Salmon")).equals("1 Raw Salmon"));
 		check("a Masterwork plating", needs(recipe(data, "Masterwork Copper Plating")).equals("1 Copper Plating"));
 		check("a trap", needs(recipe(data, "Bug Net")).equals("2 Coarse Hair, 1 Trampled Branch"));
@@ -136,13 +156,10 @@ public final class CoreCheck {
 		check("Basic Thread is sold: " + thread, thread.mob().name().equals("Hela") && thread.rarity() == Rarity.SOLD
 				&& thread.odds().equals("1,000 Gems") && thread.mob().region().equals("Tailor · Wardenfall")
 				&& thread.mob().places().getFirst().coordinates().equals("-46, 117, 287"));
-		check("every shop has a place", data.mobs().stream().filter(mob -> mob.kind() == Mob.Kind.NPC)
-				.filter(npc -> !npc.places().isEmpty() && !data.dropsOf(npc).isEmpty()).count() == 8);
 		check("no recipe for a drop", data.recipeFor(data.item("mystic_ash")) == null);
 	}
 
 	private static void pets(DropData data) {
-		check("pets: " + data.pets().size(), data.pets().size() >= 19);
 		Pet dragon = data.pet("fire_dragon");
 		check("Fire Dragon: " + dragon, dragon.values().size() == 20 && dragon.values().getFirst().equals("0.75")
 				&& dragon.values().getLast().equals("15") && dragon.egg().name().equals("Fire Dragon Egg")
@@ -152,11 +169,6 @@ public final class CoreCheck {
 				&& pet.seller().name().equals("Jasper")).count() == 7);
 		check("Lava Golem", data.pet("lava_golem").about().startsWith("Hyper Rare pet")
 				&& data.pet("lava_golem").table().equals("Mines Opened Above Your Rank by level"));
-
-		for (Pet pet : data.pets()) {
-			check(pet.name() + " links to pets that exist", pet.same().stream().allMatch(slug -> data.pet(slug) != null));
-			check(pet.name() + " has the whole ability in its tooltip", String.join(" ", pet.shortLines()).equals(pet.ability()));
-		}
 	}
 
 	private static Recipe recipe(DropData data, String makes) {

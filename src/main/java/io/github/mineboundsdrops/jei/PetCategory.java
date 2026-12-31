@@ -123,41 +123,64 @@ final class PetCategory implements IRecipeCategory<Pet> {
 		Font font = Minecraft.getInstance().font;
 		graphics.text(font, pet.name(), HEADING, 2, DARK, false);
 		graphics.text(font, pet.about(), HEADING, 12, GRAY, false);
-		int y = wrapped(graphics, font, pet.ability(), HEADING, DARK) + 2;
+		// The wiki's texts can grow with any update. Long ones are drawn smaller, so that nothing runs off the page.
+		float scale = scale(font, pet);
+		int width = (int) (WIDTH / scale);
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(0, HEADING);
+		graphics.pose().scale(scale, scale);
+		int y = wrapped(graphics, font, pet.ability(), width, 0, DARK) + 2;
 		graphics.text(font, pet.table(), 1, y, GRAY, false);
 		y += LINE + 1;
 
 		for (int i = 0; i < pet.values().size(); i++) {
 			int top = y + i / COLUMNS * (2 * LINE + 1);
-			int left = 1 + i % COLUMNS * (WIDTH - 2) / COLUMNS;
+			int left = 1 + i % COLUMNS * (width - 2) / COLUMNS;
 
 			if (i % COLUMNS == 0) {
-				graphics.fill(1, top - 1, WIDTH - 1, top + LINE - 1, 0x18000000);
+				graphics.fill(1, top - 1, width - 1, top + LINE - 1, 0x18000000);
 			}
 
-			centered(graphics, font, Integer.toString(i + 1), left, top, GRAY);
-			centered(graphics, font, pet.values().get(i), left, top + LINE, DARK);
+			centered(graphics, font, Integer.toString(i + 1), width, left, top, GRAY);
+			centered(graphics, font, pet.values().get(i), width, left, top + LINE, DARK);
 		}
 
 		y += (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1);
-		y = wrapped(graphics, font, "Full energy lasts: " + pet.lasts(), y, GRAY);
-		wrapped(graphics, font, pet.get(), y, GRAY);
+		y = wrapped(graphics, font, "Full energy lasts: " + pet.lasts(), width, y, GRAY);
+		wrapped(graphics, font, pet.get(), width, y, GRAY);
+		graphics.pose().popMatrix();
 	}
 
-	/** Where the text of this pet's page ends. It is drawn by the same steps as in {@link #draw}. */
+	private static float scale(Font font, Pet pet) {
+		float scale = 1;
+
+		while (scale > 0.5F && textHeight(font, pet, scale) > HEIGHT) {
+			scale -= 0.05F;
+		}
+
+		return scale;
+	}
+
+	/** Where the text of this pet's page ends. */
 	static int textHeight(Font font, Pet pet) {
-		int lines = lines(font, pet.ability()).size() + lines(font, "Full energy lasts: " + pet.lasts()).size()
-				+ lines(font, pet.get()).size();
-		return HEADING + lines * LINE + 2 + LINE + 1 + (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1);
+		return textHeight(font, pet, scale(font, pet));
 	}
 
-	private static List<FormattedCharSequence> lines(Font font, String text) {
-		return font.split(Component.literal(text), WIDTH - 2);
+	/** Adds up the same steps as in {@link #draw}. */
+	private static int textHeight(Font font, Pet pet, float scale) {
+		int width = (int) (WIDTH / scale);
+		int lines = lines(font, pet.ability(), width).size() + lines(font, "Full energy lasts: " + pet.lasts(), width).size()
+				+ lines(font, pet.get(), width).size();
+		return HEADING + (int) Math.ceil(scale * (lines * LINE + 2 + LINE + 1 + (pet.values().size() + COLUMNS - 1) / COLUMNS * (2 * LINE + 1)));
+	}
+
+	private static List<FormattedCharSequence> lines(Font font, String text, int width) {
+		return font.split(Component.literal(text), width - 2);
 	}
 
 	/** @return where the next line starts */
-	private static int wrapped(GuiGraphicsExtractor graphics, Font font, String text, int y, int color) {
-		for (FormattedCharSequence line : lines(font, text)) {
+	private static int wrapped(GuiGraphicsExtractor graphics, Font font, String text, int width, int y, int color) {
+		for (FormattedCharSequence line : lines(font, text, width)) {
 			graphics.text(font, line, 1, y, color, false);
 			y += LINE;
 		}
@@ -165,7 +188,7 @@ final class PetCategory implements IRecipeCategory<Pet> {
 		return y;
 	}
 
-	private static void centered(GuiGraphicsExtractor graphics, Font font, String text, int left, int y, int color) {
-		graphics.text(font, text, left + ((WIDTH - 2) / COLUMNS - font.width(text) + 1) / 2, y, color, false);
+	private static void centered(GuiGraphicsExtractor graphics, Font font, String text, int width, int left, int y, int color) {
+		graphics.text(font, text, left + ((width - 2) / COLUMNS - font.width(text) + 1) / 2, y, color, false);
 	}
 }
