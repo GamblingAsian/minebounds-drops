@@ -302,6 +302,50 @@ def boss_places(site, link):
     return places
 
 
+def one_in(odds):
+    """The numbers in odds: [50, 100] for "1 in 50 to 100"."""
+    return [float(n.replace(",", "")) for n in re.findall(r"[\d.,]+", odds.removeprefix("1 in "))]
+
+
+def odds_by_place(site, link, mob, mismatches):
+    """Odds that differ by door, strength or Delve level: item link -> [{"name", "odds"}], with no odds where it doesn't drop.
+
+    A boss has a table with a column for each door or strength, a Delve mob one with a row for each level and a column for each drop.
+    """
+    page, found = site.page(link), {}
+    doors = {p["name"] for p in mob["places"]}
+    for table in page.content().find("table"):
+        heads = [th.text() for th in table.find("th")]
+        rows = [row.find("td") for row in table.find("tr") if row.find("td")]
+        if heads[:1] == ["Drop"]:
+            names = {i: f"{head} Door" if f"{head} Door" in doors else re.sub(r"^Odds at ", "Strength ", head)
+                     for i, head in enumerate(heads) if i and head != "At Strength"}
+            for cells in rows:
+                for item in links(cells[0], ITEM):
+                    found[item] = [(name, cells[i].text()) for i, name in names.items()]
+        elif heads[:1] == ["Delve Level"]:
+            for item in mob["drops"]:
+                if (name := site.page(item).title()) in heads:
+                    found[item] = [(f"Delve Level {cells[0].text()}", cells[heads.index(name)].text()) for cells in rows]
+    result = {}
+    for item, cells in found.items():
+        if item not in mob["drops"]:
+            continue
+        # Such as "1 in 12, you get 1 to 4".
+        stated = [(name, ODDS.match(text)) for name, text in cells]
+        if any(text and not odds for (_, text), (_, odds) in zip(cells, stated)) or not any(odds for _, odds in stated):
+            mismatches.append(f"{mob['name']}: can't read the odds of {site.page(item).title()} in its table")
+            continue
+        overall = mob["drops"][item][1]
+        numbers = [n for _, odds in stated if odds for n in one_in(odds[0])]
+        limits = one_in(overall)
+        if numbers and limits and not limits[0] <= min(numbers) <= max(numbers) <= limits[-1]:
+            mismatches.append(f"{mob['name']}: the odds of {site.page(item).title()} in its table aren't within {overall}")
+            continue
+        result[item] = [{"name": name, "odds": odds[0].rstrip(",") if odds else ""} for name, odds in stated]
+    return result
+
+
 def item_page(site, link, colors):
     """The item's name and everything its page says drops it: link -> (name, (rarity, odds))."""
     content = site.page(link).content()
@@ -731,6 +775,9 @@ def main():
                       "url": SITE + link, "places": boss_places(site, link),
                       "defense": boss_defense(site, link, name, problems), "drops": drops}
 
+    for link, mob in mobs.items():
+        mob["by"] = odds_by_place(site, link, mob, mismatches)
+
     recipes = table_recipes(site, problems, mismatches)
     bombs, no_bomb = bomb_recipes(site, problems)
     cooked, not_cooked = cooking_recipes(site, problems, mismatches)
@@ -762,8 +809,8 @@ def main():
         "items": sorted(({"slug": slug(i), "name": items[i], "url": SITE + i,
                           "fallback": fallback(items[i], ITEM_ICONS, "paper"),
                           **({} if i in dropped | results | sold else {"sources": sources_of(site, entries[i])})} for i in shown), key=lambda x: x["slug"]),
-        "mobs": [dict(mob, fallback=fallback(mob["name"], MOB_ICONS, "name_tag"),
-                      drops=[{"item": slug(i), "rarity": r, "odds": o}
+        "mobs": [dict({name: value for name, value in mob.items() if name != "by"}, fallback=fallback(mob["name"], MOB_ICONS, "name_tag"),
+                      drops=[{"item": slug(i), "rarity": r, "odds": o, **({"by": mob["by"][i]} if i in mob["by"] else {})}
                              for i, (r, o) in sorted(mob["drops"].items(), key=lambda d: (order.index(d[1][0]), slug(d[0])))])
                  for mob in sorted(mobs.values(), key=lambda m: m["slug"])],
         "npcs": [dict(npc, drops=[{"item": slug(i), "rarity": "sold", "odds": price} for i, price in npc["drops"]]) for npc in npcs],
@@ -798,6 +845,9 @@ def main():
         + (", ".join(sorted(m["name"] for m in normal if not m["drops"])) or "none"),
         f"Bosses with no stated drops (missing data): {', '.join(missing) or 'none'}",
         f"Drops without a stated rarity or odds: {sum(r == 'not_listed' or not o for m in mobs.values() for r, o in m['drops'].values())}",
+        f"Drops with their odds by door, strength or Delve level: {sum(len(m['by']) for m in mobs.values())}; with a range of odds and no such list: "
+        + (", ".join(sorted(f"{items[i]} from {m['name']}" for m in mobs.values() for i, (_, o) in m["drops"].items()
+                            if " to " in o and i not in m["by"])) or "none"),
         f"Mobs and bosses without coordinates on the wiki: "
         + (", ".join(sorted(m["name"] for m in mobs.values() if not m["places"])) or "none"),
         f"Mobs and bosses without Defense on the wiki: "

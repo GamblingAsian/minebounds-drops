@@ -31,7 +31,7 @@ Item pictures and the look of the tooltips come from the resource pack that Mine
 
 ## Data
 
-The odds are the ones that the wiki gives, such as "1 in 16". For a range such as "1 in 40 to 100", the list is sorted by the better end.
+The odds are the ones that the wiki gives, such as "1 in 16". For a range such as "1 in 40 to 100", the list is sorted by the better end. When the odds depend on the door, strength or Delve level, point at the row to see each one: a boss's doors have them next to their coordinates.
 
 The recipes are all those in the wiki's table for the Runed Crafting Table, Boomer's mine bombs, cooked food, Bjorn's Masterwork platings, and the traps and utility items that NPCs make from materials and gems. MineBounds' recipes have no shape, so the materials are shown in a row.
 

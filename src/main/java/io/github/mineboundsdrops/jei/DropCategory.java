@@ -153,14 +153,33 @@ final class DropCategory<S, R> implements IRecipeCategory<DropPage<S>> {
 		for (Drop drop : page.rows()) {
 			int above = DropList.iconOffset(rowHeight);
 			// DropList puts the slots in place.
-			builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 0, 0)
+			var row = builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 0, 0)
 					.add(linked.getIngredientType(), link.apply(drop))
 					// The whole row can be clicked, not only the icon.
 					.setHoverPadding(above - 1, above, 1, WIDTH - DropList.BAR - 20)
-					.addRichTooltipCallback((slot, tooltip) -> tooltip.add(Component.literal(
-							drop.rarity() == Rarity.SOLD ? "Price: " + drop.odds() : "Drop rarity: " + drop.rarity().label()
-									+ (drop.odds().isEmpty() ? "" : " (" + drop.odds() + ")"))));
+					.addRichTooltipCallback((slot, tooltip) -> rarityLines(drop).forEach(line -> tooltip.add(Component.literal(line))));
+
+			if (link.apply(drop) instanceof Mob) {
+				row.setCustomRenderer(WikiIngredient.MOB_TYPE, WikiIngredient.mobOf(drop));
+			}
 		}
+	}
+
+	/** The end of a row's tooltip. A mob's own part of it already has the odds of each door. */
+	List<String> rarityLines(Drop drop) {
+		if (drop.rarity() == Rarity.SOLD) {
+			return List.of("Price: " + drop.odds());
+		}
+
+		List<String> lines = new ArrayList<>();
+		lines.add("Drop rarity: " + drop.rarity().label()
+				+ (drop.odds().isEmpty() || drop.oddsAreByPlace() ? "" : " (" + drop.odds() + ")"));
+
+		if (!(link.apply(drop) instanceof Mob && drop.oddsAreByPlace())) {
+			lines.addAll(drop.oddsLines());
+		}
+
+		return lines;
 	}
 
 	@Override

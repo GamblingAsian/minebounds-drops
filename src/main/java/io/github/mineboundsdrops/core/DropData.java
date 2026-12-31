@@ -118,7 +118,13 @@ public final class DropData {
 				return;
 			}
 
-			Drop drop = new Drop(mob, item, rarity, optional(entry, "odds"));
+			List<Drop.At> by = new ArrayList<>();
+
+			if (entry.has("by")) {
+				each(entry, "by", warn, at -> by.add(new Drop.At(text(at, "name"), optional(at, "odds"))));
+			}
+
+			Drop drop = new Drop(mob, item, rarity, optional(entry, "odds"), List.copyOf(by));
 			byItem.computeIfAbsent(item.slug(), slug -> new ArrayList<>()).add(drop);
 			byMob.computeIfAbsent(mob.slug(), slug -> new ArrayList<>()).add(drop);
 		});
