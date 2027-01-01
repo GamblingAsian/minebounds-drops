@@ -13,6 +13,8 @@ SMALL_CAPS = dict(zip("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫꞯʀᴛᴜ�
 ACCENTS = [(168, 168, 168), (75, 210, 75), (56, 168, 240), (199, 125, 255), (95, 208, 255)]
 STYLE_ICONS = {"\ua739": "melee", "\ua738": "ranged", "\ua73a": "magic"}
 NUMBER = re.compile(r"\d[\d,.]*\d|\d")
+# What the lines below the box of a special ability start with.
+STAT = re.compile(r"[\d∞→☠]|Ammo:|Use \d|Req\.|Collector:")
 GRAY, WHITE = "a8a8a8", "ffffff"
 DIGIT = {"d": 6, "i": 6, "n": 5}
 COLLECTOR = "coʟʟᴇcᴛoʀ:"
@@ -103,13 +105,15 @@ def known_lines(entries, tooltips):
     found = {}
     for slug, entry in entries.items():
         tooltip, lines = tooltips.get(slug), entry["tip"]["text"].split("\n")[1:]
-        if tooltip is None or not says(lines, tooltip["body"]):
+        if tooltip is None:
             continue
         box = tooltip.get("frame", {"row": 0, "rows": 0})
         above, before = {}, ""
         for row in tooltip["body"]:
             if "text" in row and not box["row"] <= row["row"] < box["row"] + box["rows"]:
-                line = next((x for x in lines if says([x], [row])), None)
+                # Numbers may have changed since. Most rows show the style of attack as an icon, and that has to be right.
+                shown = shown_styles([row])
+                line = next((x for x in lines if (not shown or shown == styles([x])) and with_numbers([x], {"body": [row]})), None)
                 if line:
                     look = {name: value for name, value in row.items() if name not in ("row", "line", "divider", "gap")}
                     # Hints such as "Right-click" have the first color of the item's name.
@@ -122,11 +126,11 @@ def known_lines(entries, tooltips):
     return found
 
 
-def look_up(line, known, slug, before=""):
-    """The row and the rule above it, from another item with the same line, or None. Best is one with the same line above."""
+def look_up(line, known, before=""):
+    """The row and the rule above it, from an item with the same line, or None. Best is one with the same line above."""
     choices = sorted(known.get(template(line), []), key=lambda choice: (choice[3] != template(before), not choice[2]))
-    for other, row, rule, _ in choices:
-        filled = with_numbers([line], {"body": [row]}) if other != slug else None
+    for _, row, rule, _ in choices:
+        filled = with_numbers([line], {"body": [row]})
         if filled:
             return filled["body"][0], rule
     return None
@@ -143,7 +147,7 @@ def highlighted(x, line):
     return runs
 
 
-def written(slug, entry, before, known):
+def written(entry, before, known):
     """A tooltip from the page's words, and what is known of the item's look."""
     name, *lines = entry["tip"]["text"].split("\n")
     rarity, row, previous = entry["rarity"], FIRST_ROW, ""
@@ -164,7 +168,7 @@ def written(slug, entry, before, known):
         line = lines.pop(0)
         if line.startswith("Special: ") and frame is None and lines and re.fullmatch(r"\d+ Energy", lines[0]):
             ability, energy, words = line.removeprefix("Special: "), lines.pop(0).split()[0], []
-            while lines and look_up(lines[0], known, slug) is None:
+            while lines and look_up(lines[0], known) is None and not (words and words[-1][-1] in ".!" and STAT.match(lines[0])):
                 words.append(lines.pop(0))
             words = wrapped(" ".join(words), WIDTH - 6)
             size, size_below = width(line), width(energy) + 4 + 33
@@ -178,7 +182,7 @@ def written(slug, entry, before, known):
             row = frame["row"] + frame["rows"]
             story, last = False, "box"
             continue
-        found = look_up(line, known, slug, previous)
+        found = look_up(line, known, previous)
         previous = line
         if found:
             content, rule = found
@@ -211,7 +215,7 @@ def updated(entries, tooltips):
             if now:
                 renumbered.append(slug)
         if now is None:
-            now = written(slug, entry, before, known) | {"icon": before["icon"] if before else icons.get(entry["type"], 0)}
+            now = written(entry, before, known) | {"icon": before["icon"] if before else icons.get(entry["type"], 0)}
             rewritten.append(slug)
         if now["rarity"] != entry["rarity"]:
             now = now | {"rarity": entry["rarity"]}
