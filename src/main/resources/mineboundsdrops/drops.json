@@ -1,6 +1,6 @@
 {
  "source": "https://minebounds.com/wiki",
- "read": "2026-12-31",
+ "read": "2027-01-01",
  "items": [
   {
    "slug": "acid_gland",
@@ -11851,9 +11851,9 @@
     }
    ],
    "defense": {
-    "melee": "19",
-    "ranged": "19",
-    "magic": "19"
+    "melee": "15",
+    "ranged": "15",
+    "magic": "15"
    },
    "drops": [
     {
@@ -13047,25 +13047,17 @@
     {
      "name": "Mossbills",
      "at": [
-      -345,
-      55,
-      373
-     ]
-    },
-    {
-     "name": "Mossbills",
-     "at": [
-      -398,
-      56,
-      360
-     ]
-    },
-    {
-     "name": "Mossbills",
-     "at": [
-      -419,
+      -354,
       53,
-      361
+      383
+     ]
+    },
+    {
+     "name": "Mossbills",
+     "at": [
+      -411,
+      53,
+      362
      ]
     },
     {
@@ -16444,7 +16436,7 @@
     }
    ],
    "defense": {
-    "melee": "16",
+    "melee": "14",
     "ranged": "34",
     "magic": "34"
    },
@@ -18215,7 +18207,7 @@
   {
    "slug": "zombie_miner",
    "name": "Zombie Miner",
-   "level": 4,
+   "level": 3,
    "region": "Amethyst Forest",
    "kind": "mob",
    "url": "https://minebounds.com/wiki/mobs/zombie_miner",
@@ -18254,9 +18246,9 @@
     }
    ],
    "defense": {
-    "melee": "16",
-    "ranged": "16",
-    "magic": "16"
+    "melee": "14",
+    "ranged": "14",
+    "magic": "14"
    },
    "drops": [
     {

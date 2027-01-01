@@ -1,4 +1,4 @@
-MineBounds wiki, read 2026-12-31
+MineBounds wiki, read 2027-01-01
 Mobs: 117 (expected 117)
 Bosses: 8 (Giant Sludge, Gemstone Scorpion, The Basilisk, The Animator, The Infested One, The Devourer, The Ascended Basilisk, The Ascended Animator)
 Unique items: 690 (305 dropped, 385 only made, sold or hatched)
